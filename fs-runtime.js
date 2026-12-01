@@ -10,6 +10,34 @@
   FS.motion = () => !RM.matches;
   FS.photo = f => 'photos/web/' + encodeURIComponent(f);
   FS.ready = cb => { const go = () => (window.FS_DATA ? cb(window.FS_DATA) : setTimeout(go, 20)); go(); };
+
+  /* Arriving from the opening animation: hold the page back, pause, then let it fade up gently */
+  (function arrive() {
+    let on = false;
+    try { on = sessionStorage.getItem('fs-arrive') === '1'; sessionStorage.removeItem('fs-arrive'); } catch (e) {}
+    if (!on) return;
+    const root = document.documentElement;
+    const st = document.createElement('style');
+    st.textContent = 'html.fs-arrive body{opacity:0}';
+    document.head.appendChild(st);
+    root.classList.add('fs-arrive');
+    const E = 'cubic-bezier(.22,.61,.36,1)';
+    const reveal = () => {
+      if (!root.classList.contains('fs-arrive')) return;
+      root.classList.remove('fs-arrive');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
+      document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, easing: E });
+      const hero = document.querySelector('main section');
+      const col = hero && hero.querySelector('div > div');
+      const items = col ? [...col.children] : [];
+      const pic = hero && hero.querySelector('figure');
+      items.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { delay: 250 + i * 110, duration: 1100, easing: E, fill: 'backwards' }));
+      if (pic) pic.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 450, duration: 1500, easing: E, fill: 'backwards' });
+    };
+    const wait = () => (document.querySelector('main h1') ? requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(reveal, 350))) : setTimeout(wait, 30));
+    wait();
+    setTimeout(reveal, 4000); /* never leave the page hidden */
+  })();
   const loaded = {};
   FS.load = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
   function emitter(o) { o.subs = new Set(); o.sub = f => { o.subs.add(f); return () => o.subs.delete(f); }; o.emit = () => o.subs.forEach(f => f(o)); return o; }
