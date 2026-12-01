@@ -37,7 +37,7 @@
         <p style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:36ch">Booking enquiries for concerts, recitals, chamber music, weddings and events, and teaching.</p>
         <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;padding-top:24px;border-top:1px solid #8A8290;margin-top:8px;align-items:baseline">
           <dt style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Email</dt>
-          <dd style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="{{ mailto }}" style="color:#A33842;font-size:19px">{{ email }}</a><span class="nw-tbc" style="color:#5C5560;margin-left:0">Placeholder</span></dd>
+          <dd style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="{{ mailto }}" style="color:#A33842;font-size:19px">{{ email }}</a></dd>
           <dt style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">City</dt>
           <dd style="margin:0;font-size:19px">Ottawa, Ontario</dd>
         </dl>
@@ -110,7 +110,7 @@ class Component extends DCLogic {
   };
   renderVals() {
     const D = window.FS_DATA, s = this.state, st = s.status;
-    const email = D ? D.site.email : 'hello@natalie-wong.example';
+    const email = D ? D.site.email : 'nat.w457@gmail.com';
     const on = {}; ['name', 'email', 'date', 'place', 'msg'].forEach(k => (on[k] = e => this.set(k, e.target.value)));
     return {
       stageRef: this.stageRef, beamsRef: this.beamsRef, formRef: this.formRef,

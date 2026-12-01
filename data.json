@@ -1,13 +1,13 @@
 {
   "site": {
-    "_help": "Global details. Email and form endpoint are placeholders. Never add a phone number or street address.",
+    "_help": "Global details. Email is from her CV; the form endpoint is still a placeholder. Never add a phone number or street address.",
     "name": "Natalie Wong",
     "given": "Natalie",
     "surname": "Wong",
     "role": "Cellist",
     "city": "Ottawa",
-    "email": "hello@natalie-wong.example",
-    "emailPlaceholder": true,
+    "email": "nat.w457@gmail.com",
+    "emailPlaceholder": false,
     "domain": "natalie-wong.example",
     "domainPlaceholder": true,
     "formEndpoint": "https://formsubmit.co/ajax/PLACEHOLDER",
@@ -66,13 +66,13 @@
     "landing": "Landing.dc.html"
   },
   "intro": {
-    "_help": "Short line under the name on Prelude.",
+    "_help": "Short line under the name on Home.",
     "text": "Cellist from Edmonton, Alberta.",
-    "confirm": true
+    "confirm": false
   },
   "statement": {
     "_help": "Two or three sentences in Natalie's voice. Lights up word by word. Draft for Natalie to rewrite.",
-    "text": "I grew up playing in Edmonton and came to Ottawa to study with Paul Marleyn. I play concertos, recitals and chamber music, and I am booking performances for the coming seasons.",
+    "text": "I grew up playing in Edmonton and now make my musical home in Ottawa. I play concertos, recitals and chamber music, as well as music for weddings and events, and I am booking performances for the coming seasons.",
     "draft": true
   },
   "media": {
@@ -143,235 +143,201 @@
     ]
   },
   "performances": {
-    "_help": "One entry per concert. Dates in the past move to Earlier performances automatically. photo = file in photos/web shown when hovering the venue. season = label for the archive.",
+    "_help": "One entry per concert. Dates in the past move to Earlier performances automatically. when = the label to show when the exact day is not known (date then only sorts and groups). photo = file in photos/web. No upcoming dates yet: add them here as they are booked, with a real date and time.",
     "items": [
       {
-        "id": "p-2027-04",
-        "date": "2027-04-10",
-        "time": "20:00",
-        "durationMinutes": 120,
-        "title": "Concerto appearance",
-        "venue": "Venue to confirm",
-        "city": "Ottawa, Ontario",
-        "with": "Orchestra to confirm",
-        "programme": [
-          {
-            "composer": "Elgar",
-            "work": "Cello Concerto in E minor, Op. 85"
-          }
-        ],
-        "photo": "",
-        "placeholder": true
-      },
-      {
-        "id": "p-2027-02",
-        "date": "2027-02-19",
-        "time": "19:30",
-        "durationMinutes": 120,
-        "title": "Recital",
-        "venue": "Venue to confirm",
-        "city": "Ottawa, Ontario",
-        "with": "Pianist to confirm",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be announced"
-          }
-        ],
-        "photo": "",
-        "placeholder": true
-      },
-      {
-        "id": "p-2026-10",
-        "date": "2026-10-24",
-        "time": "19:30",
-        "durationMinutes": 120,
-        "title": "Ottawa Pops Orchestra",
-        "venue": "Venue to confirm",
-        "city": "Ottawa, Ontario",
-        "with": "Principal cello",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be added"
-          }
-        ],
-        "photo": "IMG_2052.jpg",
-        "placeholder": true
-      },
-      {
         "id": "p-2026-07",
-        "date": "2026-07-18",
-        "time": "19:00",
-        "durationMinutes": 90,
-        "title": "Festival concert",
-        "venue": "Venue to confirm",
-        "city": "City to confirm",
-        "with": "",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be added"
-          }
-        ],
-        "photo": "IMG_4486.jpg",
-        "placeholder": true
+        "date": "2026-07-15",
+        "when": "Summer 2026",
+        "title": "Center Stage Strings",
+        "venue": "University of Michigan",
+        "city": "Ann Arbor, Michigan",
+        "with": "Third summer at the festival",
+        "programme": [],
+        "photo": "IMG_0866.jpg"
       },
       {
-        "id": "p-2026-03",
-        "date": "2026-03-14",
-        "time": "19:30",
-        "durationMinutes": 120,
-        "title": "Chamber music",
-        "venue": "Venue to confirm",
+        "id": "p-2026-04",
+        "date": "2026-04-15",
+        "when": "April 2026",
+        "title": "Music for a Mission",
+        "venue": "Charity concert",
         "city": "Ottawa, Ontario",
-        "with": "Ensemble to confirm",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be added"
-          }
-        ],
-        "photo": "IMG_9127.jpg",
-        "placeholder": true
+        "with": "Organized by Natalie. Raised $700 for the uOttawa Food Bank and St. John the Evangelist Anglican Church.",
+        "programme": [],
+        "photo": ""
       },
       {
-        "id": "p-2025-11",
-        "date": "2025-11-15",
-        "time": "19:30",
-        "durationMinutes": 120,
-        "title": "Soloist appearance, uOttawa Concerto Competition prize",
-        "venue": "Venue to confirm",
-        "city": "Ottawa, Ontario",
-        "with": "Orchestra to confirm",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Concerto to confirm"
-          }
-        ],
-        "photo": "IMG_4489.jpg",
-        "placeholder": true,
-        "confirm": true
-      },
-      {
-        "id": "p-2025-07",
-        "date": "2025-07-12",
-        "time": "19:30",
-        "durationMinutes": 90,
+        "id": "p-2025-07b",
+        "date": "2025-07-20",
+        "when": "Summer 2025",
         "title": "Bowdoin International Music Festival",
-        "venue": "Venue to confirm",
+        "venue": "",
         "city": "Brunswick, Maine",
         "with": "",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be added"
-          }
-        ],
-        "photo": "IMG_6081.jpg",
-        "placeholder": true,
-        "confirm": true
+        "programme": [],
+        "photo": "IMG_6081.jpg"
+      },
+      {
+        "id": "p-2025-07a",
+        "date": "2025-07-10",
+        "when": "Summer 2025",
+        "title": "Center Stage Strings",
+        "venue": "University of Michigan",
+        "city": "Ann Arbor, Michigan",
+        "with": "",
+        "programme": [],
+        "photo": ""
+      },
+      {
+        "id": "p-2025-02",
+        "date": "2025-02-15",
+        "when": "February 2025",
+        "title": "Concerto Competition, prizewinner",
+        "venue": "University of Ottawa",
+        "city": "Ottawa, Ontario",
+        "with": "",
+        "programme": [],
+        "photo": ""
       },
       {
         "id": "p-2024-07",
-        "date": "2024-07-20",
-        "time": "19:00",
-        "durationMinutes": 90,
+        "date": "2024-07-15",
+        "when": "Summer 2024",
         "title": "Center Stage Strings",
-        "venue": "Venue to confirm",
-        "city": "Michigan",
+        "venue": "University of Michigan",
+        "city": "Ann Arbor, Michigan",
         "with": "",
-        "programme": [
-          {
-            "composer": "Composer",
-            "work": "Programme to be added"
-          }
-        ],
-        "photo": "IMG_0866.jpg",
-        "placeholder": true,
-        "confirm": true
+        "programme": [],
+        "photo": ""
+      },
+      {
+        "id": "p-2024-03",
+        "date": "2024-03-20",
+        "when": "March 2024",
+        "title": "Ottawa Pops Orchestra",
+        "venue": "",
+        "city": "Ottawa, Ontario",
+        "with": "Principal cellist",
+        "programme": [],
+        "photo": ""
+      },
+      {
+        "id": "p-2023-07",
+        "date": "2023-07-15",
+        "when": "Summer 2023",
+        "title": "Summer Strings Academy",
+        "venue": "University of Ottawa",
+        "city": "Ottawa, Ontario",
+        "with": "",
+        "programme": [],
+        "photo": ""
+      },
+      {
+        "id": "p-2022-07",
+        "date": "2022-07-15",
+        "when": "Summer 2022",
+        "title": "Amici Stringfest",
+        "venue": "",
+        "city": "Calgary, Alberta",
+        "with": "",
+        "programme": [],
+        "photo": ""
+      }
+    ]
+  },
+  "engagements": {
+    "_help": "Selected freelance engagements from the CV (February 2025 onward), shown on the Concerts page. Dates not given.",
+    "items": [
+      {
+        "title": "Celebration of Alexander Shelley and Christopher Deacon",
+        "place": "French Embassy, Ottawa"
+      },
+      {
+        "title": "Spain Day with the Embassy of Spain",
+        "place": "National Gallery of Canada"
+      },
+      {
+        "title": "Arnie Vered Award presentation",
+        "place": "National Arts Centre"
+      },
+      {
+        "title": "Installation of the President and Vice-Chancellor",
+        "place": "University of Ottawa"
+      },
+      {
+        "title": "Weddings and private events",
+        "place": "Ottawa and area"
       }
     ]
   },
   "highlights": {
-    "_help": "Prelude timeline, in order. Years to add.",
+    "_help": "Home timeline, in order. place carries the years.",
     "items": [
       {
-        "place": "Edmonton",
-        "title": "Early training and festival prizes",
-        "body": "Second place at the Alberta Provincial Music Festival. Performed at the Canada West Music Festival. Supported by the Edmonton Community Foundation.",
-        "year": "",
-        "confirm": true
+        "place": "Edmonton · 2023",
+        "title": "First place overall, Edmonton Speech and Arts Festival",
+        "body": "Cello, 17 and under, with the Chateau Lacombe Hotel Scholarship. Second place overall at the Alberta Provincial Music Festival the same spring."
       },
       {
-        "place": "University of Ottawa",
-        "title": "Top prize, uOttawa Concerto Competition",
-        "body": "The prize included a soloist appearance.",
-        "year": "",
-        "confirm": true
+        "place": "Winspear Centre · 2023–2026",
+        "title": "Winspear Scholarship for Advanced Classical Musicians",
+        "body": "Awarded four years running."
       },
       {
-        "place": "Ottawa Pops Orchestra",
-        "title": "Principal cello",
-        "body": "",
-        "year": "",
-        "confirm": true
+        "place": "University of Ottawa · 2024–2026",
+        "title": "Concerto and chamber music prizes",
+        "body": "Concerto Competition finalist in 2024 and prizewinner in 2025. First prize in the Chamber Music Competition in 2026."
       },
       {
-        "place": "Ottawa Symphony Orchestra",
-        "title": "Mentorship position",
-        "body": "",
-        "year": "",
-        "confirm": true
+        "place": "Ottawa Pops Orchestra · 2024",
+        "title": "Principal cellist",
+        "body": ""
       },
       {
-        "place": "Summer festivals",
-        "title": "Bowdoin, Center Stage Strings, uOttawa Summer String Academy",
-        "body": "Brunswick, Maine; Michigan; Ottawa.",
-        "year": "",
-        "confirm": true
+        "place": "Ottawa Symphony Orchestra · 2025–2026",
+        "title": "Mentorship cellist",
+        "body": ""
+      },
+      {
+        "place": "Festivals",
+        "title": "Texas Cello School, Center Stage Strings, Bowdoin, Agassiz",
+        "body": "Fredericksburg, Texas; the University of Michigan, 2024 to 2026; the Bowdoin International Music Festival, 2025; and the Agassiz International Cello Festival of Canada as an Emerging Cellist."
       }
     ]
   },
   "bio": {
-    "_help": "Third person. Short is for programmes; long is for the Biography page. Titles of works go in <cite>.",
-    "short": "Natalie Wong is a cellist from Edmonton, Alberta, in the fourth year of a Bachelor of Music at the University of Ottawa with Paul Marleyn. She won top prize in the uOttawa Concerto Competition, is principal cello of the Ottawa Pops Orchestra and holds a mentorship position with the Ottawa Symphony Orchestra.",
+    "_help": "Third person, from her CV (November 2026). Short is for programmes; long is for the Biography page.",
+    "short": "Natalie Wong is a cellist from Edmonton, Alberta, based in Ottawa. A prizewinner in the University of Ottawa Concerto Competition and first-prize winner of its Chamber Music Competition, she has been principal cellist of the Ottawa Pops Orchestra and a mentorship cellist with the Ottawa Symphony Orchestra. She has received the Winspear Scholarship for Advanced Classical Musicians four times.",
     "long": [
-      "Natalie Wong is a cellist from Edmonton, Alberta. She is in the fourth year of a Bachelor of Music at the University of Ottawa, where she studies with Paul Marleyn.",
-      "She won top prize in the uOttawa Concerto Competition, which brought a soloist appearance. She is principal cello of the Ottawa Pops Orchestra and holds a mentorship position with the Ottawa Symphony Orchestra.",
-      "Before moving to Ottawa she placed second at the Alberta Provincial Music Festival and performed at the Canada West Music Festival. She also placed second in the BIPOC Composer competition.",
-      "Her summers have included the Bowdoin International Music Festival in Maine, Center Stage Strings in Michigan and the uOttawa Summer String Academy. Her studies have been supported by the Edmonton Community Foundation.",
-      "Away from the cello she runs, mountain bikes, skis and climbs."
+      "Natalie Wong is a cellist from Edmonton, Alberta, based in Ottawa, where she is completing a Bachelor of Music at the University of Ottawa.",
+      "She was a prizewinner in the University of Ottawa Concerto Competition in 2025, after reaching the final in 2024, and won first prize in the university's Chamber Music Competition in 2026. She has been principal cellist of the Ottawa Pops Orchestra and a mentorship cellist with the Ottawa Symphony Orchestra, and is a member of the Local 180 Musicians' Association.",
+      "She has received the Winspear Scholarship for Advanced Classical Musicians every year from 2023 to 2026, along with the Anne Burrows Scholarship, the University of Ottawa's Calixa-Lavallée and Gouin-Boudreau scholarships, and first place for the ADÉMSA Scholarship. She also took second prize in the university's BIPOC Solo Composers Competition.",
+      "In Alberta she won first place overall in cello, 17 and under, at the Edmonton Speech and Arts Festival, with the Chateau Lacombe Hotel Scholarship, and second place overall at the Alberta Provincial Music Festival.",
+      "Her festivals include the Texas Cello School, Center Stage Strings at the University of Michigan, the Bowdoin International Music Festival and the Agassiz International Cello Festival of Canada, where she was an Emerging Cellist. She has played in masterclasses for Laurence Lesser, Richard Aaron, Lluís Claret, Clive Greensmith, Johannes Moser, Alban Gerhardt and Amir Eldan, among others.",
+      "She performs for weddings and events, and has played at the French Embassy, for Spain Day at the National Gallery of Canada, at the Arnie Vered Award presentation at the National Arts Centre, and at the installation of the University of Ottawa's President and Vice-Chancellor. In 2026 she organized Music for a Mission, a charity concert that raised $700 for the uOttawa Food Bank and St. John the Evangelist Anglican Church.",
+      "Away from the cello she holds a first-degree black belt in karate."
     ],
-    "confirm": true
+    "confirm": false
   },
   "teachers": {
-    "_help": "Principal teacher sits apart. Others drift in the marquee rows.",
-    "principal": {
-      "name": "Paul Marleyn",
-      "role": "Principal teacher, University of Ottawa"
-    },
-    "others": [
+    "_help": "Masterclasses from her CV. No principal teacher is named on the site.",
+    "masterclasses": [
       "Laurence Lesser",
       "Richard Aaron",
-      "Denise Djokic",
-      "Edward Arron",
-      "David Ying",
+      "Lluís Claret",
+      "Clive Greensmith",
+      "Johannes Moser",
+      "Bryan Cheng",
+      "Alban Gerhardt",
       "Amir Eldan",
-      "Leo Singer",
-      "Horacio Contreras",
-      "Denis Brott",
-      "Leana Rutt",
-      "Caroline Stinson",
-      "David Evenchick",
+      "John Kadz",
       "Shimon Walt",
-      "Wendy Warner"
-    ],
-    "confirm": true
+      "Brian Yoon"
+    ]
   },
   "map": {
-    "_help": "Training map points. lat/lon in degrees. kind: home, study or summer.",
+    "_help": "Where she has trained. lat/lon in degrees. kind: home, study, summer or festival.",
     "points": [
       {
         "id": "edm",
@@ -384,25 +350,49 @@
       {
         "id": "ott",
         "label": "Ottawa",
-        "sub": "University of Ottawa",
+        "sub": "University of Ottawa · Summer Strings Academy",
         "lat": 45.42,
         "lon": -75.7,
         "kind": "study"
       },
       {
+        "id": "tx",
+        "label": "Fredericksburg, Texas",
+        "sub": "Texas Cello School",
+        "lat": 30.27,
+        "lon": -98.87,
+        "kind": "summer"
+      },
+      {
+        "id": "csm",
+        "label": "Ann Arbor, Michigan",
+        "sub": "Center Stage Strings, University of Michigan · 2024–2026",
+        "lat": 42.28,
+        "lon": -83.74,
+        "kind": "summer"
+      },
+      {
         "id": "bow",
         "label": "Brunswick, Maine",
-        "sub": "Bowdoin International Music Festival",
+        "sub": "Bowdoin International Music Festival · 2025",
         "lat": 43.91,
         "lon": -69.96,
         "kind": "summer"
       },
       {
-        "id": "csm",
-        "label": "Michigan",
-        "sub": "Center Stage Strings",
-        "lat": 42.28,
-        "lon": -83.74,
+        "id": "wpg",
+        "label": "Winnipeg, Manitoba",
+        "sub": "Agassiz International Cello Festival of Canada · Emerging Cellist",
+        "lat": 49.9,
+        "lon": -97.14,
+        "kind": "festival"
+      },
+      {
+        "id": "cgy",
+        "label": "Calgary, Alberta",
+        "sub": "Amici Stringfest · 2022",
+        "lat": 51.05,
+        "lon": -114.07,
         "kind": "summer"
       }
     ],
@@ -412,12 +402,24 @@
         "ott"
       ],
       [
+        "edm",
+        "cgy"
+      ],
+      [
+        "ott",
+        "csm"
+      ],
+      [
         "ott",
         "bow"
       ],
       [
         "ott",
-        "csm"
+        "tx"
+      ],
+      [
+        "ott",
+        "wpg"
       ]
     ]
   },

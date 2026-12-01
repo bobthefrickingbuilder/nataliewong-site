@@ -30,7 +30,7 @@
       <div style="display:grid;gap:18px;padding-bottom:8px">
         <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">About</p>
         <h1 data-fx="049-blur-in-words" style="font-size:clamp(48px,6.4vw,104px);line-height:.96">Biography</h1>
-        <p style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;color:#5C5560;max-width:40ch">Edmonton, Alberta to the University of Ottawa, with summers in Maine and Michigan.</p>
+        <p style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;color:#5C5560;max-width:40ch">From Edmonton, Alberta to Ottawa, with festivals in Texas, Michigan, Maine and Manitoba.</p>
       </div>
     </div>
   </section>
@@ -41,15 +41,16 @@
         <img src="photos/web/IMG_7374.jpg" alt="Natalie Wong smiling with her cello, studio portrait" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">
       </figure>
       <div style="display:grid;gap:22px;align-content:start;max-width:62ch">
-        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Natalie Wong<span class="nw-tbc" style="color:#5C5560">To confirm</span></p>
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Natalie Wong</p>
         <sc-for list="{{ bioLong }}" as="para" hint-placeholder-count="5">
           <p style="font-size:clamp(18px,1.4vw,20px);line-height:1.65;text-wrap:pretty">{{ para }}</p>
         </sc-for>
         <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;margin:12px 0 0;padding-top:24px;border-top:1px solid #8A8290;font-size:16px">
-          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Study</dt><dd style="margin:0">Bachelor of Music, fourth year, University of Ottawa</dd>
-          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Orchestra</dt><dd style="margin:0">Principal cello, Ottawa Pops Orchestra</dd>
-          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Mentorship</dt><dd style="margin:0">Ottawa Symphony Orchestra</dd>
-          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Outside music</dt><dd style="margin:0">Running, mountain biking, skiing, climbing</dd>
+          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Study</dt><dd style="margin:0">Bachelor of Music, University of Ottawa</dd>
+          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Orchestra</dt><dd style="margin:0">Principal cellist, Ottawa Pops Orchestra</dd>
+          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Mentorship</dt><dd style="margin:0">Mentorship cellist, Ottawa Symphony Orchestra</dd>
+          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Member</dt><dd style="margin:0">Local 180 Musicians’ Association</dd>
+          <dt style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;padding-top:3px">Outside music</dt><dd style="margin:0">First-degree black belt, karate</dd>
         </dl>
       </div>
     </div>
@@ -68,19 +69,14 @@
   <section id="teachers" data-band="dark" aria-labelledby="teachers-title" style="background:#141115;color:#FFFFFF;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
       <div style="display:grid;gap:18px">
-        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C;display:flex;align-items:center">Teachers and mentors<span class="nw-tbc" style="color:#A9A3B0">To confirm</span></p>
-        <h2 id="teachers-title" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Who she has studied with</h2>
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C;display:flex;align-items:center">Masterclasses</p>
+        <h2 id="teachers-title" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Who she has played for</h2>
       </div>
       <div style="display:grid;gap:40px">
-        <div style="display:grid;gap:8px;padding-bottom:32px;border-bottom:1px solid #6E6475">
-          <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Principal teacher</span>
-          <span style="font-family:var(--font-display);font-size:clamp(40px,4.4vw,60px);line-height:1.05">{{ principal.name }}</span>
-          <span style="font-size:16px;color:#A9A3B0">University of Ottawa</span>
-        </div>
         <div style="display:grid;gap:16px">
-          <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Lessons, masterclasses and festivals</span>
+          <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Masterclasses with</span>
           <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:32px">
-            <sc-for list="{{ others }}" as="n" hint-placeholder-count="14">
+            <sc-for list="{{ others }}" as="n" hint-placeholder-count="11">
               <li style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--font-display);font-size:22px;line-height:1.2">{{ n }}</li>
             </sc-for>
           </ul>
@@ -161,7 +157,7 @@
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const KIND = { home: 'Home', study: 'University', summer: 'Summer festival' };
+const KIND = { home: 'Home', study: 'University', summer: 'Summer festival', festival: 'Festival' };
 const PORTRAITS = [
   { file: 'IMG_7371.jpg', alt: 'Natalie Wong holding her cello, studio portrait', focal: '50% 30%' },
   { file: '150-587-0558_9fz7_198.jpg', alt: 'Natalie Wong playing cello in a red qipao against a blue backdrop', focal: '50% 35%' },
@@ -180,7 +176,7 @@ class Component extends DCLogic {
   renderVals() {
     const D = window.FS_DATA, s = this.state;
     const portraits = PORTRAITS.map(p => ({ ...p, src: 'photos/web/' + encodeURIComponent(p.file) }));
-    if (!D) return { kit: {}, portraits, others: [], places: [], principal: {}, bioLong: [], repGroups: [] };
+    if (!D) return { kit: {}, portraits, others: [], places: [], bioLong: [], repGroups: [] };
     const k = s.kit;
     const kit = {
       run: this.runKit, pct: Math.round(s.pct * 100) + '%',
@@ -193,7 +189,7 @@ class Component extends DCLogic {
     return {
       portraits,
       bioLong: D.bio.long, bioShort: D.bio.short,
-      principal: D.teachers.principal, others: D.teachers.others,
+      others: D.teachers.masterclasses,
       places: D.map.points.map(p => ({ ...p, kindLabel: KIND[p.kind] || '' })),
       repGroups: D.repertoire.groups.map((g, i) => { const on = s.open === i; return { ...g, id: 'rep-' + i, expanded: on ? 'true' : 'false', deco: on ? 'underline 2px' : 'none', dcol: on ? '#8C6D3F' : 'rgba(140,109,63,0)', off: on ? '.15em' : '.35em', icon: on ? 'nw-icon nw-i-minus' : 'nw-icon nw-i-plus', rows: on ? '1fr' : '0fr', count: g.placeholder ? 'To add' : '', toggle: () => this.setState({ open: on ? -1 : i }) }; }),
       kit

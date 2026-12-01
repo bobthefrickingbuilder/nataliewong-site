@@ -31,7 +31,7 @@
       <div class="nw-pagehead">
         <h1 data-fx="049-blur-in-words" style="font-size:clamp(64px,10vw,152px);line-height:.9;letter-spacing:-.01em">Concerts</h1>
         <div style="display:grid;gap:16px;padding-bottom:10px">
-          <p style="font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:#5C5560">Concertos, recitals and chamber music, in Ottawa and on tour.</p>
+          <p style="font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:#5C5560">Concertos, recitals and chamber music, as well as music for weddings and events.</p>
           <a href="Contact.dc.html" style="justify-self:start;font-size:15px;color:#A33842;text-underline-offset:5px">Booking enquiries</a>
         </div>
       </div>
@@ -47,7 +47,7 @@
   <section id="upcoming" data-band="light" aria-labelledby="up-title" style="background:#F7F4EE;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px) clamp(48px,6vw,80px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;gap:32px">
       <div style="display:grid;gap:14px">
-        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Upcoming<span class="nw-tbc" style="color:#5C5560">Placeholder dates</span></p>
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Upcoming</p>
         <h2 id="up-title" style="font-size:clamp(38px,4.2vw,60px);line-height:1.04">Upcoming performances</h2>
       </div>
       <ol style="list-style:none;margin:0;padding:0;border-top:1px solid #8A8290">
@@ -102,11 +102,10 @@
                   <img src="{{ p.pic }}" alt="{{ p.picAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:scale 700ms cubic-bezier(.22,.61,.36,1)" style-hover="scale:1.03">
                 </figure>
                 <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
-                  <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ p.f.day }} {{ p.f.monShort }} {{ p.f.year }}</span>
-                  <span class="nw-tbc" style="color:#5C5560">Placeholder</span>
+                  <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ p.when }}</span>
                 </div>
                 <h4 style="font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2vw,28px);line-height:1.15">{{ p.title }}</h4>
-                <p style="font-size:15px;color:#5C5560">{{ p.venue }} · {{ p.city }}</p>
+                <p style="font-size:15px;color:#5C5560">{{ p.place }}</p>
                 <div style="display:grid;gap:2px;padding-top:12px;border-top:1px solid #8A8290">
                   <sc-for list="{{ p.programme }}" as="w" hint-placeholder-count="1">
                     <p style="font-size:16px;line-height:1.5"><span style="font-variant:small-caps;letter-spacing:.05em">{{ w.composer }}</span>, <cite>{{ w.work }}</cite></p>
@@ -118,6 +117,23 @@
           </div>
         </div>
       </sc-for>
+    </div>
+  </section>
+
+  <section id="engagements" data-band="light" aria-labelledby="eng-title" style="background:#F7F4EE;padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,160px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Events</p>
+        <h2 id="eng-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Selected engagements</h2>
+      </div>
+      <ul style="list-style:none;margin:0;padding:0;border-top:1px solid #8A8290">
+        <sc-for list="{{ engagements }}" as="e" hint-placeholder-count="5">
+          <li style="display:grid;gap:4px;padding:20px 0;border-bottom:1px solid #8A8290">
+            <span style="font-family:var(--font-display);font-size:clamp(22px,2vw,28px);line-height:1.2">{{ e.title }}</span>
+            <span style="font-size:15px;color:#5C5560">{{ e.place }}</span>
+          </li>
+        </sc-for>
+      </ul>
     </div>
   </section>
 
@@ -136,21 +152,22 @@
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const FALLBACK = ['IMG_4480.jpg', 'IMG_9576.jpg', 'IMG_6081.jpg', 'IMG_4497.jpg'];
+const FALLBACK = ['IMG_9576.jpg', 'IMG_4497.jpg', 'IMG_9127.jpg', 'IMG_4489.jpg', '743b707b183a07b90576d2087ca56cb0.jpg'];
 class Component extends DCLogic {
   state = { ready: false };
   componentDidMount() { const go = () => (window.FS && window.FS_DATA ? this.setState({ ready: true }) : setTimeout(go, 25)); go(); }
   renderVals() {
-    if (!window.FS_DATA || !window.FS) return { upcoming: [], seasons: [], noUpcoming: false };
+    if (!window.FS_DATA || !window.FS) return { upcoming: [], seasons: [], noUpcoming: false, engagements: [] };
     const { up, past, next } = FS.perf();
     let k = 0;
     const dec = p => {
       const file = p.photo || FALLBACK[k++ % FALLBACK.length];
-      return { ...p, f: FS.fmt(p.date, p.time), hasWith: !!p.with, isNext: next && p.id === next.id, ics: () => FS.ics(p), pic: FS.photo(file), picAlt: p.photo ? `${p.title}, ${p.city}` : 'Natalie Wong in performance' };
+      const f = FS.fmt(p.date, p.time);
+      return { ...p, f, when: p.when || `${f.day} ${f.monShort} ${f.year}`, place: [p.venue, p.city].filter(Boolean).join(' · '), hasWith: !!p.with, isNext: next && p.id === next.id, ics: () => FS.ics(p), pic: FS.photo(file), picAlt: p.photo ? `${p.title}, ${p.city}` : 'Natalie Wong in performance' };
     };
     const bySeason = [];
-    past.slice().reverse().forEach(p => { const l = FS.season(p.date); let g = bySeason.find(x => x.label === l); if (!g) bySeason.push((g = { label: l, items: [] })); g.items.push(dec(p)); });
-    return { upcoming: up.map(dec), noUpcoming: !up.length, seasons: bySeason };
+    past.slice().reverse().forEach(p => { const l = FS.season(p.date); let g = bySeason.find(x => x.label === l); if (!g) bySeason.push((g = { label: l, items: [] })); const d = dec(p); if (d.when === l) d.when = 'Summer festival'; g.items.push(d); });
+    return { upcoming: up.map(dec), noUpcoming: !up.length, seasons: bySeason, engagements: (window.FS_DATA.engagements || {}).items || [] };
   }
 }
 </script>
