@@ -32,7 +32,7 @@ window.FS_DATA = {
   },
   statement: {
     "_help": "Two or three sentences in Natalie's voice. Lights up word by word. Draft for Natalie to rewrite.",
-    "text": "I grew up playing in Edmonton and now make my musical home in Ottawa. I play concertos, recitals and chamber music, as well as music for weddings and events, and I am booking performances for the coming seasons.",
+    "text": "A few sentences in Natalie's own words will go here, about the music she loves to play and what she hopes listeners take away from it.",
     "draft": true
   },
   media: {
