@@ -118,7 +118,7 @@
           <div style="border-bottom:1px solid #8A8290">
             <h3 style="margin:0;font-style:normal">
               <button type="button" aria-expanded="{{ g.expanded }}" aria-controls="{{ g.id }}" onClick="{{ g.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px 0;border:0;background:none;color:#141115;cursor:pointer;text-align:left" style-hover="color:#141115">
-                <span style="font-family:var(--font-display);font-style:italic;font-size:clamp(26px,2.4vw,34px);line-height:1.15;text-decoration:{{ g.deco }};text-decoration-color:#8C6D3F;text-underline-offset:.15em">{{ g.group }}</span>
+                <span style="font-family:var(--font-display);font-style:italic;font-size:clamp(26px,2.4vw,34px);line-height:1.15;text-decoration:underline 2px;text-decoration-color:{{ g.dcol }};text-underline-offset:{{ g.off }};transition:text-decoration-color .45s cubic-bezier(.22,.61,.36,1),text-underline-offset .45s cubic-bezier(.22,.61,.36,1)">{{ g.group }}</span>
                 <span style="display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;font-family:var(--font-text)">{{ g.count }}<span class="{{ g.icon }}" aria-hidden="true" style="color:#141115"></span></span>
               </button>
             </h3>
@@ -195,7 +195,7 @@ class Component extends DCLogic {
       bioLong: D.bio.long, bioShort: D.bio.short,
       principal: D.teachers.principal, others: D.teachers.others,
       places: D.map.points.map(p => ({ ...p, kindLabel: KIND[p.kind] || '' })),
-      repGroups: D.repertoire.groups.map((g, i) => { const on = s.open === i; return { ...g, id: 'rep-' + i, expanded: on ? 'true' : 'false', deco: on ? 'underline 2px' : 'none', icon: on ? 'nw-icon nw-i-minus' : 'nw-icon nw-i-plus', rows: on ? '1fr' : '0fr', count: g.placeholder ? 'To add' : '', toggle: () => this.setState({ open: on ? -1 : i }) }; }),
+      repGroups: D.repertoire.groups.map((g, i) => { const on = s.open === i; return { ...g, id: 'rep-' + i, expanded: on ? 'true' : 'false', deco: on ? 'underline 2px' : 'none', dcol: on ? '#8C6D3F' : 'rgba(140,109,63,0)', off: on ? '.15em' : '.35em', icon: on ? 'nw-icon nw-i-minus' : 'nw-icon nw-i-plus', rows: on ? '1fr' : '0fr', count: g.placeholder ? 'To add' : '', toggle: () => this.setState({ open: on ? -1 : i }) }; }),
       kit
     };
   }

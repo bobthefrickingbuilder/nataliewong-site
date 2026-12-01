@@ -52,7 +52,7 @@
         <ol style="list-style:none;padding:0;border-top:1px solid #8A8290">
           <sc-for list="{{ shoots }}" as="s" hint-placeholder-count="6">
             <li style="border-bottom:1px solid #8A8290">
-              <a href="#wall" onClick="{{ s.go }}" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 0;color:#141115;text-decoration:none" style-hover="text-decoration:underline">
+              <a href="#wall" onClick="{{ s.go }}" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 0;color:#141115;text-decoration:underline 1px transparent;text-underline-offset:.4em" style-hover="text-decoration-color:currentColor;text-underline-offset:.22em">
                 <span style="font-family:var(--font-display);font-size:clamp(24px,2.2vw,30px);line-height:1.15">{{ s.title }}</span>
                 <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ s.kind }}</span>
                 <span style="font-size:15px;color:#5C5560">{{ s.where }}</span>
@@ -148,7 +148,7 @@
 </main>
 
 <sc-if value="{{ showIndexBtn }}" hint-placeholder-val="{{ false }}">
-  <a href="#index" style="position:fixed;left:clamp(16px,3vw,32px);bottom:{{ indexBottom }};z-index:55;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:#EEE9E1;border:1px solid #8C6D3F;border-radius:2px;color:#141115;text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase" style-hover="text-decoration:underline">
+  <a href="#index" style="position:fixed;left:clamp(16px,3vw,32px);bottom:{{ indexBottom }};z-index:55;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:#EEE9E1;border:1px solid #8C6D3F;border-radius:2px;color:#141115;text-decoration:underline 1px transparent;text-underline-offset:.4em;font-size:14px;letter-spacing:.14em;text-transform:uppercase" style-hover="text-decoration-color:currentColor;text-underline-offset:.22em">
     <span aria-hidden="true" style="display:grid;gap:3px;width:16px"><span style="height:1px;background:#8C6D3F"></span><span style="height:1px;background:#8C6D3F"></span><span style="height:1px;background:#8C6D3F"></span><span style="height:1px;background:#8C6D3F"></span></span>Index
   </a>
 </sc-if>
@@ -157,7 +157,7 @@
   <div role="dialog" aria-modal="true" aria-label="{{ lb.alt }}" data-fx="130-view-transition-lightbox" onKeyDown="{{ lbKey }}" onClick="{{ lbBackdrop }}" style="position:fixed;inset:0;z-index:90;background:rgba(247,244,238,.97);color:#141115;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px clamp(16px,3vw,40px)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px">
       <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ lb.pos }}</span>
-      <button type="button" ref="{{ closeRef }}" onClick="{{ lbClose }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer" style-hover="text-decoration:underline"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
+      <button type="button" ref="{{ closeRef }}" onClick="{{ lbClose }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline 1px transparent;text-underline-offset:.4em" style-hover="text-decoration-color:currentColor;text-underline-offset:.22em"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
     </div>
     <div style="display:grid;place-items:center;min-height:0;padding:12px 0">
       <figure style="position:relative;margin:0;height:100%;max-height:82vh;max-width:100%;aspect-ratio:{{ lb.ratio }};background:#EEE9E1;view-transition-name:fs-photo">
@@ -166,9 +166,9 @@
       </figure>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:52px">
-      <button type="button" onClick="{{ lbPrev }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:15px;cursor:pointer" style-hover="text-decoration:underline"><span class="nw-icon nw-i-chevron-left" aria-hidden="true"></span>Previous</button>
+      <button type="button" onClick="{{ lbPrev }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline 1px transparent;text-underline-offset:.4em" style-hover="text-decoration-color:currentColor;text-underline-offset:.22em"><span class="nw-icon nw-i-chevron-left" aria-hidden="true"></span>Previous</button>
       <p style="font-size:15px;color:#5C5560;text-align:center">{{ lb.alt }} · Photo: {{ lb.credit }}</p>
-      <button type="button" onClick="{{ lbNext }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:15px;cursor:pointer" style-hover="text-decoration:underline">Next<span class="nw-icon nw-i-chevron-right" aria-hidden="true"></span></button>
+      <button type="button" onClick="{{ lbNext }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:#141115;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline 1px transparent;text-underline-offset:.4em" style-hover="text-decoration-color:currentColor;text-underline-offset:.22em">Next<span class="nw-icon nw-i-chevron-right" aria-hidden="true"></span></button>
     </div>
   </div>
 </sc-if>

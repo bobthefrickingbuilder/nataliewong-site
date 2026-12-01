@@ -34,7 +34,7 @@
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
         <nav aria-label="Main" style="display:flex;align-items:center;gap:clamp(24px,3vw,44px)">
           <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
-            <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="display:block;padding:8px 0;color:{{ l.color }};text-decoration:{{ l.deco }};text-decoration-color:#8C6D3F;text-underline-offset:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:{{ l.weight }}" style-hover="color:#141115;text-decoration:underline 1px;text-decoration-color:#8C6D3F">{{ l.name }}</a>
+            <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="display:block;padding:8px 0;color:{{ l.color }};text-decoration:underline;text-decoration-thickness:{{ l.thick }};text-decoration-color:{{ l.dcol }};text-underline-offset:{{ l.off }};font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:{{ l.weight }}" style-hover="color:#141115;text-decoration-color:#8C6D3F;text-underline-offset:8px">{{ l.name }}</a>
           </sc-for>
         </nav>
       </sc-if>
@@ -127,7 +127,7 @@ class Component extends DCLogic {
     const cur = this.props.current || 'none', s = this.state, tr = s.track;
     const links = LINKS.map(l => {
       const on = cur === l.key;
-      return { ...l, aria: on ? 'page' : undefined, color: on ? '#141115' : '#5C5560', weight: on ? 700 : 500, deco: on ? 'underline 2px' : 'none', italic: on ? 'italic' : 'normal' };
+      return { ...l, aria: on ? 'page' : undefined, color: on ? '#141115' : '#5C5560', weight: on ? 700 : 500, deco: on ? 'underline 2px' : 'none', thick: on ? '2px' : '1px', dcol: on ? '#8C6D3F' : 'rgba(140,109,63,0)', off: on ? '8px' : '12px', italic: on ? 'italic' : 'normal' };
     });
     return {
       links, wide: !s.narrow, narrow: s.narrow,

@@ -11,6 +11,18 @@
   FS.photo = f => 'photos/web/' + encodeURIComponent(f);
   FS.ready = cb => { const go = () => (window.FS_DATA ? cb(window.FS_DATA) : setTimeout(go, 20)); go(); };
 
+  /* Smooth text states: every link and button eases its colour and underline instead of snapping.
+     Underlines that appear on hover are drawn transparent first, then fade in while lifting into place. */
+  (function smoothText() {
+    const E = 'cubic-bezier(.22,.61,.36,1)';
+    const st = document.createElement('style');
+    st.textContent = `
+      :where(a,button,summary,[role="button"]){transition:color .35s ${E},background-color .35s ${E},border-color .35s ${E},text-decoration-color .45s ${E},text-decoration-thickness .35s ${E},text-underline-offset .45s ${E}}
+      :where(.nw-nav__brand .nw-wordmark,.nw-menu__link span:not(.nw-numeral),.nw-hl__title,.nw-tile__title,.nw-acc__title,.nw-seg__btn span,.nw-btn__label){text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.4em;transition:color .35s ${E},text-decoration-color .45s ${E},text-decoration-thickness .35s ${E},text-underline-offset .45s ${E}}
+      @media (prefers-reduced-motion:reduce){:where(a,button,summary,[role="button"]),:where(.nw-hl__title,.nw-tile__title,.nw-acc__title,.nw-seg__btn span,.nw-btn__label){transition-duration:.01s}}`;
+    document.head.appendChild(st);
+  })();
+
   /* Arriving from the opening animation: hold the page back, pause, then let it fade up gently */
   (function arrive() {
     let on = false;
@@ -303,11 +315,11 @@
   H['049'] = el => {
     if (!FS.motion()) return; const words = [];
     const walk = n => [...n.childNodes].forEach(c => {
-      if (c.nodeType === 3) { const frag = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p)); else { const s = document.createElement('span'); s.textContent = p; s.style.cssText = 'display:inline-block;opacity:0;transform:translateY(.08em);transition:opacity 900ms cubic-bezier(.22,.61,.36,1),transform 900ms cubic-bezier(.22,.61,.36,1)'; words.push(s); frag.appendChild(s); } }); c.replaceWith(frag); }
+      if (c.nodeType === 3) { const frag = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p)); else { const s = document.createElement('span'); s.textContent = p; s.style.cssText = 'display:inline-block;opacity:0;filter:blur(5px);transform:translateY(.14em);transition:opacity 1100ms cubic-bezier(.22,.61,.36,1),transform 1100ms cubic-bezier(.22,.61,.36,1),filter 1100ms cubic-bezier(.22,.61,.36,1)'; words.push(s); frag.appendChild(s); } }); c.replaceWith(frag); }
       else if (c.nodeType === 1) walk(c);
     });
     walk(el);
-    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { words.forEach((w, i) => { w.style.transitionDelay = i * 60 + 'ms'; w.style.opacity = 1; w.style.filter = 'none'; w.style.transform = 'none'; }); o.disconnect(); } }); o.observe(el);
+    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { words.forEach((w, i) => { w.style.transitionDelay = i * 70 + 'ms'; w.style.opacity = 1; w.style.filter = 'none'; w.style.transform = 'none'; }); o.disconnect(); } }); o.observe(el);
   };
   H['007'] = el => {
     if (!FS.motion()) return; const ws = [...el.querySelectorAll('[data-w]')], lit = el.dataset.lit || '#A33842', dim = 'rgba(20,17,21,.2)';
