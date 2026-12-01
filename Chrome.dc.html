@@ -27,9 +27,9 @@
 
   <header data-fx="153-smart-header" style="position:fixed;top:0;left:0;right:0;height:76px;z-index:50;background:{{ headerBg }};backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid {{ headerRule }};color:#141115;transform:{{ headerY }};transition:transform 320ms cubic-bezier(.22,.61,.36,1),background 320ms ease,border-color 320ms ease;view-transition-name:fs-header">
     <div style="max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:32px">
-      <a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141115;flex:none;font-family:var(--font-display);font-size:26px;line-height:1;letter-spacing:.01em"><img src="logo.svg" alt="" width="46" height="46" style="display:block;flex:none"><span style="display:flex;align-items:baseline;gap:.3em">
-        <span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></span>
-      </a>
+      <div style="display:flex;align-items:center;gap:14px;flex:none"><a href="Landing.dc.html" aria-label="Play the opening" title="Play the opening" style="display:block;flex:none;line-height:0"><img src="logo.svg" alt="" width="46" height="46" style="display:block"></a><a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:baseline;gap:.3em;text-decoration:none;color:#141115;font-family:var(--font-display);font-size:26px;line-height:1;letter-spacing:.01em">
+        <span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span>
+      </a></div>
 
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
         <nav aria-label="Main" style="display:flex;align-items:center;gap:clamp(24px,3vw,44px)">
@@ -48,7 +48,7 @@
   <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
     <div id="fs-menu" role="dialog" aria-modal="true" aria-label="Menu" data-fx="144-fullscreen-menu" style="position:fixed;inset:0;z-index:80;background:#F7F4EE;color:#141115;display:flex;flex-direction:column;padding:0 clamp(20px,5vw,72px) 32px">
       <div style="display:flex;align-items:center;justify-content:space-between;height:76px;flex:none">
-        <a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141115;font-family:var(--font-display);font-size:26px;line-height:1"><img src="logo.svg" alt="" width="46" height="46" style="display:block;flex:none"><span style="display:flex;align-items:baseline;gap:.3em"><span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></span></a>
+        <div style="display:flex;align-items:center;gap:14px"><a href="Landing.dc.html" aria-label="Play the opening" title="Play the opening" style="display:block;flex:none;line-height:0"><img src="logo.svg" alt="" width="46" height="46" style="display:block"></a><a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:baseline;gap:.3em;text-decoration:none;color:#141115;font-family:var(--font-display);font-size:26px;line-height:1"><span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></a></div>
         <button type="button" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
       </div>
       <nav aria-label="Main" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #8A8290">
