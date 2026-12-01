@@ -40,7 +40,7 @@
       </sc-if>
 
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <button type="button" aria-expanded="{{ menuExpanded }}" aria-controls="fs-menu" onClick="{{ openMenu }}" style="display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:underline 1px;text-decoration-color:#8C6D3F;text-underline-offset:8px">Menu</button>
+        <button type="button" class="fs-mbtn" aria-expanded="{{ menuExpanded }}" aria-controls="fs-menu" onClick="{{ openMenu }}"><span>Menu</span><span class="fs-mbtn__i" aria-hidden="true"><i></i><i></i></span></button>
       </sc-if>
     </div>
   </header>
@@ -49,13 +49,13 @@
     <div id="fs-menu" role="dialog" aria-modal="true" aria-label="Menu" data-fx="144-fullscreen-menu" style="position:fixed;inset:0;z-index:80;background:#F7F4EE;color:#141115;display:flex;flex-direction:column;padding:0 clamp(20px,5vw,72px) 32px">
       <div style="display:flex;align-items:center;justify-content:space-between;height:76px;flex:none">
         <div style="display:flex;align-items:center;gap:14px"><a href="Landing.dc.html" aria-label="Play the opening" title="Play the opening" style="display:block;flex:none;line-height:0"><img src="logo.svg" alt="" width="46" height="46" style="display:block"></a><a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:baseline;gap:.3em;text-decoration:none;color:#141115;font-family:var(--font-display);font-size:26px;line-height:1"><span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></a></div>
-        <button type="button" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
+        <button type="button" class="fs-mbtn" onClick="{{ closeMenu }}"><span>Close</span><span class="fs-mbtn__x" aria-hidden="true"><i></i><i></i></span></button>
       </div>
       <nav aria-label="Main" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #8A8290">
         <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
-          <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(20,17,21,.12);color:#141115;text-decoration:none;font-family:var(--font-display);font-size:clamp(40px,11vw,60px);line-height:1;font-style:{{ l.italic }}">
+          <a href="{{ l.href }}" aria-current="{{ l.aria }}" class="fs-mlink" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(20,17,21,.12);color:#141115;text-decoration:none;font-family:var(--font-display);font-size:clamp(40px,11vw,60px);line-height:1;font-style:{{ l.italic }}">
             <span style="text-decoration:{{ l.deco }};text-decoration-color:#8C6D3F;text-underline-offset:10px">{{ l.name }}</span>
-            <span class="nw-icon nw-i-arrow-right" aria-hidden="true" style="color:#8C6D3F"></span>
+            <span class="nw-icon nw-i-arrow-right fs-mlink__a" aria-hidden="true" style="color:#8C6D3F"></span>
           </a>
         </sc-for>
       </nav>
@@ -101,7 +101,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.mq = matchMedia('(max-width: 859px)');
-    this.onMq = () => this.setState({ narrow: this.mq.matches, menu: this.mq.matches ? this.state.menu : false });
+    this.onMq = () => { if (!this.mq.matches) document.documentElement.style.overflow = ''; this.setState({ narrow: this.mq.matches, menu: this.mq.matches ? this.state.menu : false }); };
     this.onMq(); this.mq.addEventListener('change', this.onMq);
     this.lastY = scrollY;
     this.onScroll = () => {
@@ -112,7 +112,7 @@ class Component extends DCLogic {
       if (hidden !== this.state.hidden || top !== this.state.top || scrolled !== this.state.scrolled || Math.abs(prog - this.state.prog) > 0.004) this.setState({ hidden: hidden && !this.state.menu, top, prog, scrolled });
     };
     addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
-    this.onKey = e => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+    this.onKey = e => { if (e.key === 'Escape' && this.state.menu) this.menuOut(); };
     addEventListener('keydown', this.onKey);
     const go = () => {
       if (!window.FS) return setTimeout(go, 30);
@@ -121,6 +121,24 @@ class Component extends DCLogic {
     };
     go();
   }
+  /* Full-screen menu: the entrance is CSS (fs-runtime), so it starts the moment the sheet mounts */
+  menuOpen() {
+    this.setState({ menu: true });
+    document.documentElement.style.overflow = 'hidden';
+    const go = (n = 0) => { const b = document.querySelector('#fs-menu button'); if (b) b.focus({ preventScroll: true }); else if (n < 30) requestAnimationFrame(() => go(n + 1)); };
+    requestAnimationFrame(() => go());
+  }
+
+  menuOut() {
+    if (this.closing) return;
+    const m = document.getElementById('fs-menu'), done = () => { this.closing = false; this.setState({ menu: false }); document.documentElement.style.overflow = ''; const b = document.querySelector('button[aria-controls="fs-menu"]'); b && b.focus({ preventScroll: true }); };
+    if (!m || !window.FS || !FS.motion()) return done();
+    this.closing = true;
+    const E = 'cubic-bezier(.4,0,.2,1)', links = [...m.querySelectorAll('nav a')];
+    links.reverse().forEach((a, i) => a.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 260, delay: i * 35, easing: E, fill: 'forwards' }));
+    m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 140, easing: E, fill: 'forwards' }).finished.then(done, done);
+  }
+
   componentWillUnmount() { removeEventListener('scroll', this.onScroll); removeEventListener('keydown', this.onKey); this.mq.removeEventListener('change', this.onMq); this.unP && this.unP(); }
 
   renderVals() {
@@ -135,7 +153,7 @@ class Component extends DCLogic {
       headerBg: s.scrolled || s.narrow ? 'rgba(247,244,238,.94)' : 'rgba(247,244,238,0)',
       headerRule: s.scrolled ? 'rgba(20,17,21,.14)' : 'rgba(20,17,21,0)',
       menu: s.menu, menuExpanded: s.menu ? 'true' : 'false',
-      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      openMenu: () => this.menuOpen(), closeMenu: () => this.menuOut(),
       hasTrack: !!tr, track: tr || { work: '', composer: '' }, playing: s.playing, paused: !s.playing,
       playLabel: s.playing ? 'Now playing' : 'Paused', playWeight: s.playing ? 700 : 500, coneColor: s.playing ? '#A33842' : '#8A8290',
       resumeLabel: 'Play',

@@ -19,8 +19,85 @@
     st.textContent = `
       :where(a,button,summary,[role="button"]){transition:color .35s ${E},background-color .35s ${E},border-color .35s ${E},text-decoration-color .45s ${E},text-decoration-thickness .35s ${E},text-underline-offset .45s ${E}}
       :where(.nw-nav__brand .nw-wordmark,.nw-menu__link span:not(.nw-numeral),.nw-hl__title,.nw-tile__title,.nw-acc__title,.nw-seg__btn span,.nw-btn__label){text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.4em;transition:color .35s ${E},text-decoration-color .45s ${E},text-decoration-thickness .35s ${E},text-underline-offset .45s ${E}}
+      .fs-mbtn{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s ${E}}
+      .fs-mbtn:active{opacity:.6}
+      .fs-mbtn:focus-visible{outline:2px solid #A33842;outline-offset:4px}
+      .fs-mbtn__i{display:grid;gap:6px;width:22px}
+      .fs-mbtn__i i{display:block;height:1px;background:#141115;transition:width .5s ${E}}
+      .fs-mbtn__i i:last-child{width:14px;justify-self:end;background:#8C6D3F}
+      .fs-mbtn:hover .fs-mbtn__i i:last-child,.fs-mbtn:focus-visible .fs-mbtn__i i:last-child{width:22px}
+      .fs-mbtn__x{position:relative;width:20px;height:20px}
+      .fs-mbtn__x i{position:absolute;left:0;right:0;top:50%;height:1px;background:#141115;transform:rotate(45deg);animation:fs-x1 .65s ${E} .12s backwards}
+      .fs-mbtn__x i:last-child{background:#8C6D3F;transform:rotate(-45deg);animation-name:fs-x2}
+      @keyframes fs-x1{from{transform:translateY(-3.5px) rotate(0)}}
+      @keyframes fs-x2{from{transform:translateY(3.5px) rotate(0)}}
+      .fs-mlink__a{transition:transform .45s ${E}}
+      .fs-mlink:hover .fs-mlink__a,.fs-mlink:focus-visible .fs-mlink__a{transform:translateX(6px)}
+      #fs-menu{animation:fs-m-fade .42s ${E} both}
+      #fs-menu>div:first-child{animation:fs-m-down .6s ${E} .06s backwards}
+      #fs-menu nav a{animation:fs-m-rise .76s ${E} backwards}
+      #fs-menu nav a:nth-child(1){animation-delay:.14s}#fs-menu nav a:nth-child(2){animation-delay:.21s}#fs-menu nav a:nth-child(3){animation-delay:.28s}
+      #fs-menu nav a:nth-child(4){animation-delay:.35s}#fs-menu nav a:nth-child(5){animation-delay:.42s}#fs-menu nav a:nth-child(6){animation-delay:.49s}
+      #fs-menu>p:last-child{animation:fs-m-fade .7s ${E} .5s backwards}
+      @keyframes fs-m-fade{from{opacity:0}}
+      @keyframes fs-m-down{from{opacity:0;transform:translateY(-8px)}}
+      @keyframes fs-m-rise{from{opacity:0;transform:translateY(26px)}}
+      @media (prefers-reduced-motion:reduce){.fs-mbtn__x i,#fs-menu,#fs-menu *{animation:none!important}}
       @media (prefers-reduced-motion:reduce){:where(a,button,summary,[role="button"]),:where(.nw-hl__title,.nw-tile__title,.nw-acc__title,.nw-seg__btn span,.nw-btn__label){transition-duration:.01s}}`;
     document.head.appendChild(st);
+  })();
+
+  /* Page entrance: every piece of text eases in the way the titles do.
+     Text already on screen rises in a gentle stagger just after the title; text further down
+     waits and fades up as it scrolls into view. Blocks that already have their own effect keep it. */
+  (function entrance() {
+    if (!FS.motion() || !document.animate && !Element.prototype.animate) return;
+    if (/Landing/.test(location.pathname)) return;
+    const root = document.documentElement;
+    const st = document.createElement('style');
+    st.textContent = 'html.fs-pre main,html.fs-pre footer{opacity:0}';
+    document.head.appendChild(st);
+    root.classList.add('fs-pre');
+    const E = 'cubic-bezier(.22,.61,.36,1)';
+    const SKIP = '[data-fx^="049"],[data-fx^="001"],[data-fx^="143"],[data-fx^="900"],[data-fx^="127"],[data-fx^="130"],[role="dialog"],[aria-hidden="true"]';
+    const BLOCK = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd,label,a,button,input,textarea,select,cite,time';
+    const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const K = [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }];
+    const io = new IntersectionObserver(es => {
+      let n = 0;
+      es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const a = e.target.__fsIn; if (a) { a.effect.updateTiming({ delay: Math.min(n++, 6) * 80 }); a.play(); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    const run = () => {
+      const scope = [...document.querySelectorAll('main, footer')];
+      const picked = [];
+      scope.forEach(sc => sc.querySelectorAll('*').forEach(el => {
+        if (el.closest(SKIP) || el.closest('header')) return;
+        if (!(el.matches(BLOCK) || hasText(el))) return;
+        if (picked.some(p => p.contains(el))) return;
+        if (!el.getClientRects().length) return;
+        const pos = getComputedStyle(el).position; if (pos === 'fixed' || pos === 'sticky') return;
+        picked.push(el);
+      }));
+      let i = 0;
+      picked.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.94 && r.bottom > 0) {
+          el.animate(K, { duration: 1000, delay: 220 + Math.min(i++, 10) * 75, easing: E, fill: 'backwards' });
+        } else {
+          const a = el.animate(K, { duration: 1000, easing: E, fill: 'backwards' }); a.pause(); a.currentTime = 0;
+          el.__fsIn = a; io.observe(el);
+        }
+      });
+      root.classList.remove('fs-pre');
+    };
+    const start = () => {
+      if (root.classList.contains('fs-arrive')) return setTimeout(start, 40);
+      if (!document.querySelector('main h1, main h2')) return setTimeout(start, 30);
+      FS.mount && FS.mount();
+      requestAnimationFrame(run);
+    };
+    start();
+    setTimeout(() => root.classList.remove('fs-pre'), 3000); /* never leave the page hidden */
   })();
 
   /* Arriving from the opening animation: hold the page back, pause, then let it fade up gently */
@@ -41,9 +118,7 @@
       document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, easing: E });
       const hero = document.querySelector('main section');
       const col = hero && hero.querySelector('div > div');
-      const items = col ? [...col.children] : [];
       const pic = hero && hero.querySelector('figure');
-      items.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { delay: 250 + i * 110, duration: 1100, easing: E, fill: 'backwards' }));
       if (pic) pic.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 450, duration: 1500, easing: E, fill: 'backwards' });
     };
     const wait = () => (document.querySelector('main h1') ? requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(reveal, 350))) : setTimeout(wait, 30));

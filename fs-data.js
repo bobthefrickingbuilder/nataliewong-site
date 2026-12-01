@@ -27,7 +27,7 @@ window.FS_DATA = {
   },
   intro: {
     _help: "Short line under the name on Prelude.",
-    text: "Cellist from Edmonton, Alberta. Fourth-year Bachelor of Music at the University of Ottawa, studying with Paul Marleyn.",
+    text: "Cellist from Edmonton, Alberta.",
     confirm: true
   },
   statement: {
