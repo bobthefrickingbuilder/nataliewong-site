@@ -483,8 +483,7 @@
     const st = document.createElement('style');
     st.textContent = `.fs-cue{position:absolute;left:50%;bottom:14px;translate:-50% 10px;display:grid;justify-items:center;gap:6px;min-width:44px;min-height:44px;padding:6px 10px;border:0;background:none;color:#5C5560;font:inherit;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.22,.61,.36,1),translate .9s cubic-bezier(.22,.61,.36,1),color .2s}
       .fs-cue.is-on{opacity:1;translate:-50% 0;pointer-events:auto}
-      .fs-cue--left{position:fixed;bottom:18px;z-index:5;translate:0 10px;justify-items:start;padding-left:0}
-      .fs-cue--left.is-on{translate:0 0}
+      .fs-cue--pin{position:fixed;bottom:18px;z-index:5}
       .fs-cue:hover,.fs-cue:focus-visible{color:#141115}
       .fs-cue__line{position:relative;width:1px;height:24px;background:#D8D1C6;overflow:hidden}
       .fs-cue__line::after{content:"";position:absolute;left:0;top:0;width:1px;height:9px;background:#141115;animation:fs-cue 2.2s cubic-bezier(.65,0,.35,1) infinite}
@@ -495,13 +494,12 @@
   H['900'] = el => {
     const delay = +(el.dataset.delay || 3000);
     const hide = () => el.classList.remove('is-on');
-    /* side-by-side hero: line the cue up under the text column, clear of the photo */
+    /* side-by-side hero: pin the cue to the bottom of the window so it is fully visible */
     const sec = el.closest('section'), h1 = sec && sec.querySelector('h1'), fig = sec && sec.querySelector('figure');
     const place = () => {
       if (!h1 || !fig) return;
       const a = h1.getBoundingClientRect(), b = fig.getBoundingClientRect(), side = b.left > a.left + 40 && Math.abs(b.top - a.top) < b.height;
-      el.classList.toggle('fs-cue--left', side);
-      el.style.left = side ? a.left + 'px' : '';
+      el.classList.toggle('fs-cue--pin', side);
     };
     place(); addEventListener('resize', place); setTimeout(place, 600);
     const t = setTimeout(() => { if (scrollY < 40) el.classList.add('is-on'); }, delay);
