@@ -20,93 +20,137 @@
 <script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
 <script src="fs-data.js"></script>
 <script src="fs-runtime.js"></script>
-<style>@view-transition{navigation:auto}body{background:#F7F4EE}</style>
+<style>@view-transition{navigation:auto}body{background:#F7F4EE;overflow:hidden}.ln-c{position:absolute;width:22px;height:22px;border-style:solid;border-color:#141115;opacity:0}.ln-meta{position:absolute;margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8C6D3F;opacity:0}.ln-frame{position:absolute;border:1.5px solid #141115;opacity:0;pointer-events:none}.ln-rule{position:absolute;height:2px;margin-top:-1px;background:#8C6D3F;opacity:0;pointer-events:none}.ln-name{margin:0;font-style:normal;font-family:var(--font-display);font-weight:400;line-height:1;letter-spacing:-.01em;font-size:12vw}.ln-l{display:inline-block;will-change:transform,opacity}.ln-N,.ln-W,.ln-r{opacity:0}.ln-sp{display:inline-block;width:.24em}.ln-line{display:block;width:min(240px,40vw);height:1px;background:#8C6D3F;transform:scaleX(0)}.ln-tag{margin:0;font-size:clamp(11.5px,1vw,13px);letter-spacing:.26em;text-transform:uppercase;color:#5C5560;opacity:0;text-align:center}.ln-foot{opacity:0}.ln-track{position:relative;display:block;width:min(160px,30vw);height:1px;background:#D8D1C6;overflow:hidden}.ln-prog{position:absolute;inset:0;background:#141115;transform:scaleX(0);transform-origin:left}@media (max-width:700px){.ln-name{text-align:center;line-height:.95}.ln-name>span{white-space:normal!important}.ln-sp{display:block;width:auto;height:0}.ln-tag{letter-spacing:.18em;max-width:80vw;line-height:1.7}}@media (prefers-reduced-motion:reduce){.ln-c,.ln-meta,.ln-N,.ln-W,.ln-r,.ln-tag,.ln-foot{opacity:1}.ln-line{transform:none}}</style>
 </helmet>
-<main ref="{{ stage }}" data-screen-label="Landing" data-fx="154-preloaders" style="position:relative;height:100svh;min-height:560px;overflow:hidden;background:#F7F4EE;color:#141115;display:flex;flex-direction:column;padding:20px clamp(20px,4vw,56px) 0">
-  <canvas ref="{{ beamsRef }}" aria-hidden="true" style="display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+<main ref="{{ stage }}" data-screen-label="Landing" class="ln" style="position:fixed;inset:0;overflow:hidden;background:#F7F4EE;color:#141115;visibility:hidden">
+  <span class="ln-c" style="top:20px;left:20px;border-width:1px 0 0 1px"></span>
+  <span class="ln-c" style="top:20px;right:20px;border-width:1px 1px 0 0"></span>
+  <span class="ln-c" style="bottom:20px;left:20px;border-width:0 0 1px 1px"></span>
+  <span class="ln-c" style="bottom:20px;right:20px;border-width:0 1px 1px 0"></span>
 
-  <div ref="{{ topRef }}" style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px">
-    <img src="logo.svg" alt="" aria-hidden="true" width="46" height="46" style="display:block">
-  </div>
+  <p class="ln-meta" style="top:clamp(28px,4vh,44px);left:clamp(48px,5vw,72px)">Cellist</p>
+  <p class="ln-meta" style="top:clamp(28px,4vh,44px);right:clamp(48px,5vw,72px)">Edmonton → Ottawa</p>
 
-  <div style="position:relative;z-index:2;flex:1;min-height:0;display:flex;justify-content:center;padding:8px 0 20px">
-    <div ref="{{ frameRef }}" style="position:relative;height:100%;aspect-ratio:4/5;max-width:100%;background:#EEE9E1;--r:150%;-webkit-mask-image:radial-gradient(circle at 50% 38%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 38%,#000 var(--r),transparent calc(var(--r) + 14%))">
-      <span style="position:absolute;inset:10px;border:1px dashed #8A8290;display:grid;place-items:center;text-align:center;padding:16px;font-size:11px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:#5C5560">Photo to come<br>agassiz-festival-profile.jpg</span>
-      <img ref="{{ imgRef }}" src="photos/web/agassiz-festival-profile.jpg" alt="Natalie Wong smiling, against a grey backdrop" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%">
-      <canvas ref="{{ cloudRef }}" aria-hidden="true" style="display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <span class="ln-frame" aria-hidden="true"></span>
+  <span class="ln-rule" aria-hidden="true"></span>
+
+  <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
+    <div style="display:grid;justify-items:center;gap:clamp(14px,2.4vh,26px)">
+      <h1 class="ln-name" aria-label="Natalie Wong"><span aria-hidden="true" style="white-space:nowrap"><span class="ln-l ln-N">N</span><span class="ln-l ln-r">a</span><span class="ln-l ln-r">t</span><span class="ln-l ln-r">a</span><span class="ln-l ln-r">l</span><span class="ln-l ln-r">i</span><span class="ln-l ln-r">e</span><span class="ln-sp"></span><em style="font-style:italic;color:#A33842"><span class="ln-l ln-W">W</span><span class="ln-l ln-r">o</span><span class="ln-l ln-r">n</span><span class="ln-l ln-r">g</span></em></span></h1>
+      <span class="ln-line" aria-hidden="true"></span>
+      <p class="ln-tag">Concertos · Recitals · Chamber music</p>
     </div>
   </div>
 
-  <div ref="{{ metaRef }}" style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Cellist · Edmonton → Ottawa</p>
-    <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" href="Prelude.dc.html" icon="arrow-right" on-click="{{ enter }}" hint-size="140px,48px">Enter</x-import>
+  <div class="ln-foot" style="position:absolute;left:clamp(48px,5vw,72px);right:clamp(48px,5vw,72px);bottom:clamp(28px,4vh,44px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <span class="ln-track" aria-hidden="true"><span class="ln-prog"></span></span>
+    <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" href="Prelude.dc.html" icon="arrow-right" hint-size="140px,48px">Enter</x-import>
   </div>
-
-  <h1 style="position:relative;z-index:3;font-style:normal;margin:4px 0 0;line-height:.78;padding-bottom:2.2vw;overflow:visible">
-    <span ref="{{ nameRef }}" style="display:inline-block;white-space:nowrap;font-family:var(--font-display);font-size:17.4vw;letter-spacing:-.01em">Natalie <em style="font-style:italic;color:#A33842">Wong</em></span>
-  </h1>
 </main>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+const HOME = 'Prelude.dc.html';
 class Component extends DCLogic {
   state = {};
-  stage = React.createRef(); beamsRef = React.createRef(); grainRef = React.createRef(); topRef = React.createRef();
-  frameRef = React.createRef(); imgRef = React.createRef(); cloudRef = React.createRef(); metaRef = React.createRef(); nameRef = React.createRef();
+  stage = React.createRef();
 
   componentDidMount() {
-    this.fit(); if (document.fonts) document.fonts.load('100px "Instrument Serif"').then(this.fit, this.fit);
-    [400, 1200].forEach(t => setTimeout(this.fit, t));
-    addEventListener('resize', this.fit);
-    const go = () => (window.FS && window.FS_DATA ? this.init() : setTimeout(go, 25)); go();
+    const go = () => (window.FS ? this.ready() : setTimeout(go, 25)); go();
   }
-  componentWillUnmount() { removeEventListener('resize', this.fit); removeEventListener('keydown', this.skip); }
-  fit = () => { const n = this.nameRef.current; if (!n) return; const w = n.parentElement.clientWidth; n.style.fontSize = '100px'; n.style.fontSize = (100 * w) / n.scrollWidth * 0.99 + 'px'; };
+  componentWillUnmount() { clearTimeout(this.timer); removeEventListener('keydown', this.onKey); removeEventListener('resize', this.onResize); }
 
-  init() {
-    try { CSS.registerProperty({ name: '--r', syntax: '<percentage>', inherits: false, initialValue: '150%' }); } catch (e) {}
-    const target = () => { const s = this.stage.current.getBoundingClientRect(), f = this.frameRef.current.getBoundingClientRect(); return [(f.left + f.width / 2 - s.left) / s.width, (f.top + f.height * 0.38 - s.top) / s.height]; };
-    this.beams = { draw() {}, play() {} }; /* light beams removed */
-    let seen = false; try { seen = sessionStorage.getItem('fs-intro') === '1'; sessionStorage.setItem('fs-intro', '1'); } catch (e) {}
-    if (seen || !FS.motion()) { this.beams.draw(1); return; }
-    this.play();
+  ready() {
+    const fonts = document.fonts ? Promise.race([document.fonts.load('100px "Instrument Serif"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+    fonts.then(() => requestAnimationFrame(() => this.start()));
   }
-  play() {
-    const E = 'cubic-bezier(.22,.61,.36,1)', anims = (this.anims = []);
-    const A = (el, k, o) => el && el.animate && anims.push(el.animate(k, { fill: 'both', easing: E, ...o }));
-    this.beams.play();
-    A(this.frameRef.current, [{ opacity: 0 }, { opacity: 1 }], { delay: 150, duration: 1200 });
-    A(this.nameRef.current, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { delay: 500, duration: 1100 });
-    A(this.topRef.current, [{ opacity: 0 }, { opacity: 1 }], { delay: 900, duration: 700 });
-    A(this.metaRef.current, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: 1000, duration: 700 });
-    if (false) { /* point-cloud reveal removed */
-      const cv = this.cloudRef.current, img = this.imgRef.current;
-      if (img && img.style.display !== 'none') {
-        img.style.opacity = 0;
-        FS.pointCloud(cv, img.currentSrc || img.src, 1250).then(() => {
-          anims.push(cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'both' }));
-          anims.push(img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: 'both' }));
-        }).catch(() => { img.style.opacity = ''; });
-      }
+
+  q = s => this.stage.current.querySelector(s);
+  qa = s => [...this.stage.current.querySelectorAll(s)];
+
+  /* Size the name so it fills most of the width without crowding the height */
+  fit() {
+    const n = this.q('.ln-name'); n.style.fontSize = '100px';
+    const w = n.scrollWidth || 1;
+    n.style.fontSize = Math.min((innerWidth * 0.84 * 100) / w, innerHeight * 0.3) + 'px';
+  }
+
+  start() {
+    const st = this.stage.current; if (!st) return;
+    this.fit();
+    this.onResize = () => { if (this.done) this.fit(); }; addEventListener('resize', this.onResize);
+    this.onKey = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') this.leave(); }; addEventListener('keydown', this.onKey);
+    st.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) this.leave(); });
+
+    const N = this.q('.ln-N'), W = this.q('.ln-W'), rest = this.qa('.ln-r'), frame = this.q('.ln-frame'), rule = this.q('.ln-rule');
+    const corners = this.qa('.ln-c'), metas = this.qa('.ln-meta'), line = this.q('.ln-line'), tag = this.q('.ln-tag'), foot = this.q('.ln-foot'), prog = this.q('.ln-prog');
+    const E = 'cubic-bezier(.22,.61,.36,1)', IO = 'cubic-bezier(.65,0,.35,1)';
+    const A = (el, k, o) => el.animate(k, { fill: 'both', easing: E, ...o });
+    st.style.visibility = 'visible';
+
+    if (!FS.motion()) {
+      [frame, rule].forEach(el => (el.style.display = 'none'));
+      A(st, [{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+      A(prog, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 3200, easing: 'linear' });
+      this.timer = setTimeout(() => this.leave(), 3600);
+      return;
     }
-    this.skip = () => this.finish();
-    addEventListener('keydown', this.skip, { once: true });
-    this.stage.current.addEventListener('pointerdown', this.skip, { once: true });
+
+    /* Measure where N and W end up in the finished name, then start them as the logo */
+    const fs = parseFloat(this.q('.ln-name').style.fontSize);
+    const logo = Math.max(38, Math.min(64, innerWidth * 0.08));
+    const k = logo / fs, cx = innerWidth / 2, cy = innerHeight / 2, off = logo * 0.62;
+    const ctr = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; };
+    const n = ctr(N), w = ctr(W);
+    const T = (x, y, s) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
+    const m = k * 1.9, gap = logo * 0.12, wN = n.w * m, wW = w.w * m, span = wN + gap + wW;
+    const nLogo = T(cx - n.x, cy - off - n.y, k), wLogo = T(cx - w.x, cy + off - w.y, k);
+    const nTog = T(cx - span / 2 + wN / 2 - n.x, cy - n.y, m), wTog = T(cx + span / 2 - wW / 2 - w.x, cy - w.y, m);
+
+    const box = logo * 2.9;
+    Object.assign(frame.style, { width: box + 'px', height: box + 'px', left: cx - box / 2 + 'px', top: cy - box / 2 + 'px' });
+    Object.assign(rule.style, { width: logo * 0.95 + 'px', left: cx - logo * 0.475 + 'px', top: cy + 'px' });
+
+    const TOTAL = 3900;
+    const keys = (lg, tg) => [
+      { transform: lg, opacity: 0, offset: 0, easing: E },
+      { transform: lg, opacity: 1, offset: 900 / TOTAL, easing: 'linear' },
+      { transform: lg, opacity: 1, offset: 2000 / TOTAL, easing: IO },
+      { transform: tg, opacity: 1, offset: 3000 / TOTAL, easing: IO },
+      { transform: 'none', opacity: 1, offset: 1 }
+    ];
+    A(N, keys(nLogo, nTog), { duration: TOTAL, easing: 'linear' });
+    A(W, keys(wLogo, wTog), { duration: TOTAL, easing: 'linear' });
+
+    /* 1. logo fades in */
+    A(frame, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 900 });
+    A(rule, [{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
+    /* 2. frame lets go: it widens and fades while the corner marks arrive */
+    A(frame, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.35)' }], { delay: 1500, duration: 900, fill: 'forwards' });
+    A(rule, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(0)', opacity: 0 }], { delay: 1500, duration: 600, fill: 'forwards' });
+    corners.forEach((c, i) => A(c, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { delay: 1800 + i * 60, duration: 800 }));
+    /* 3–4. letters meet in the middle, then the name spells itself out */
+    rest.forEach((el, i) => A(el, [{ opacity: 0, transform: 'translateY(.18em)' }, { opacity: 1, transform: 'none' }], { delay: 3800 + i * 60, duration: 560 }));
+    /* 5. the rest of the page settles in */
+    A(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { delay: 4500, duration: 900, easing: IO });
+    A(tag, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { delay: 4800, duration: 700 });
+    metas.forEach((el, i) => A(el, [{ opacity: 0 }, { opacity: 1 }], { delay: 4800 + i * 120, duration: 800 }));
+    A(foot, [{ opacity: 0 }, { opacity: 1 }], { delay: 5000, duration: 800 });
+    /* 6. a hairline fills, then the page opens into Home */
+    A(prog, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { delay: 5000, duration: 2300, easing: 'linear' });
+    this.timer = setTimeout(() => { this.done = true; this.leave(); }, 7400);
+    setTimeout(() => (this.done = true), TOTAL);
   }
-  finish() {
-    (this.anims || []).forEach(a => { try { a.finish(); } catch (e) {} });
-    if (this.beams) this.beams.draw(1);
-    if (this.imgRef.current) this.imgRef.current.style.opacity = '';
-    if (this.cloudRef.current) this.cloudRef.current.style.opacity = 0;
+
+  leave() {
+    if (this.leaving) return; this.leaving = true; clearTimeout(this.timer);
+    const st = this.stage.current, go = () => location.assign(HOME);
+    if (!st || !FS.motion()) return go();
+    const a = st.querySelector('.ln-name').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px)' }], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    st.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, delay: 120, easing: 'ease', fill: 'forwards' });
+    a.finished.then(() => setTimeout(go, 160), go);
   }
-  renderVals() {
-    const s = this.state;
-    return {
-      stage: this.stage, beamsRef: this.beamsRef, grainRef: this.grainRef, topRef: this.topRef, frameRef: this.frameRef,
-      imgRef: this.imgRef, cloudRef: this.cloudRef, metaRef: this.metaRef, nameRef: this.nameRef,
-      hideImg: e => { e.currentTarget.style.display = 'none'; },
-      enter: () => {}
-    };
-  }
+
+  renderVals() { return { stage: this.stage }; }
 }
 </script>
 </body>
