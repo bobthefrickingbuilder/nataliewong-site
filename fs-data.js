@@ -27,7 +27,7 @@ window.FS_DATA = {
   },
   intro: {
     "_help": "Short line under the name on Home.",
-    "text": "Cellist from Edmonton, Alberta.",
+    "text": "Cellist from Edmonton, Alberta, based in Ottawa. A prizewinner in the University of Ottawa Concerto Competition, she has been principal cellist of the Ottawa Pops Orchestra and a mentorship cellist with the Ottawa Symphony Orchestra.",
     "confirm": false
   },
   statement: {
