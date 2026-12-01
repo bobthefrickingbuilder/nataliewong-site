@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/base.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/components/components.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/styles.css">
+<script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
+<script src="fs-data.js"></script>
+<script src="fs-runtime.js"></script>
+<style>@view-transition{navigation:auto}body{background:#F7F4EE}</style>
+</helmet>
+<dc-import name="Chrome" current="contact" hint-size="100%,0px"></dc-import>
+<main id="main" data-screen-label="Contact" style="color:#141115">
+  <section ref="{{ stageRef }}" data-band="light" style="position:relative;overflow:hidden;background:#F7F4EE;min-height:100svh;padding:calc(84px + clamp(56px,8vw,112px)) clamp(20px,5vw,72px) clamp(96px,10vw,140px)">
+    <canvas ref="{{ beamsRef }}" aria-hidden="true" style="display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <div style="position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(48px,7vw,112px);align-items:start">
+      <div style="display:grid;gap:22px;align-content:start">
+        <div style="display:flex;align-items:end;gap:clamp(16px,3vw,32px)">
+          <div style="display:grid;gap:14px;padding-bottom:4px">
+            <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Bookings</p>
+            <h1 data-fx="049-blur-in-words" style="font-size:clamp(48px,6.4vw,104px);line-height:.96">Contact</h1>
+          </div>
+        </div>
+        <p style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:36ch">Booking enquiries for concerts, recitals, chamber music, weddings and events, and teaching.</p>
+        <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;padding-top:24px;border-top:1px solid #8A8290;margin-top:8px;align-items:baseline">
+          <dt style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Email</dt>
+          <dd style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><a href="{{ mailto }}" style="color:#A33842;font-size:19px">{{ email }}</a><span class="nw-tbc" style="color:#5C5560;margin-left:0">Placeholder</span></dd>
+          <dt style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">City</dt>
+          <dd style="margin:0;font-size:19px">Ottawa, Ontario</dd>
+        </dl>
+      </div>
+
+      <form ref="{{ formRef }}" data-fx="088-input-focus-effects" onSubmit="{{ submit }}" novalidate="" aria-labelledby="form-title" style="position:relative;background:#EEE9E1;border-top:1px solid #8C6D3F;padding:clamp(24px,3vw,44px);display:grid;gap:26px">
+        <h2 id="form-title" style="font-size:clamp(30px,2.8vw,40px);line-height:1.12">Send an enquiry</h2>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Segmented" label="Enquiry" options="{{ kinds }}" value="{{ kind }}" on-change="{{ setKind }}" hint-size="100%,88px"></x-import>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-name" label="Name" required="{{ true }}" value="{{ f.name }}" on-change="{{ on.name }}" error="{{ err.name }}" hint-size="100%,64px"></x-import>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-email" label="Email" type="email" required="{{ true }}" value="{{ f.email }}" on-change="{{ on.email }}" error="{{ err.email }}" hint-size="100%,64px"></x-import>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px">
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-date" label="Date or season" value="{{ f.date }}" on-change="{{ on.date }}" hint="Optional" hint-size="100%,64px"></x-import>
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-place" label="Venue or city" value="{{ f.place }}" on-change="{{ on.place }}" hint="Optional" hint-size="100%,64px"></x-import>
+        </div>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-msg" label="Message" multiline="{{ true }}" required="{{ true }}" value="{{ f.msg }}" on-change="{{ on.msg }}" error="{{ err.msg }}" hint-size="100%,140px"></x-import>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <div data-fx="076-stateful-submit-button" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="{{ btn.icon }}" state="{{ btn.state }}" on-click="{{ submit }}" hint-size="200px,48px">{{ btn.label }}</x-import>
+          <p role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;font-size:15px;color:#141115;max-width:40ch">
+            <sc-if value="{{ showErrIcon }}" hint-placeholder-val="{{ false }}"><span class="nw-icon nw-i-circle-alert" aria-hidden="true" style="color:#A33842;flex:none"></span></sc-if>
+            <sc-if value="{{ showOkIcon }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;flex:none;fill:none;stroke:#141115;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12.5l5 5L20 6.5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:{{ checkOffset }};transition:stroke-dashoffset 700ms cubic-bezier(.22,.61,.36,1)"></path></svg></sc-if>
+            <span>{{ statusText }}</span>
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const KINDS = ['Concerts', 'Recitals', 'Chamber music', 'Weddings and events', 'Teaching'];
+class Component extends DCLogic {
+  state = { kind: 'Concerts', f: { name: '', email: '', date: '', place: '', msg: '' }, err: {}, status: 'idle', note: '', drawn: false };
+  stageRef = React.createRef(); beamsRef = React.createRef(); formRef = React.createRef();
+  componentDidMount() {
+    const go = () => {
+      if (!window.FS || !window.FS_DATA) return setTimeout(go, 25);
+      this.forceUpdate();
+      const target = () => { const s = this.stageRef.current.getBoundingClientRect(), f = this.formRef.current.getBoundingClientRect(); return [(f.left + f.width / 2 - s.left) / s.width, (f.top + f.height * 0.45 - s.top) / s.height]; };
+      const b = { play() {} }; /* light beams removed */
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { b.play(); io.disconnect(); } }); io.observe(this.stageRef.current);
+    };
+    go();
+  }
+  set(k, v) { this.setState(s => ({ f: { ...s.f, [k]: v }, err: { ...s.err, [k]: undefined } })); }
+  validate() {
+    const f = this.state.f, err = {};
+    if (!f.name.trim()) err.name = 'Add your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) err.email = 'Add an email address, like name@example.com.';
+    if (f.msg.trim().length < 10) err.msg = 'Add a few words about the date and what you have in mind.';
+    return err;
+  }
+  submit = async e => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.status === 'loading') return;
+    const err = this.validate();
+    if (Object.keys(err).length) { this.setState({ err, status: 'invalid' }); const first = document.getElementById('f-' + Object.keys(err)[0]); first && first.focus(); return; }
+    this.setState({ status: 'loading', err: {} });
+    const D = window.FS_DATA, f = this.state.f, ep = D.site.formEndpoint;
+    try {
+      if (/PLACEHOLDER/.test(ep)) { await new Promise(r => setTimeout(r, 1300)); this.setState({ status: 'success', note: 'The form address is still a placeholder, so nothing was sent.' }); }
+      else {
+        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `Booking enquiry: ${this.state.kind}`, _template: 'table', enquiry: this.state.kind, name: f.name, email: f.email, date: f.date, place: f.place, message: f.msg }) });
+        if (!r.ok) throw new Error(r.status);
+        this.setState({ status: 'success', note: '' });
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ drawn: true })));
+    } catch (x) { this.setState({ status: 'error' }); }
+  };
+  renderVals() {
+    const D = window.FS_DATA, s = this.state, st = s.status;
+    const email = D ? D.site.email : 'hello@natalie-wong.example';
+    const on = {}; ['name', 'email', 'date', 'place', 'msg'].forEach(k => (on[k] = e => this.set(k, e.target.value)));
+    return {
+      stageRef: this.stageRef, beamsRef: this.beamsRef, formRef: this.formRef,
+      email, mailto: 'mailto:' + email,
+      kinds: KINDS, kind: s.kind, setKind: v => this.setState({ kind: v }),
+      f: s.f, err: s.err, on, submit: this.submit,
+      btn: st === 'loading' ? { label: 'Sending', icon: 'loader', state: 'loading' } : st === 'success' ? { label: 'Message sent', icon: 'check', state: 'success' } : st === 'error' ? { label: 'Try again', icon: 'alert', state: 'error' } : { label: 'Send message', icon: 'arrow-right', state: undefined },
+      showErrIcon: st === 'error' || st === 'invalid', showOkIcon: st === 'success', checkOffset: s.drawn ? 0 : 1,
+      statusText: st === 'loading' ? 'Sending your message.' : st === 'success' ? `Thank you. Natalie will reply by email. ${s.note}` : st === 'error' ? `The message did not send. Try again, or write to ${email}.` : st === 'invalid' ? 'Some fields need attention.' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

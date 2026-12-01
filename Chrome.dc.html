@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/base.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/components/components.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/styles.css">
+<script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
+<script src="fs-data.js"></script>
+<script src="fs-runtime.js"></script>
+<style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:320ms}body{background:#F7F4EE}</style>
+</helmet>
+<div data-chrome="1" style="position:relative;z-index:50;font-family:var(--font-text)">
+  <a href="#main" style="position:fixed;left:16px;top:-80px;z-index:95;padding:10px 16px;background:#141115;color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:underline" style-focus="top:16px">Skip to content</a>
+
+  <header data-fx="153-smart-header" style="position:fixed;top:0;left:0;right:0;height:76px;z-index:50;background:{{ headerBg }};backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid {{ headerRule }};color:#141115;transform:{{ headerY }};transition:transform 320ms cubic-bezier(.22,.61,.36,1),background 320ms ease,border-color 320ms ease;view-transition-name:fs-header">
+    <div style="max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:32px">
+      <a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141115;flex:none;font-family:var(--font-display);font-size:26px;line-height:1;letter-spacing:.01em"><img src="logo.svg" alt="" width="46" height="46" style="display:block;flex:none"><span style="display:flex;align-items:baseline;gap:.3em">
+        <span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></span>
+      </a>
+
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav aria-label="Main" style="display:flex;align-items:center;gap:clamp(24px,3vw,44px)">
+          <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+            <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="display:block;padding:8px 0;color:{{ l.color }};text-decoration:{{ l.deco }};text-decoration-color:#8C6D3F;text-underline-offset:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:{{ l.weight }}" style-hover="color:#141115;text-decoration:underline 1px;text-decoration-color:#8C6D3F">{{ l.name }}</a>
+          </sc-for>
+        </nav>
+      </sc-if>
+
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <button type="button" aria-expanded="{{ menuExpanded }}" aria-controls="fs-menu" onClick="{{ openMenu }}" style="display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:underline 1px;text-decoration-color:#8C6D3F;text-underline-offset:8px">Menu</button>
+      </sc-if>
+    </div>
+  </header>
+
+  <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+    <div id="fs-menu" role="dialog" aria-modal="true" aria-label="Menu" data-fx="144-fullscreen-menu" style="position:fixed;inset:0;z-index:80;background:#F7F4EE;color:#141115;display:flex;flex-direction:column;padding:0 clamp(20px,5vw,72px) 32px">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:76px;flex:none">
+        <a href="Prelude.dc.html" aria-label="Natalie Wong, home" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141115;font-family:var(--font-display);font-size:26px;line-height:1"><img src="logo.svg" alt="" width="46" height="46" style="display:block;flex:none"><span style="display:flex;align-items:baseline;gap:.3em"><span>Natalie</span><span style="font-style:italic;color:#8C6D3F">Wong</span></span></a>
+        <button type="button" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#141115;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
+      </div>
+      <nav aria-label="Main" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #8A8290">
+        <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+          <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(20,17,21,.12);color:#141115;text-decoration:none;font-family:var(--font-display);font-size:clamp(40px,11vw,60px);line-height:1;font-style:{{ l.italic }}">
+            <span style="text-decoration:{{ l.deco }};text-decoration-color:#8C6D3F;text-underline-offset:10px">{{ l.name }}</span>
+            <span class="nw-icon nw-i-arrow-right" aria-hidden="true" style="color:#8C6D3F"></span>
+          </a>
+        </sc-for>
+      </nav>
+      <p style="flex:none;padding-top:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5C5560">Cellist · Ottawa</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasTrack }}" hint-placeholder-val="{{ false }}">
+    <div role="region" aria-label="Now playing" data-fx="141-cross-document-view-transitions" style="position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;background:#EEE9E1;border-top:1px solid #8C6D3F;color:#141115;view-transition-name:fs-player">
+      <div style="max-width:1440px;height:100%;margin:0 auto;padding:0 clamp(16px,4vw,56px);display:flex;align-items:center;gap:clamp(12px,2vw,24px)">
+        <span class="nw-cone" aria-hidden="true" style="color:{{ coneColor }};width:11px;height:16px"></span>
+        <span style="font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;flex:none;font-weight:{{ playWeight }}">{{ playLabel }}</span>
+        <span style="min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px"><cite style="font-family:var(--font-display);font-size:19px">{{ track.work }}</cite><span style="color:#5C5560">, </span><span style="font-variant:small-caps;letter-spacing:.04em;color:#5C5560">{{ track.composer }}</span></span>
+        
+        <button type="button" onClick="{{ togglePlay }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #8A8290;border-radius:2px;background:none;color:#141115;font:inherit;font-size:14px;cursor:pointer" style-hover="border-color:#141115">
+          <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg><span>Pause</span></sc-if>
+          <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg><span>{{ resumeLabel }}</span></sc-if>
+        </button>
+        <button type="button" onClick="{{ stopPlay }}" aria-label="Stop and close the player" style="display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#141115;cursor:pointer"><span class="nw-icon nw-i-x" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </sc-if>
+
+  <button type="button" data-fx="025-back-to-top-ring" onClick="{{ toTop }}" aria-label="Back to top" tabindex="{{ topTab }}" style="position:fixed;right:clamp(16px,3vw,32px);bottom:{{ topBottom }};z-index:55;width:52px;height:52px;border-radius:50%;border:0;background:#EEE9E1;color:#141115;display:grid;place-items:center;cursor:pointer;opacity:{{ topOpacity }};visibility:{{ topVis }};transform:{{ topY }};transition:opacity 320ms cubic-bezier(.22,.61,.36,1),transform 320ms cubic-bezier(.22,.61,.36,1),bottom 320ms cubic-bezier(.22,.61,.36,1)">
+    <svg viewBox="0 0 52 52" aria-hidden="true" style="position:absolute;inset:0;width:52px;height:52px;transform:rotate(-90deg)">
+      <circle cx="26" cy="26" r="24" style="fill:none;stroke:#8A8290;stroke-width:1px"></circle>
+      <circle cx="26" cy="26" r="24" pathLength="100" style="fill:none;stroke:#8C6D3F;stroke-width:2px;stroke-dasharray:{{ ringDash }}"></circle>
+    </svg>
+    <span class="nw-icon nw-i-arrow-up" aria-hidden="true"></span>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;1280px&quot;,&quot;height&quot;:&quot;200px&quot;},&quot;current&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;biography&quot;,&quot;programme&quot;,&quot;photos&quot;,&quot;contact&quot;,&quot;none&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;'home'|'biography'|'programme'|'photos'|'contact'|'none'&quot;}}">
+const LINKS = [
+  { key: 'biography', name: 'Biography', href: 'Biography.dc.html' },
+  { key: 'programme', name: 'Concerts', href: 'Programme.dc.html' },
+  { key: 'photos', name: 'Photos', href: 'Photos.dc.html' },
+  { key: 'contact', name: 'Contact', href: 'Contact.dc.html' }
+];
+
+class Component extends DCLogic {
+  state = { narrow: false, menu: false, hidden: false, scrolled: false, track: null, playing: false, top: false, prog: 0 };
+
+  componentDidMount() {
+    this.mq = matchMedia('(max-width: 859px)');
+    this.onMq = () => this.setState({ narrow: this.mq.matches, menu: this.mq.matches ? this.state.menu : false });
+    this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.lastY = scrollY;
+    this.onScroll = () => {
+      const y = scrollY, d = y - this.lastY; let hidden = this.state.hidden;
+      if (y < 120) hidden = false; else if (d > 8) hidden = true; else if (d < -8) hidden = false;
+      if (Math.abs(d) > 8) this.lastY = y;
+      const max = document.documentElement.scrollHeight - innerHeight, prog = max > 0 ? y / max : 0, top = y > innerHeight * 1.2, scrolled = y > 24;
+      if (hidden !== this.state.hidden || top !== this.state.top || scrolled !== this.state.scrolled || Math.abs(prog - this.state.prog) > 0.004) this.setState({ hidden: hidden && !this.state.menu, top, prog, scrolled });
+    };
+    addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+    this.onKey = e => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+    addEventListener('keydown', this.onKey);
+    const go = () => {
+      if (!window.FS) return setTimeout(go, 30);
+      this.setState({ track: FS.player.track, playing: FS.player.playing });
+      this.unP = FS.player.sub(p => this.setState({ track: p.track, playing: p.playing }));
+    };
+    go();
+  }
+  componentWillUnmount() { removeEventListener('scroll', this.onScroll); removeEventListener('keydown', this.onKey); this.mq.removeEventListener('change', this.onMq); this.unP && this.unP(); }
+
+  renderVals() {
+    const cur = this.props.current || 'none', s = this.state, tr = s.track;
+    const links = LINKS.map(l => {
+      const on = cur === l.key;
+      return { ...l, aria: on ? 'page' : undefined, color: on ? '#141115' : '#5C5560', weight: on ? 700 : 500, deco: on ? 'underline 2px' : 'none', italic: on ? 'italic' : 'normal' };
+    });
+    return {
+      links, wide: !s.narrow, narrow: s.narrow,
+      headerY: s.hidden ? 'translateY(-100%)' : 'none',
+      headerBg: s.scrolled || s.narrow ? 'rgba(247,244,238,.94)' : 'rgba(247,244,238,0)',
+      headerRule: s.scrolled ? 'rgba(20,17,21,.14)' : 'rgba(20,17,21,0)',
+      menu: s.menu, menuExpanded: s.menu ? 'true' : 'false',
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      hasTrack: !!tr, track: tr || { work: '', composer: '' }, playing: s.playing, paused: !s.playing,
+      playLabel: s.playing ? 'Now playing' : 'Paused', playWeight: s.playing ? 700 : 500, coneColor: s.playing ? '#A33842' : '#8A8290',
+      resumeLabel: 'Play',
+      togglePlay: () => window.FS && FS.player.toggle(), stopPlay: () => window.FS && FS.player.stop(),
+      toTop: () => window.scrollTo({ top: 0, behavior: window.FS && !FS.motion() ? 'auto' : 'smooth' }),
+      topOpacity: s.top ? 1 : 0, topVis: s.top ? 'visible' : 'hidden', topTab: s.top ? 0 : -1, topY: s.top ? 'none' : 'translateY(12px)',
+      topBottom: tr ? '74px' : 'clamp(16px,3vw,32px)', ringDash: `${(s.prog * 100).toFixed(1)} 100`
+    };
+  }
+}
+</script>
+</body>
+</html>

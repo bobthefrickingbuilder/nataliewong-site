@@ -1,0 +1,10 @@
+# Local and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+_preview*.html
+_logo-preview.html
+.thumbnail
+# Vercel CLI link folder (created on first deploy)
+.vercel

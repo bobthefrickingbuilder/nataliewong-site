@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/base.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/components/components.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/styles.css">
+<script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
+<script src="fs-data.js"></script>
+<script src="fs-runtime.js"></script>
+<style>@view-transition{navigation:auto}body{background:#F7F4EE}</style>
+</helmet>
+<main ref="{{ stage }}" data-screen-label="Landing" data-fx="154-preloaders" style="position:relative;height:100svh;min-height:560px;overflow:hidden;background:#F7F4EE;color:#141115;display:flex;flex-direction:column;padding:20px clamp(20px,4vw,56px) 0">
+  <canvas ref="{{ beamsRef }}" aria-hidden="true" style="display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
+  <div ref="{{ topRef }}" style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px">
+    <img src="logo.svg" alt="" aria-hidden="true" width="46" height="46" style="display:block">
+  </div>
+
+  <div style="position:relative;z-index:2;flex:1;min-height:0;display:flex;justify-content:center;padding:8px 0 20px">
+    <div ref="{{ frameRef }}" style="position:relative;height:100%;aspect-ratio:4/5;max-width:100%;background:#EEE9E1;--r:150%;-webkit-mask-image:radial-gradient(circle at 50% 38%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 38%,#000 var(--r),transparent calc(var(--r) + 14%))">
+      <span style="position:absolute;inset:10px;border:1px dashed #8A8290;display:grid;place-items:center;text-align:center;padding:16px;font-size:11px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:#5C5560">Photo to come<br>agassiz-festival-profile.jpg</span>
+      <img ref="{{ imgRef }}" src="photos/web/agassiz-festival-profile.jpg" alt="Natalie Wong smiling, against a grey backdrop" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%">
+      <canvas ref="{{ cloudRef }}" aria-hidden="true" style="display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    </div>
+  </div>
+
+  <div ref="{{ metaRef }}" style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Cellist · Edmonton → Ottawa</p>
+    <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" href="Prelude.dc.html" icon="arrow-right" on-click="{{ enter }}" hint-size="140px,48px">Enter</x-import>
+  </div>
+
+  <h1 style="position:relative;z-index:3;font-style:normal;margin:4px 0 0;line-height:.78;padding-bottom:2.2vw;overflow:visible">
+    <span ref="{{ nameRef }}" style="display:inline-block;white-space:nowrap;font-family:var(--font-display);font-size:17.4vw;letter-spacing:-.01em">Natalie <em style="font-style:italic;color:#A33842">Wong</em></span>
+  </h1>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  stage = React.createRef(); beamsRef = React.createRef(); grainRef = React.createRef(); topRef = React.createRef();
+  frameRef = React.createRef(); imgRef = React.createRef(); cloudRef = React.createRef(); metaRef = React.createRef(); nameRef = React.createRef();
+
+  componentDidMount() {
+    this.fit(); if (document.fonts) document.fonts.load('100px "Instrument Serif"').then(this.fit, this.fit);
+    [400, 1200].forEach(t => setTimeout(this.fit, t));
+    addEventListener('resize', this.fit);
+    const go = () => (window.FS && window.FS_DATA ? this.init() : setTimeout(go, 25)); go();
+  }
+  componentWillUnmount() { removeEventListener('resize', this.fit); removeEventListener('keydown', this.skip); }
+  fit = () => { const n = this.nameRef.current; if (!n) return; const w = n.parentElement.clientWidth; n.style.fontSize = '100px'; n.style.fontSize = (100 * w) / n.scrollWidth * 0.99 + 'px'; };
+
+  init() {
+    try { CSS.registerProperty({ name: '--r', syntax: '<percentage>', inherits: false, initialValue: '150%' }); } catch (e) {}
+    const target = () => { const s = this.stage.current.getBoundingClientRect(), f = this.frameRef.current.getBoundingClientRect(); return [(f.left + f.width / 2 - s.left) / s.width, (f.top + f.height * 0.38 - s.top) / s.height]; };
+    this.beams = { draw() {}, play() {} }; /* light beams removed */
+    let seen = false; try { seen = sessionStorage.getItem('fs-intro') === '1'; sessionStorage.setItem('fs-intro', '1'); } catch (e) {}
+    if (seen || !FS.motion()) { this.beams.draw(1); return; }
+    this.play();
+  }
+  play() {
+    const E = 'cubic-bezier(.22,.61,.36,1)', anims = (this.anims = []);
+    const A = (el, k, o) => el && el.animate && anims.push(el.animate(k, { fill: 'both', easing: E, ...o }));
+    this.beams.play();
+    A(this.frameRef.current, [{ opacity: 0 }, { opacity: 1 }], { delay: 150, duration: 1200 });
+    A(this.nameRef.current, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { delay: 500, duration: 1100 });
+    A(this.topRef.current, [{ opacity: 0 }, { opacity: 1 }], { delay: 900, duration: 700 });
+    A(this.metaRef.current, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: 1000, duration: 700 });
+    if (false) { /* point-cloud reveal removed */
+      const cv = this.cloudRef.current, img = this.imgRef.current;
+      if (img && img.style.display !== 'none') {
+        img.style.opacity = 0;
+        FS.pointCloud(cv, img.currentSrc || img.src, 1250).then(() => {
+          anims.push(cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'both' }));
+          anims.push(img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: 'both' }));
+        }).catch(() => { img.style.opacity = ''; });
+      }
+    }
+    this.skip = () => this.finish();
+    addEventListener('keydown', this.skip, { once: true });
+    this.stage.current.addEventListener('pointerdown', this.skip, { once: true });
+  }
+  finish() {
+    (this.anims || []).forEach(a => { try { a.finish(); } catch (e) {} });
+    if (this.beams) this.beams.draw(1);
+    if (this.imgRef.current) this.imgRef.current.style.opacity = '';
+    if (this.cloudRef.current) this.cloudRef.current.style.opacity = 0;
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      stage: this.stage, beamsRef: this.beamsRef, grainRef: this.grainRef, topRef: this.topRef, frameRef: this.frameRef,
+      imgRef: this.imgRef, cloudRef: this.cloudRef, metaRef: this.metaRef, nameRef: this.nameRef,
+      hideImg: e => { e.currentTarget.style.display = 'none'; },
+      enter: () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

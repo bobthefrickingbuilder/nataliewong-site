@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/Landing.dc.html" },
+    { "source": "/home", "destination": "/Prelude.dc.html" },
+    { "source": "/biography", "destination": "/Biography.dc.html" },
+    { "source": "/concerts", "destination": "/Programme.dc.html" },
+    { "source": "/photos", "destination": "/Photos.dc.html" },
+    { "source": "/contact", "destination": "/Contact.dc.html" }
+  ],
+  "headers": [
+    {
+      "source": "/photos/web/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/_ds/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

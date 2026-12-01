@@ -1,0 +1,29 @@
+/* Stage light palette — fixed values. Split 60 black / 30 grey / 10 coral + champagne. */
+:root{
+--stage-black:#141115;--stage-raised:#201B22;--backdrop-grey:#E4E2E8;--ink:#141115;
+--text-dim:#A9A3B0;--text-dim-light:#5C5560;--stage-coral:#EC7A82;--coral-deep:#A33842;
+--champagne:#D9C49C;--rule-dark:#6E6475;
+/* Semantic (white default since the inversion). Dark bands remap these. */
+--surface:#F7F4EE;--surface-raised:#EEE9E1;
+--text:#141115;--text-secondary:#5C5560;
+--accent:#A33842;--on-accent:#FFFFFF;
+--label:#8C6D3F;--ornament:#8C6D3F;
+--rule:#8A8290;--rule-faint:rgba(20,17,21,.12);
+--focus-ring:#141115;
+--scrim:rgba(20,17,21,.78);--scrim-solid:rgba(20,17,21,.96);
+}
+/* Light band: 30% backdrop grey. Coral-deep only; never --stage-coral here. */
+.band-light,[data-band="light"]{
+--surface:#F7F4EE;--surface-raised:#EEE9E1;--text:#141115;--text-secondary:#5C5560;
+--accent:#A33842;--on-accent:#FFFFFF;--label:#8C6D3F;--ornament:#8C6D3F;
+--rule:#8A8290;--rule-faint:rgba(20,17,21,.12);--focus-ring:#141115;
+background:var(--surface);color:var(--text);
+}
+/* Dark band inside a light context: literal hex so nothing inherits the light remap. */
+.band-dark,[data-band="dark"]{
+--surface:#141115;--surface-raised:#201B22;--text:#E4E2E8;--text-secondary:#A9A3B0;
+--accent:#EC7A82;--on-accent:#141115;--label:#D9C49C;--ornament:#D9C49C;
+--rule:#6E6475;--rule-faint:rgba(228,226,232,.14);--focus-ring:#E4E2E8;
+background:var(--surface);color:var(--text);
+}
+.band-raised{background:var(--surface-raised)}

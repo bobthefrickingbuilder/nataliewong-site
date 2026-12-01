@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/base.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/components/components.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/styles.css">
+<script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
+<script src="fs-data.js"></script>
+<script src="fs-runtime.js"></script>
+<style>.nw-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);gap:clamp(12px,1.6vw,24px)}.nw-bento>:nth-child(1){grid-column:span 2;grid-row:span 2}.nw-bento>:nth-child(2){grid-column:span 2}@media (max-width:700px){.nw-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,40vw,220px)}.nw-bento>:nth-child(2){grid-column:span 2}}@view-transition{navigation:auto}body{background:#F7F4EE}</style>
+</helmet>
+<dc-import name="Chrome" current="home" hint-size="100%,0px"></dc-import>
+<main id="main" data-screen-label="Home" style="color:#141115">
+
+  <section data-band="light" style="position:relative;background:#F7F4EE;min-height:calc(100svh - 0px);padding:calc(84px + clamp(40px,8vh,96px)) clamp(20px,5vw,72px) 72px;display:flex;flex-direction:column;justify-content:center">
+    <div style="max-width:1280px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+    <div style="display:grid;gap:clamp(24px,4vh,40px)">
+      <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Cellist · Ottawa</p>
+      <h1 data-fx="049-blur-in-words" style="font-family:var(--font-display);font-style:normal;font-size:clamp(64px,8.4vw,140px);line-height:.9">Natalie <em style="font-style:italic;color:#A33842">Wong</em></h1>
+      <span aria-hidden="true" style="display:block;width:min(100%,120px);height:1px;background:#8C6D3F"></span>
+      <p data-fx="001-reveal-on-scroll" style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:44ch;text-wrap:pretty">{{ intro }}<span class="nw-tbc" style="color:#5C5560">To confirm</span></p>
+      <div data-fx="001-reveal-on-scroll" data-fx-delay="120" style="display:flex;flex-wrap:wrap;gap:16px">
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" href="Contact.dc.html" icon="arrow-right" hint-size="220px,48px">Booking enquiries</x-import>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" href="Programme.dc.html" hint-size="200px,48px">Concerts</x-import>
+      </div>
+    </div>
+    <figure data-fx="131-ken-burns" data-kb-to="1.06" style="margin:0;position:relative;aspect-ratio:4/5;max-height:78svh;justify-self:center;width:100%;background:#EEE9E1;overflow:hidden"><img src="photos/web/IMG_7368.jpg" alt="Natalie Wong seated with her cello in a white studio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%"></figure>
+    </div>
+    <button type="button" class="fs-cue" data-fx="900-scroll-cue" data-delay="3000" aria-label="Scroll to the next section">Scroll<span class="fs-cue__line" aria-hidden="true"></span></button>
+  </section>
+
+  <section id="listen" data-band="light" aria-labelledby="listen-title" style="background:#F7F4EE;padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:40px">
+      <div style="display:grid;gap:18px">
+        <span aria-hidden="true" style="display:block;width:100%;height:1px;background:#8A8290"></span>
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Recorded excerpts</p>
+        <h2 id="listen-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Listen</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,32px)">
+        <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="3">
+          <article data-fx="001-reveal-on-scroll" style="background:#EEE9E1;border-top:{{ t.border }};padding:28px 28px 24px;display:grid;gap:14px;align-content:start">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ t.venue }} · {{ t.year }}</span>
+              <span class="nw-tbc" style="color:#5C5560">Placeholder</span>
+            </div>
+            <cite style="font-family:var(--font-display);font-size:clamp(28px,2.4vw,36px);line-height:1.1;color:#141115">{{ t.work }}</cite>
+            <p style="font-size:15px;color:#5C5560">{{ t.movement }}</p>
+            <p style="font-variant:small-caps;letter-spacing:.05em;font-size:19px">{{ t.composer }}</p>
+            <div style="display:flex;align-items:center;gap:14px;padding-top:10px;border-top:1px solid #8A8290;margin-top:6px">
+              <button type="button" onClick="{{ t.toggle }}" aria-pressed="{{ t.pressed }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid #141115;border-radius:2px;background:none;color:#141115;font:inherit;font-size:15px;cursor:pointer;font-weight:{{ t.weight }}" style-hover="background:rgba(20,17,21,.08)">
+                <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg><span>Pause</span></sc-if>
+                <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg><span>Play excerpt</span></sc-if>
+              </button>
+              <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}">
+                <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#A33842"><span class="nw-cone" aria-hidden="true" style="color:#A33842"></span>Now playing</span>
+              </sc-if>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="In performance" data-band="light" style="background:#F7F4EE;padding:0 clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:14px">
+      <figure data-fx="003-parallax-hero" data-parallax="0.035" style="margin:0;position:relative;aspect-ratio:16/9;background:#EEE9E1;overflow:hidden"><img data-fx="131-ken-burns" data-kb-from="1.09" data-kb-to="1.14" data-kb-ms="30000" src="photos/web/IMG_4480.jpg" alt="Natalie Wong performing cello with piano at Ottawa Chamberfest" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%"></figure>
+      <p style="font-size:15px;color:#5C5560">Ottawa Chamberfest<span class="nw-tbc" style="color:#5C5560">Caption to confirm</span></p>
+    </div>
+  </section>
+
+  <section data-band="light" aria-labelledby="statement-label" style="background:#F7F4EE;padding:clamp(96px,14vw,200px) clamp(20px,5vw,72px)">
+    <div style="max-width:1100px;margin:0 auto;display:grid;gap:28px">
+      <p id="statement-label" style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">In her words<span class="nw-tbc" style="color:#5C5560">Draft</span></p>
+      <p data-fx="001-reveal-on-scroll" style="font-family:var(--font-display);font-size:clamp(32px,3.8vw,56px);line-height:1.18;color:#141115;text-wrap:pretty">
+        <sc-for list="{{ statementWords }}" as="w" hint-placeholder-count="30"><span data-w="1">{{ w }} </span></sc-for>
+      </p>
+    </div>
+  </section>
+
+
+  <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+    <section id="next" data-band="dark" aria-labelledby="next-title" style="background:#141115;color:#FFFFFF;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
+      <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+        <div style="display:grid;gap:22px">
+          <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82;display:flex;align-items:center">Next performance<span class="nw-tbc" style="color:#A9A3B0">Placeholder</span></p>
+          <h2 id="next-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">{{ next.f.wk }} {{ next.f.day }} {{ next.f.mon }} {{ next.f.year }}</h2>
+          <p style="font-size:17px;color:#A9A3B0">{{ next.f.time }} · {{ next.p.title }}</p>
+          <div style="display:grid;gap:4px">
+            <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82">{{ next.p.venue }} · {{ next.p.city }}</p>
+            <sc-for list="{{ next.p.programme }}" as="w" hint-placeholder-count="1">
+              <p style="font-size:19px;line-height:1.5"><span style="font-variant:small-caps;letter-spacing:.05em">{{ w.composer }}</span>, <cite>{{ w.work }}</cite></p>
+            </sc-for>
+            <p style="font-size:15px;color:#A9A3B0">{{ next.p.with }}</p>
+          </div>
+          <div>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" icon="calendar-plus" icon-first="{{ true }}" on-click="{{ next.ics }}" hint-size="200px,48px">Add to calendar</x-import>
+          </div>
+        </div>
+        <div style="display:grid;gap:10px;justify-items:start;padding-left:clamp(24px,3vw,40px);border-left:1px solid #6E6475">
+          <span style="font-family:var(--font-display);font-size:clamp(96px,11vw,168px);line-height:.85">{{ next.f.day }}</span>
+          <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">{{ next.f.mon }} {{ next.f.year }}</span>
+          <span style="font-size:16px;color:#A9A3B0">{{ next.daysLabel }}</span>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section aria-labelledby="stage-title" data-band="light" style="background:#F7F4EE;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px) 0">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:36px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px">
+        <div style="display:grid;gap:18px">
+          <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Photographs</p>
+          <h2 id="stage-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">On stage</h2>
+        </div>
+        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="text" href="Photos.dc.html" icon="arrow-right" hint-size="160px,48px">All photos</x-import>
+      </div>
+      <div class="nw-bento">
+        <figure data-fx="143-shared-element-morph" data-caption="Outdoor festival concert" data-more="Photos.dc.html" style="margin:0;position:relative;background:#EEE9E1;overflow:hidden"><img src="photos/web/IMG_4489.jpg" alt="Natalie Wong playing outdoors under festival lights" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%;transition:scale 700ms cubic-bezier(.22,.61,.36,1)" style-hover="scale:1.03"></figure>
+        <figure data-fx="143-shared-element-morph" data-caption="Chamber music, glass-walled hall" data-more="Photos.dc.html" style="margin:0;position:relative;background:#EEE9E1;overflow:hidden"><img src="photos/web/IMG_6081.jpg" alt="Chamber ensemble performing in a glass-walled hall" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 55%;transition:scale 700ms cubic-bezier(.22,.61,.36,1)" style-hover="scale:1.03"></figure>
+        <figure data-fx="143-shared-element-morph" data-caption="Quartet under string lights" data-more="Photos.dc.html" style="margin:0;position:relative;background:#EEE9E1;overflow:hidden"><img src="photos/web/IMG_9576.jpg" alt="Chamber ensemble performing on a stage lined with string lights" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;transition:scale 700ms cubic-bezier(.22,.61,.36,1)" style-hover="scale:1.03"></figure>
+        <figure data-fx="143-shared-element-morph" data-caption="National Day reception, Ottawa" data-more="Photos.dc.html" style="margin:0;position:relative;background:#EEE9E1;overflow:hidden"><img src="photos/web/IMG_0866.jpg" alt="Ensemble performing in traditional dress with Canadian flags" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:scale 700ms cubic-bezier(.22,.61,.36,1)" style-hover="scale:1.03"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights" data-band="light" aria-labelledby="hl-title" style="background:#F7F4EE;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="display:grid;gap:18px;position:sticky;top:120px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Edmonton → Ottawa</p>
+        <h2 id="hl-title" data-fx="049-blur-in-words" style="font-size:clamp(48px,6.4vw,104px);line-height:.96">Highlights</h2>
+        <div><x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="text" href="Biography.dc.html" icon="arrow-right" hint-size="200px,48px">Biography</x-import></div>
+        <figure data-fx="001-reveal-on-scroll" style="margin:0;position:relative;aspect-ratio:4/5;background:#EEE9E1;overflow:hidden;max-width:420px;margin-top:12px"><img src="photos/web/IMG_1002.jpg" alt="Natalie Wong outdoors in a gown, holding her cello" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%"></figure>
+      </div>
+      <ol data-fx="023-timeline-progress" style="position:relative;list-style:none;padding:0 0 0 40px;display:grid;gap:56px">
+        <span aria-hidden="true" style="position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#8A8290"></span>
+        <span data-spine-fill="1" aria-hidden="true" style="position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#8C6D3F;transform-origin:top"></span>
+        <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="5">
+          <li data-tl-item="1" style="position:relative;display:grid;gap:8px">
+            <span data-tl-marker="1" aria-hidden="true" style="position:absolute;left:-40px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #8C6D3F;background:#8C6D3F"></span>
+            <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">{{ h.place }}<span class="nw-tbc" style="color:#5C5560">To confirm</span></p>
+            <h3 style="font-size:clamp(28px,2.6vw,36px);line-height:1.15">{{ h.title }}</h3>
+            <p style="font-size:17px;color:#5C5560;max-width:52ch">{{ h.body }}</p>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ready: false, cue: false, playId: null, playing: false };
+  componentDidMount() {
+    const go = () => {
+      if (!window.FS || !window.FS_DATA) return setTimeout(go, 25);
+      this.setState({ ready: true, playId: FS.player.track && FS.player.track.id, playing: FS.player.playing });
+      this.unP = FS.player.sub(p => this.setState({ playId: p.track && p.track.id, playing: p.playing }));
+    };
+    go();
+    this.cueT = setTimeout(() => this.setState({ cue: true }), 3000);
+  }
+  componentWillUnmount() { this.unP && this.unP(); clearTimeout(this.cueT); }
+  renderVals() {
+    const D = window.FS_DATA, s = this.state;
+    if (!D || !window.FS) return { cueOpacity: 0, hasNext: true, noVideo: true };
+    const f = D.media.featured, perf = FS.perf(), n = perf.next;
+    const tracks = D.media.audio.map(t => {
+      const on = s.playing && s.playId === t.id, cur = s.playId === t.id;
+      return { ...t, on, off: !on, pressed: on ? 'true' : 'false', weight: on ? 640 : 400, border: on ? '2px solid #A33842' : cur ? '2px solid #8C6D3F' : '1px solid #8C6D3F', toggle: () => FS.player.toggle(t) };
+    });
+    let next = null, flipGroups = [];
+    if (n) {
+      const target = n.date + 'T' + (n.time || '19:30') + ':00', secs = Math.max(0, Math.floor((new Date(target) - Date.now()) / 1000));
+      const v = { d: String(Math.floor(secs / 86400)).padStart(3, '0'), h: String(Math.floor((secs % 86400) / 3600)).padStart(2, '0'), m: String(Math.floor((secs % 3600) / 60)).padStart(2, '0'), s: String(secs % 60).padStart(2, '0') };
+      flipGroups = [['d', 'Days'], ['h', 'Hours'], ['m', 'Minutes'], ['s', 'Seconds']].map(([k, label]) => ({ key: k, label, digits: v[k].split('').map((c, i) => ({ v: c, i })) }));
+      next = { p: n, f: FS.fmt(n.date, n.time), target, countLabel: `${Number(v.d)} days until the next performance`, daysLabel: Number(v.d) === 0 ? 'Today' : Number(v.d) === 1 ? 'Tomorrow' : `In ${Number(v.d)} days`, ics: () => FS.ics(n) };
+    }
+    return {
+      intro: D.intro.text, cueOpacity: s.cue ? 1 : 0,
+      hasVideo: !!f.youtubeId, noVideo: !f.youtubeId,
+      videoSrc: f.youtubeId ? `https://www.youtube-nocookie.com/embed/${f.youtubeId}?rel=0` : '', videoTitle: `${f.work}, ${f.composer}`,
+      featured: f, statementWords: D.statement.text.split(' '),
+      tracks, hasNext: !!n, next: next || { p: { programme: [] }, f: {} }, flipGroups,
+      highlights: D.highlights.items
+    };
+  }
+}
+</script>
+</body>
+</html>

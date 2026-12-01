@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/tokens/base.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/components/components.css">
+<link rel="stylesheet" href="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/styles.css">
+<script src="_ds/natalie-wong-design-system-c747a7b3-a68a-4838-a97a-bdc33e33f0d0/_ds_bundle.js"></script>
+<script src="fs-data.js"></script>
+<script src="fs-runtime.js"></script>
+<style>body{background:#141115}</style>
+</helmet>
+<div data-screen-label="Design system" style="background:#141115;color:#E4E2E8;font-family:var(--font-text)">
+
+  <header style="padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) 48px;border-bottom:1px solid #6E6475">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:24px">
+      <div style="display:flex;align-items:center;gap:20px">
+        <span aria-hidden="true" style="position:relative;display:block;width:62px;height:36px">
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Monogram" size="36" color="#E4E2E8" hint-size="62px,36px"></x-import>
+          <span style="position:absolute;left:-10px;right:-10px;top:35px;height:1px;background:#D9C49C"></span>
+        </span>
+        <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">Design system · Four Strings</span>
+      </div>
+      <h1 style="font-family:var(--font-display);font-style:normal;font-size:clamp(56px,8vw,128px);line-height:.92">Natalie <em style="font-style:italic;color:#EC7A82">Wong</em>, four strings</h1>
+      <p style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:60ch;color:#E4E2E8">A dark hall with the stage lights coming up. The four open strings of the cello, C, G, D and A, carry the navigation, the ornament and the page order. Every state is shown by shape, weight, underline, icon or text as well as colour.</p>
+      <nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;padding-top:8px">
+        <a href="#colour" style="color:#E4E2E8">Colour</a><a href="#type" style="color:#E4E2E8">Type</a><a href="#identity" style="color:#E4E2E8">Identity</a><a href="#components" style="color:#E4E2E8">Components</a><a href="#motion" style="color:#E4E2E8">Motion</a><a href="#fx" style="color:#E4E2E8">Effect map</a><a href="#pages" style="color:#E4E2E8">Pages</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="colour" style="padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:40px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">01 · Colour</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">60 stage black, 30 backdrop grey, 10 coral and champagne</h2>
+      </div>
+      <div aria-hidden="true" style="display:flex;height:56px;border:1px solid #6E6475">
+        <span style="flex:60;background:#141115;display:flex;align-items:end;padding:8px;font-size:12px;color:#A9A3B0">60%</span>
+        <span style="flex:30;background:#E4E2E8;display:flex;align-items:end;padding:8px;font-size:12px;color:#5C5560">30%</span>
+        <span style="flex:6;background:#EC7A82"></span><span style="flex:4;background:#D9C49C"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px">
+        <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-rows:96px auto;border:1px solid #6E6475">
+            <span style="background:{{ t.hex }};border-bottom:1px solid #6E6475"></span>
+            <div style="padding:14px;display:grid;gap:4px;background:#201B22">
+              <code style="font-size:14px;color:#E4E2E8">{{ t.name }}</code>
+              <span style="font-size:13px;color:#D9C49C;letter-spacing:.06em">{{ t.hex }}</span>
+              <span style="font-size:14px;color:#A9A3B0;line-height:1.45">{{ t.role }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;gap:18px">
+        <h3 style="font-size:clamp(28px,2.6vw,36px)">Measured contrast</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px">
+          <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="10">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px;background:{{ p.bg }};border:{{ p.border }}">
+              <span style="color:{{ p.fg }};font-size:17px;text-decoration:{{ p.deco }}">{{ p.label }}</span>
+              <span style="display:flex;align-items:center;gap:6px;padding:4px 8px;background:#141115;color:#E4E2E8;font-size:13px;font-weight:600;white-space:nowrap"><span class="{{ p.icon }}" aria-hidden="true" style="width:14px;height:14px"></span>{{ p.ratio }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:15px;color:#A9A3B0;max-width:70ch">Light bands remap the semantic tokens. Anything that always sits on dark (navigation, menu, player bar, lightbox, footer, flip digits) uses literal hex values so the remap never reaches it. Photos keep their natural colour; scrims are plain black.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="type" data-band="light" style="background:#E4E2E8;color:#141115;padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:36px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#A33842">02 · Type</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Instrument Serif and Roboto Flex</h2>
+      </div>
+      <div style="display:grid;border-top:2px solid #141115">
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Display · 64–168px / .9<br>Name fills the landing width</span><span style="font-family:var(--font-display);font-size:clamp(64px,10vw,168px);line-height:.9">Natalie <em style="color:#A33842">Wong</em></span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Title 1 · 48–104px italic</span><span style="font-family:var(--font-display);font-style:italic;font-size:clamp(48px,6.4vw,104px);line-height:.96">Biography</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Title 2 · 38–64px italic</span><span style="font-family:var(--font-display);font-style:italic;font-size:clamp(38px,4.2vw,64px);line-height:1.04">Earlier performances</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Title 3 · 30–40px italic</span><span style="font-family:var(--font-display);font-style:italic;font-size:clamp(30px,2.8vw,40px);line-height:1.12">Teachers and mentors</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Lead · 19–22px / 1.55</span><span style="font-size:clamp(19px,1.5vw,22px);line-height:1.55;max-width:56ch">Booking enquiries for concerts, recitals, chamber music, weddings and events, and teaching.</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Body · 17px / 1.65, never smaller</span><span style="font-size:17px;line-height:1.65;max-width:66ch">Natalie Wong is a cellist from Edmonton, Alberta. She is in the fourth year of a Bachelor of Music at the University of Ottawa, where she studies with Paul Marleyn.</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Label · 12.5px caps .22em<br>Champagne on dark, deep coral on light</span><span style="display:flex;flex-wrap:wrap;gap:12px"><span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#A33842">Ottawa Pops Orchestra</span><span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C;background:#141115;padding:4px 8px">Venue · Ottawa, Ontario</span></span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Programme · composer in small caps, work in &lt;cite&gt;</span><span style="font-size:22px"><span style="font-variant:small-caps;letter-spacing:.05em">Elgar</span>, <cite>Cello Concerto in E minor, Op. 85</cite></span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:baseline"><span style="font-size:13px;color:#5C5560">Section numbering · note letter + movement</span><span style="display:flex;flex-wrap:wrap;gap:24px;font-size:17px"><span><span style="font-family:var(--font-display);font-size:24px;color:#A33842">C</span> · Biography</span><span><span style="font-family:var(--font-display);font-size:24px;color:#A33842">G</span> · Programme</span><span><span style="font-family:var(--font-display);font-size:24px;color:#A33842">D</span> · Backstage</span><span><span style="font-family:var(--font-display);font-size:24px;color:#A33842">A</span> · Encore</span></span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #5C5560;align-items:center"><span style="font-size:13px;color:#5C5560">Vibrato · Roboto Flex wght 360–600, wdth 90–116, settles in 0.9s</span><span ref="{{ vibRef }}" onMouseEnter="{{ vibrato }}" tabindex="0" onFocus="{{ vibrato }}" style="display:inline-flex;justify-self:start;padding:12px 18px;background:#141115;color:#E4E2E8;font-size:32px;font-variation-settings:'wght' 440, 'wdth' 100;cursor:default"><sc-for list="{{ vibLetters }}" as="l" hint-placeholder-count="12"><span data-l="1" style="display:inline-block;white-space:pre;color:{{ l.c }};font-style:{{ l.s }}">{{ l.ch }}</span></sc-for></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="identity" style="padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:36px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">03 · Identity</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Monogram, strings and spotlight</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+        <figure style="margin:0;display:grid;gap:12px">
+          <div style="height:220px;background:#201B22;display:grid;place-items:center">
+            <span aria-hidden="true" style="position:relative;display:block;width:138px;height:80px">
+              <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Monogram" size="80" color="#E4E2E8" hint-size="138px,80px"></x-import>
+              <span style="position:absolute;left:-28px;right:-28px;top:78px;height:1.5px;background:#D9C49C"></span>
+            </span>
+          </div>
+          <figcaption style="font-size:14px;color:#A9A3B0">NW traced from Instrument Serif. One string runs through the baseline, so the letters sit on it. Nav, footer, 404, favicon. Never over her face.</figcaption>
+        </figure>
+        <figure style="margin:0;display:grid;gap:12px">
+          <div style="height:220px;background:#E4E2E8;display:grid;place-items:center">
+            <span aria-hidden="true" style="position:relative;display:block;width:138px;height:80px">
+              <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Monogram" size="80" color="#141115" hint-size="138px,80px"></x-import>
+              <span style="position:absolute;left:-28px;right:-28px;top:78px;height:1.5px;background:#5C5560"></span>
+            </span>
+          </div>
+          <figcaption style="font-size:14px;color:#A9A3B0">On a light band: ink letters, dim-light string.</figcaption>
+        </figure>
+        <figure style="margin:0;display:grid;gap:12px">
+          <div style="height:220px;background:#201B22;display:flex;align-items:center;justify-content:center;gap:28px">
+            <img src="favicon.svg" alt="Favicon" style="width:96px;height:96px;border-radius:50%">
+            <img src="favicon.svg" alt="" style="width:48px;height:48px">
+            <img src="favicon.svg" alt="" style="width:32px;height:32px">
+            <img src="favicon.svg" alt="" style="width:16px;height:16px">
+          </div>
+          <figcaption style="font-size:14px;color:#A9A3B0">Favicon at 56% width on stage black, padded so Google's round crop never clips it.</figcaption>
+        </figure>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+        <div style="padding:28px;background:#201B22;display:grid;gap:18px">
+          <svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:16px"><path d="M0 2H1000" style="stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 6H1000" style="stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 10H1000" style="stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 14H1000" style="stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path></svg>
+          <svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:16px;overflow:visible"><path d="M0 2 Q125 -3 250 2 T500 2 T750 2 T1000 2" style="fill:none;stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 6 Q250 12 500 6 T1000 6" style="fill:none;stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 10 Q166 6 333 10 T666 10 T1000 10" style="fill:none;stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path><path d="M0 14 Q250 17 500 14 T1000 14" style="fill:none;stroke:#D9C49C;stroke-width:1px;vector-effect:non-scaling-stroke"></path></svg>
+          <p style="font-size:14px;color:#A9A3B0">Section divider: four 1px champagne lines, 4px apart. Second row: the same divider while audio plays, moved by the analyser level (effect 218).</p>
+        </div>
+        <div style="padding:28px;background:#201B22;display:grid;gap:18px">
+          <ul style="list-style:none;padding:0;display:grid;gap:10px">
+            <li style="display:grid;grid-template-columns:9px minmax(0,1fr);gap:14px;align-items:baseline"><span class="nw-cone"></span><span>List marker</span></li>
+            <li style="display:grid;grid-template-columns:9px minmax(0,1fr);gap:14px;align-items:baseline"><span class="nw-cone"></span><span>Principal cello, Ottawa Pops Orchestra</span></li>
+          </ul>
+          <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82;font-weight:700"><span class="nw-cone" style="color:#EC7A82"></span>Now playing</span>
+          <p style="font-size:14px;color:#A9A3B0">Spotlight cone: a thin trapezoid used for list markers, the now-playing indicator and the principal-teacher pointer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="components" style="padding:0 clamp(20px,5vw,72px) clamp(72px,9vw,128px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:40px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">04 · Components</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Every state, marked by more than colour</h2>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Navigation string</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+          <sc-for list="{{ navStates }}" as="n" hint-placeholder-count="4">
+            <div style="background:#201B22;padding:24px 20px 18px;display:grid;gap:16px">
+              <div style="position:relative;height:28px">
+                <svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:28px;overflow:visible"><path d="{{ n.d }}" style="fill:none;stroke:{{ n.stroke }};stroke-width:{{ n.w }}px;vector-effect:non-scaling-stroke"></path></svg>
+                <span style="position:absolute;left:24px;top:14px;transform:translateY(-50%);display:flex;align-items:center;gap:8px;padding:0 10px;height:18px;background:#201B22;outline:{{ n.outline }};outline-offset:3px;text-decoration:{{ n.deco }};text-underline-offset:5px">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:{{ n.markBg }};border:{{ n.markBorder }}"></span>
+                  <span style="display:inline-block;font-family:var(--font-display);font-size:18px;line-height:16px;color:{{ n.letter }}">G</span>
+                  <span style="font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:{{ n.weight }}">Programme</span>
+                </span>
+              </div>
+              <p style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#D9C49C">{{ n.name }}</p>
+              <p style="font-size:14px;color:#A9A3B0;line-height:1.45">{{ n.cue }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Sound switch</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:16px">
+          <div style="background:#201B22;padding:20px 24px;display:grid;gap:10px">
+            <span style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:#A9A3B0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M22 9l-6 6"></path><path d="M16 9l6 6"></path></svg>Sound off</span>
+            <span style="font-size:13px;color:#A9A3B0">Default. Crossed speaker, regular weight, aria-pressed false.</span>
+          </div>
+          <div style="background:#201B22;padding:20px 24px;display:grid;gap:10px">
+            <span style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;font-weight:640;text-decoration:underline 2px;text-underline-offset:6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:#EC7A82;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>Sound on</span>
+            <span style="font-size:13px;color:#A9A3B0">Speaker with waves, bold, 2px underline. Remembered between visits.</span>
+          </div>
+          <button type="button" onClick="{{ testPluck }}" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid #6E6475;border-radius:2px;background:none;color:#E4E2E8;font:inherit;font-size:15px;cursor:pointer" style-hover="border-color:#E4E2E8">Play C2 G2 D3 A3</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Buttons</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+          <div style="background:#201B22;padding:24px;display:grid;gap:14px;justify-items:start">
+            <span style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#D9C49C">Solid</span>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="arrow-right" hint-size="200px,48px">Default</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="arrow-right" force-state="hover" hint-size="200px,48px">Hover · underline</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="arrow-right" force-state="focus" hint-size="200px,48px">Focus · ring</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="arrow-right" force-state="active" hint-size="200px,48px">Active · inset</x-import>
+          </div>
+          <div style="background:#201B22;padding:24px;display:grid;gap:14px;justify-items:start">
+            <span style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#D9C49C">Outline and text</span>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" icon="calendar-plus" icon-first="{{ true }}" hint-size="200px,48px">Add to calendar</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" force-state="hover" hint-size="200px,48px">Hover</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="text" icon="arrow-right" hint-size="200px,48px">Biography</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="text" current="{{ true }}" hint-size="200px,48px">Current · bold + 2px</x-import>
+          </div>
+          <div style="background:#201B22;padding:24px;display:grid;gap:14px;justify-items:start">
+            <span style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#D9C49C">Submit states (076)</span>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="loader" state="loading" hint-size="200px,48px">Sending</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="check" state="success" hint-size="200px,48px">Message sent</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" icon="alert" state="error" hint-size="200px,48px">Try again</x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="solid" disabled="{{ true }}" hint-size="200px,48px">Disabled</x-import>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Form fields (088) and filters</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+          <div style="background:#201B22;padding:24px;display:grid;gap:24px">
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="ds-a" label="Name · empty" hint-size="100%,64px"></x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="ds-b" label="Hover" force-state="hover" hint-size="100%,64px"></x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="ds-c" label="Focus · 2px line" force-state="focus" hint-size="100%,64px"></x-import>
+          </div>
+          <div style="background:#201B22;padding:24px;display:grid;gap:24px">
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="ds-d" label="Filled" default-value="Ottawa Chamberfest" hint-size="100%,64px"></x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="ds-e" label="Email" type="email" default-value="name@" error="Add an email address, like name@example.com." hint-size="100%,90px"></x-import>
+          </div>
+          <div style="background:#201B22;padding:24px;display:grid;gap:24px;align-content:start">
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Segmented" label="Show" options="{{ segOptions }}" value="Portraits" hint-size="100%,44px"></x-import>
+            <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Segmented" label="Hover" options="{{ segOptions }}" value="All" force-hover="Backstage" hint-size="100%,44px"></x-import>
+            <p style="font-size:13px;color:#A9A3B0">Selected: bold, 2px underline and a cone marker.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Programme card, player and countdown</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+          <article style="background:#201B22;border-top:1px solid #D9C49C;padding:24px;display:grid;gap:10px">
+            <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">Idle</span>
+            <cite style="font-family:var(--font-display);font-size:30px;line-height:1.1">Cello Concerto in E minor, Op. 85</cite>
+            <p style="font-variant:small-caps;letter-spacing:.05em;font-size:19px">Elgar</p>
+            <span style="display:flex;align-items:center;gap:10px;justify-self:start;min-height:44px;padding:0 16px;border:1px solid #E4E2E8;border-radius:2px;font-size:15px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>Play excerpt</span>
+          </article>
+          <article style="background:#201B22;border-top:2px solid #EC7A82;padding:24px;display:grid;gap:10px">
+            <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82;font-weight:700"><span class="nw-cone" style="color:#EC7A82"></span>Now playing</span>
+            <cite style="font-family:var(--font-display);font-size:30px;line-height:1.1">Cello Concerto in E minor, Op. 85</cite>
+            <p style="font-variant:small-caps;letter-spacing:.05em;font-size:19px">Elgar</p>
+            <span style="display:flex;align-items:center;gap:10px;justify-self:start;min-height:44px;padding:0 16px;border:1px solid #E4E2E8;border-radius:2px;font-size:15px;font-weight:640"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>Pause</span>
+          </article>
+          <div style="display:grid;gap:12px;align-content:start">
+            <div style="background:#201B22;border-top:1px solid #D9C49C;height:58px;display:flex;align-items:center;gap:14px;padding:0 16px">
+              <span class="nw-cone" style="color:#EC7A82;width:11px;height:16px"></span>
+              <span style="font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C;font-weight:700">Now playing</span>
+              <cite style="font-family:var(--font-display);font-size:19px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Suite No. 1</cite>
+              <span style="font-size:14px;padding:6px 10px;border:1px solid #6E6475">Pause</span>
+            </div>
+            <div style="background:#201B22;border-top:1px solid #D9C49C;height:58px;display:flex;align-items:center;gap:14px;padding:0 16px">
+              <span class="nw-cone" style="color:#6E6475;width:11px;height:16px"></span>
+              <span style="font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Paused</span>
+              <cite style="font-family:var(--font-display);font-size:19px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Suite No. 1</cite>
+              <span style="font-size:14px;padding:6px 10px;border:1px solid #6E6475">Play</span>
+            </div>
+            <div style="background:#E4E2E8;padding:18px;display:flex;gap:10px;flex-wrap:wrap">
+              <sc-for list="{{ flipDemo }}" as="g" hint-placeholder-count="4">
+                <div style="display:grid;gap:6px"><div style="display:flex;gap:3px"><sc-for list="{{ g.d }}" as="c" hint-placeholder-count="2"><span style="position:relative;display:grid;place-items:center;width:34px;height:48px;background:#141115;color:#E4E2E8;border-top:1px solid #D9C49C;font-family:var(--font-display);font-size:32px">{{ c }}<span style="position:absolute;left:0;right:0;top:50%;height:1px;background:#201B22"></span></span></sc-for></div><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A33842">{{ g.l }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Accordion, markers, ring, press kit</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+          <div style="background:#201B22;padding:8px 24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid #6E6475"><span style="font-family:var(--font-display);font-style:italic;font-size:28px;text-decoration:underline 2px;text-decoration-color:#D9C49C;text-underline-offset:.15em">Concertos · open</span><span class="nw-icon nw-i-minus" aria-hidden="true"></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;min-height:64px"><span style="font-family:var(--font-display);font-style:italic;font-size:28px">Sonatas · closed</span><span class="nw-icon nw-i-plus" aria-hidden="true"></span></div>
+          </div>
+          <div style="background:#201B22;padding:24px;display:grid;gap:16px;align-content:start">
+            <span style="display:flex;align-items:center"><span>Fact from the festival bio</span><span class="nw-tbc">To confirm</span></span>
+            <span style="display:flex;align-items:center"><span>hello@natalie-wong.example</span><span class="nw-tbc">Placeholder</span></span>
+            <p style="font-size:13px;color:#A9A3B0">Dashed caps tag. All hidden with site.showDraftMarkers = false.</p>
+          </div>
+          <div style="background:#201B22;padding:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+            <sc-for list="{{ rings }}" as="r" hint-placeholder-count="3">
+              <div style="display:grid;gap:8px;justify-items:center">
+                <span style="position:relative;width:52px;height:52px;border-radius:50%;background:#141115;display:grid;place-items:center">
+                  <svg viewBox="0 0 52 52" aria-hidden="true" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="26" cy="26" r="24" style="fill:none;stroke:#6E6475;stroke-width:1px"></circle><circle cx="26" cy="26" r="24" pathLength="100" style="fill:none;stroke:#D9C49C;stroke-width:2px;stroke-dasharray:{{ r.dash }}"></circle></svg>
+                  <span class="nw-icon nw-i-arrow-up" aria-hidden="true"></span>
+                </span>
+                <span style="font-size:12px;color:#A9A3B0">{{ r.l }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#E4E2E8;color:#141115;padding:24px;display:grid;gap:12px;justify-items:start">
+            <span style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:#A33842;color:#E4E2E8;font-weight:520;position:relative"><span class="nw-icon nw-i-download" aria-hidden="true"></span>Download press kit</span>
+            <span style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:#A33842;color:#E4E2E8;font-weight:520;position:relative;overflow:hidden"><span class="nw-icon nw-i-loader-circle" aria-hidden="true"></span>Preparing 42%<span style="position:absolute;left:0;bottom:0;height:3px;width:42%;background:#141115"></span></span>
+            <span style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid #141115;font-weight:520"><span class="nw-icon nw-i-check" aria-hidden="true"></span>Press kit downloaded</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3 style="font-size:28px">Media</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start">
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.PressPhotoTile" src="photos/web/IMG_7368.jpg" alt="Studio portrait" ratio="4/5" title="Default" credit="Photo: credit to add" hint-size="100%,380px"></x-import>
+          <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.PressPhotoTile" src="photos/web/IMG_7371.jpg" alt="Studio portrait" ratio="4/5" title="Hover or focus · action bar" credit="Photo: credit to add" force-hover="{{ true }}" hint-size="100%,380px"></x-import>
+          <figure style="margin:0;justify-self:center;width:220px;padding:12px 12px 0;background:#E4E2E8;color:#141115;transform:rotate(-4deg)">
+            <div style="aspect-ratio:1/1;background:#201B22;display:grid;place-items:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A9A3B0">Polaroid</div>
+            <figcaption style="padding:10px 2px 14px;font-family:var(--font-display);font-style:italic;font-size:19px">With the ensemble</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion" data-band="light" style="background:#E4E2E8;color:#141115;padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:32px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#A33842">05 · Motion</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Things come into the light</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px">
+        <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6">
+          <div style="display:grid;gap:8px;padding-top:16px;border-top:1px solid #5C5560">
+            <h3 style="font-size:26px">{{ p.t }}</h3>
+            <p style="font-size:16px;line-height:1.6;color:#141115">{{ p.b }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 32px;padding:18px 20px;background:#141115;color:#E4E2E8;font-size:15px">
+        <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">Governor on this device</span>
+        <span style="font-weight:640">{{ govState }}</span>
+        <span style="color:#A9A3B0">{{ govReasons }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="fx" style="padding:clamp(72px,9vw,128px) clamp(20px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:28px">
+      <div style="display:grid;gap:14px">
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">06 · Effect map</p>
+        <h2 style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Core, Signature, Stretch</h2>
+        <p style="font-size:17px;color:#A9A3B0;max-width:66ch">Each slot carries data-fx="NNN-name" and looks finished without its effect. Delete the Stretch tier, then the Signature tier, and the design still holds.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <div role="table" aria-label="Effect map" style="min-width:760px;font-size:15px">
+          <div role="row" style="display:grid;grid-template-columns:120px 56px minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:12px;padding:12px 0;border-bottom:2px solid #D9C49C;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#D9C49C"><span role="columnheader">Tier</span><span role="columnheader">#</span><span role="columnheader">Where</span><span role="columnheader">File</span><span role="columnheader">Static state</span></div>
+          <sc-for list="{{ fxRows }}" as="r" hint-placeholder-count="34">
+            <div role="row" style="display:grid;grid-template-columns:120px 56px minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:12px;padding:12px 0;border-bottom:1px solid #6E6475;align-items:start">
+              <span role="cell" style="display:inline-flex;align-items:center;gap:8px;font-weight:{{ r.w }}"><span aria-hidden="true" style="display:inline-block;width:10px;height:10px;border:1.5px solid #D9C49C;background:{{ r.fill }};border-radius:{{ r.rad }}"></span>{{ r.tier }}</span>
+              <span role="cell" style="font-variant-numeric:tabular-nums;color:#D9C49C">{{ r.n }}</span>
+              <span role="cell">{{ r.where }}</span>
+              <code role="cell" style="font-size:13px;color:#A9A3B0;overflow-wrap:anywhere">{{ r.file }}</code>
+              <span role="cell" style="color:#A9A3B0">{{ r.fallback }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pages" style="padding:0 clamp(20px,5vw,72px) clamp(72px,9vw,128px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;gap:24px">
+      <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">07 · The build</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:#6E6475;border:1px solid #6E6475">
+        <a href="Landing.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Lights up</span><span style="font-family:var(--font-display);font-size:28px">Landing</span></a>
+        <a href="Prelude.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Page</span><span style="font-family:var(--font-display);font-size:28px">Home</span></a>
+        <a href="Biography.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Page</span><span style="font-family:var(--font-display);font-size:28px">Biography</span></a>
+        <a href="Programme.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Page</span><span style="font-family:var(--font-display);font-size:28px">Programme</span></a>
+        <a href="Photos.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Page</span><span style="font-family:var(--font-display);font-size:28px">Photos</span></a>
+        <a href="Contact.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">Page</span><span style="font-family:var(--font-display);font-size:28px">Contact</span></a>
+        <a href="404.dc.html" style="background:#141115;padding:22px;color:#E4E2E8;text-decoration:none;display:grid;gap:6px" style-hover="background:#201B22"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C">404</span><span style="font-family:var(--font-display);font-size:28px">Not found</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TOKENS = [
+  ['--stage-black', '#141115', 'Page ground (dark). 60%.'], ['--stage-raised', '#201B22', 'Cards, panels, the nav strip on dark'],
+  ['--backdrop-grey', '#E4E2E8', 'House-lights bands (light); main text on dark. 30%.'], ['--ink', '#141115', 'Text on light bands'],
+  ['--text-dim', '#A9A3B0', 'Secondary text on dark'], ['--text-dim-light', '#5C5560', 'Secondary text on light'],
+  ['--stage-coral', '#EC7A82', 'Dark only: links, the italic surname, active strings'], ['--coral-deep', '#A33842', 'Light only: accent and labels'],
+  ['--champagne', '#D9C49C', 'Spaced-caps labels, strings, hairlines on dark'], ['--rule-dark', '#6E6475', 'Borders that carry meaning on dark']
+];
+const PAIRS = [
+  ['#E4E2E8', '#141115', 'Grey on black', '14.6'], ['#EC7A82', '#141115', 'Coral on black', '6.9'], ['#D9C49C', '#141115', 'Champagne on black', '11.0'],
+  ['#A9A3B0', '#141115', 'Dim text on black', '7.6'], ['#EC7A82', '#201B22', 'Coral on raised', '6.2'], ['#A33842', '#E4E2E8', 'Deep coral on grey', '5.1'],
+  ['#5C5560', '#E4E2E8', 'Dim-light on grey', '5.6'], ['#141115', '#EC7A82', 'Black on coral button', '6.9'],
+  ['#EC7A82', '#E4E2E8', 'Coral on grey: never', 'Not allowed', 1], ['#A33842', '#141115', 'Deep coral on black: never', 'Not allowed', 1]
+];
+const FX = [
+  ['Core', '001', 'Reveals site-wide', '01-scroll/001-reveal-on-scroll.html', 'Content fully visible'],
+  ['Core', '049', 'Section titles', '02-text/049-blur-in-words.html', 'Sharp title'],
+  ['Core', '106', 'Grain on dark', '05-backgrounds/106-film-grain.html', 'One still frame, or none'],
+  ['Core', '115', 'Landing and Encore beams', '05-backgrounds/115-light-beams.html', 'Final beam frame drawn once'],
+  ['Core', '019', 'Dark-to-light band fades', '01-scroll/019-background-morph.html', 'Each band keeps its own ground'],
+  ['Core', '007', 'Statement text fill', '01-scroll/007-text-fill-on-scroll.html', 'Statement fully in coral'],
+  ['Core', '008', 'Video window to full-bleed', '01-scroll/008-clip-path-reveal.html', 'Full-bleed 16:9 video'],
+  ['Core', '023', 'Highlights timeline', '01-scroll/023-timeline-progress.html', 'Spine full, markers filled'],
+  ['Core', '153', 'Smart header', '07-navigation/153-smart-header.html', 'Header stays fixed'],
+  ['Core', '144', 'Mobile menu (vertical strings)', '07-navigation/144-fullscreen-menu.html', 'Overlay opens without motion'],
+  ['Core', '141', 'Page transitions, persistent player', '07-navigation/141-cross-document-view-transitions.html', 'Normal page loads; player restores paused'],
+  ['Core', '130', 'Lightbox', '06-galleries/130-view-transition-lightbox.html', 'Lightbox opens in place'],
+  ['Core', '126', 'Masonry fallback and filters', '06-galleries/126-masonry-filter.html', 'Grid re-flows instantly'],
+  ['Core', '239', 'Repertoire', '13-components/239-smooth-accordion.html', 'Panels open without easing'],
+  ['Core', '082', 'Bio Copy', '04-micro/082-copy-button.html', 'Label and icon change on copy'],
+  ['Core', '088', 'Form fields', '04-micro/088-input-focus-effects.html', 'Labels sit above, lines show focus'],
+  ['Core', '076', 'Submit states', '04-micro/076-stateful-submit-button.html', 'Text and icon states, no spin'],
+  ['Core', '025', 'Back-to-top ring', '01-scroll/025-back-to-top-ring.html', 'Ring shows progress, jumps instantly'],
+  ['Core', '248', '404 base', '13-components/248-empty-states.html', 'Slack strings, one link home'],
+  ['Signature', '011', 'Teachers marquee', '01-scroll/011-scroll-marquee.html', 'Names wrap as a still list'],
+  ['Signature', '018', 'Bio split-screen', '01-scroll/018-split-screen-scroll.html', 'Portraits stacked beside the bio'],
+  ['Signature', '005', 'Earlier performances archive', '01-scroll/005-horizontal-scroll.html', 'Cards wrap into a grid'],
+  ['Signature', '137', 'Venue hover photos', '06-galleries/137-hover-image-list.html', 'Venue names only'],
+  ['Signature', '243', 'Next-performance countdown', '13-components/243-flip-countdown.html', 'Digits update without flipping'],
+  ['Signature', '110', 'Training map', '05-backgrounds/110-dot-world-map.html', 'Arcs and labelled markers, no dots'],
+  ['Signature', '218', 'Strings move with audio', '12-experimental/218-audio-reactive-page.html', 'Straight strings'],
+  ['Signature', '220', 'Plucked-string sounds (C G D A)', '12-experimental/220-hover-sounds.html', 'Silent unless Sound is on'],
+  ['Signature', '030', 'Name vibrato', '02-text/030-variable-font-wave.html', 'Name at rest'],
+  ['Signature', '090', 'Press-kit download', '04-micro/090-download-button.html', 'Text status, progress bar'],
+  ['Signature', '229', 'Effect governor', '12-experimental/229-battery-network-aware.html', 'Heavy effects stay off'],
+  ['Stretch', '127', 'Stage wall gallery', '06-galleries/127-infinite-canvas-gallery.html', 'Masonry grid with filters'],
+  ['Stretch', '135', 'Backstage polaroids', '06-galleries/135-polaroid-scatter.html', 'Polaroids fixed where scattered'],
+  ['Stretch', '200', 'Point-cloud portrait intro', '10-webgl/200-point-cloud-image.html', 'Untouched photograph'],
+  ['Stretch', '154', 'Once-per-visit intro timing', '07-navigation/154-preloaders.html', 'Lit portrait and name at once']
+];
+const TIER = { Core: ['#D9C49C', '0', 700], Signature: ['transparent', '0', 520], Stretch: ['transparent', '50%', 400] };
+const PRINCIPLES = [
+  ['Into the light', 'Opacity, brightness and a 12px rise on the ease-light curve. No bounce, no overshoot. Durations 180, 320, 700 and 1400 ms.'],
+  ['Strings behave like strings', 'A pluck is a standing wave from the touch point that decays in about a second. Slack strings sag; tuned strings are straight.'],
+  ['Intro under 2.5 seconds', 'Beams converge, the follow-spot widens on the portrait, the name sharpens, Enter appears. Once per visit; any click or key skips.'],
+  ['Sound is opt-in', 'Off by default. The switch shows an icon and the words Sound on or Sound off, and the choice is remembered.'],
+  ['Reduced motion', 'The OS setting is respected with no in-page toggle. Every effect has a finished static state that shows instead.'],
+  ['Governor', 'WebGL-style point cloud, infinite canvas and audio-reactive strings load only when there is no reduced motion, Save-Data, slow connection, low battery or weak hardware.']
+];
+class Component extends DCLogic {
+  state = { gov: null };
+  vibRef = React.createRef();
+  componentDidMount() { const go = () => { if (!window.FS) return setTimeout(go, 30); this.setState({ gov: { ok: FS.gov.ok, r: FS.gov.reasons } }); this.un = FS.gov.sub(g => this.setState({ gov: { ok: g.ok, r: g.reasons } })); }; go(); }
+  componentWillUnmount() { this.un && this.un(); }
+  renderVals() {
+    const g = this.state.gov;
+    const NAV = [
+      ['Default', 'M0 14H300', '#D9C49C', 1.5, 'transparent', '1.5px solid #D9C49C', 500, 'none', 'none', '#E4E2E8', 'Hollow marker, regular weight, straight string.'],
+      ['Hover', 'M0 14 Q37 4 75 14 T150 14 T225 14 T300 14', '#D9C49C', 1.5, 'transparent', '1.5px solid #D9C49C', 500, 'underline 1px', 'none', '#E4E2E8', 'String vibrates from the label, 1px underline, pluck if sound is on.'],
+      ['Focus', 'M0 14 Q37 4 75 14 T150 14 T225 14 T300 14', '#D9C49C', 1.5, 'transparent', '1.5px solid #D9C49C', 500, 'none', '2px solid #E4E2E8', '#E4E2E8', '2px grey ring offset 3px, plus the same vibration.'],
+      ['Current', 'M0 14H300', '#EC7A82', 3, '#EC7A82', '2px solid #EC7A82', 700, 'underline 2px', 'none', '#EC7A82', 'Thicker string, filled marker, bold label, 2px underline.']
+    ].map(a => ({ name: a[0], d: a[1], stroke: a[2], w: a[3], markBg: a[4], markBorder: a[5], weight: a[6], deco: a[7], outline: a[8], letter: a[9], cue: a[10] }));
+    return {
+      tokens: TOKENS.map(t => ({ name: t[0], hex: t[1], role: t[2] })),
+      pairs: PAIRS.map(p => ({ fg: p[0], bg: p[1], label: p[2], ratio: p[3], deco: p[4] ? 'line-through' : 'none', border: p[4] ? '2px dashed #E4E2E8' : '1px solid #6E6475', icon: p[4] ? 'nw-icon nw-i-x' : 'nw-icon nw-i-check' })),
+      vibRef: this.vibRef, vibrato: () => window.FS && FS.vibrato(this.vibRef.current),
+      vibLetters: 'Natalie Wong'.split('').map((ch, i) => ({ ch, c: i > 7 ? '#EC7A82' : '#E4E2E8', s: i > 7 ? 'oblique 10deg' : 'normal' })),
+      navStates: NAV,
+      testPluck: () => { if (!window.FS) return; if (!FS.sound.enabled) FS.sound.set(true); [65.41, 98, 146.83, 220].forEach((f, i) => setTimeout(() => FS.sound.pluck(f), i * 380)); },
+      segOptions: ['All', 'Performances', 'Portraits', 'Backstage'],
+      flipDemo: [{ d: ['0', '8', '0'], l: 'Days' }, { d: ['1', '4'], l: 'Hours' }, { d: ['2', '7'], l: 'Minutes' }, { d: ['0', '9'], l: 'Seconds' }],
+      rings: [{ dash: '0 100', l: 'Top' }, { dash: '40 100', l: '40%' }, { dash: '100 100', l: 'End' }],
+      principles: PRINCIPLES.map(p => ({ t: p[0], b: p[1] })),
+      govState: !g ? 'Checking' : g.ok ? 'Full effects' : 'Static fallbacks', govReasons: g && g.r.length ? g.r.join(', ') : 'No limits found',
+      fxRows: FX.map(r => ({ tier: r[0], n: r[1], where: r[2], file: r[3], fallback: r[4], fill: TIER[r[0]][0], rad: TIER[r[0]][1], w: TIER[r[0]][2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
