@@ -51,29 +51,85 @@ class Component extends DCLogic {
   stage = React.createRef();
 
   componentDidMount() {
+    /* Coming back with the Back button restores a faded-out page from cache: play it fresh instead */
+    this.onShow = e => { if (e.persisted) location.reload(); }; addEventListener('pageshow', this.onShow);
     const go = () => (window.FS ? this.ready() : setTimeout(go, 25)); go();
   }
-  componentWillUnmount() { clearTimeout(this.timer); removeEventListener('keydown', this.onKey); removeEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    clearTimeout(this.timer); removeEventListener('keydown', this.onKey); removeEventListener('resize', this.onResize); removeEventListener('pageshow', this.onShow);
+    this.ro && this.ro.disconnect(); document.fonts && document.fonts.removeEventListener('loadingdone', this.onResize);
+  }
 
+  /* Wait until both faces of the display serif (upright N, italic W) are really in use before measuring.
+     On a cold load the @font-face rules may not even be parsed yet, so keep asking until they answer. */
   ready() {
-    const fonts = document.fonts ? Promise.race([document.fonts.load('100px "Instrument Serif"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
-    fonts.then(() => requestAnimationFrame(() => this.start()));
+    const sleep = t => new Promise(r => setTimeout(r, t));
+    const want = ['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"'];
+    const usable = () => /Instrument/.test(getComputedStyle(this.q('.ln-name')).fontFamily);
+    const load = async () => {
+      if (!document.fonts) return;
+      for (let i = 0; i < 90; i++) {
+        try { const got = await Promise.all(want.map(f => document.fonts.load(f))); if (usable() && got.every(g => g.length)) return document.fonts.ready; } catch (e) {}
+        await sleep(40);
+      }
+    };
+    Promise.race([load(), sleep(4500)]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => this.start())));
   }
 
   q = s => this.stage.current.querySelector(s);
   qa = s => [...this.stage.current.querySelectorAll(s)];
 
-  /* Size the name so it fills most of the width without crowding the height */
+  /* Size the name so it fills most of the width without crowding the height.
+     Measured on an invisible copy, so letters that are mid-animation never skew the result. */
   fit() {
-    const n = this.q('.ln-name'); n.style.fontSize = '100px';
-    const w = n.scrollWidth || 1;
-    n.style.fontSize = Math.min((innerWidth * 0.84 * 100) / w, innerHeight * 0.3) + 'px';
+    const st = this.stage.current, n = this.q('.ln-name'), c = n.cloneNode(true);
+    c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true');
+    Object.assign(c.style, { position: 'absolute', left: '0', top: '0', visibility: 'hidden', fontSize: '100px' });
+    st.appendChild(c); const w = c.scrollWidth || 1; c.remove();
+    n.style.fontSize = Math.min((st.clientWidth * 0.84 * 100) / w, st.clientHeight * 0.3) + 'px';
+  }
+
+  /* Work out every position from the live layout: where N and W sit in the finished name (ignoring any
+     transform they are wearing), and where the centred logo, frame and rule go. Safe to call at any time:
+     running animations are re-aimed in place, so a font swap or a resize mid-animation stays aligned. */
+  layout() {
+    const st = this.stage.current; if (!st) return;
+    this.fit();
+    if (!FS.motion()) return;
+    const N = this.q('.ln-N'), W = this.q('.ln-W'), frame = this.q('.ln-frame'), rule = this.q('.ln-rule');
+    const pos = el => { let x = 0, y = 0, e = el; while (e && e !== st) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x + el.offsetWidth / 2, y: y + el.offsetHeight / 2, w: el.offsetWidth }; };
+    const fs = parseFloat(this.q('.ln-name').style.fontSize);
+    const logo = Math.max(38, Math.min(64, st.clientWidth * 0.08));
+    const k = logo / fs, cx = st.clientWidth / 2, cy = st.clientHeight / 2, off = logo * 0.62;
+    const n = pos(N), w = pos(W);
+    const T = (x, y, s) => `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+    const m = k * 1.9, gap = logo * 0.12, wN = n.w * m, wW = w.w * m, span = wN + gap + wW;
+    const box = logo * 2.9;
+    Object.assign(frame.style, { width: box + 'px', height: box + 'px', left: cx - box / 2 + 'px', top: cy - box / 2 + 'px' });
+    Object.assign(rule.style, { width: logo * 0.95 + 'px', left: cx - logo * 0.475 + 'px', top: cy + 'px' });
+    const E = 'cubic-bezier(.22,.61,.36,1)', IO = 'cubic-bezier(.65,0,.35,1)', TOTAL = this.TOTAL;
+    const keys = (lg, tg) => [
+      { transform: lg, opacity: 0, offset: 0, easing: E },
+      { transform: lg, opacity: 1, offset: 720 / TOTAL, easing: 'linear' },
+      { transform: lg, opacity: 1, offset: 1600 / TOTAL, easing: IO },
+      { transform: tg, opacity: 1, offset: 2400 / TOTAL, easing: IO },
+      { transform: 'none', opacity: 1, offset: 1 }
+    ];
+    this.kN = keys(T(cx - n.x, cy - off - n.y, k), T(cx - span / 2 + wN / 2 - n.x, cy - n.y, m));
+    this.kW = keys(T(cx - w.x, cy + off - w.y, k), T(cx + span / 2 - wW / 2 - w.x, cy - w.y, m));
+    if (this.aN) { this.aN.effect.setKeyframes(this.kN); this.aW.effect.setKeyframes(this.kW); }
   }
 
   start() {
     const st = this.stage.current; if (!st) return;
-    this.fit();
-    this.onResize = () => { if (this.done) this.fit(); }; addEventListener('resize', this.onResize);
+    this.TOTAL = 3120;
+    this.layout();
+    /* Re-measure whenever the page size or the fonts change (phone toolbars, rotation, a late font) */
+    let raf = 0;
+    this.onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => this.layout()); };
+    addEventListener('resize', this.onResize);
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(this.onResize); this.ro.observe(st); }
+    if (document.fonts) { document.fonts.addEventListener('loadingdone', this.onResize); document.fonts.ready.then(this.onResize); }
     this.onKey = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') this.leave(); }; addEventListener('keydown', this.onKey);
     st.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) this.leave(); });
     this.q('.ln-enter').addEventListener('click', e => { e.preventDefault(); this.leave(); });
@@ -91,31 +147,10 @@ class Component extends DCLogic {
       return;
     }
 
-    /* Measure where N and W end up in the finished name, then start them as the logo */
-    const fs = parseFloat(this.q('.ln-name').style.fontSize);
-    const logo = Math.max(38, Math.min(64, innerWidth * 0.08));
-    const k = logo / fs, cx = innerWidth / 2, cy = innerHeight / 2, off = logo * 0.62;
-    const ctr = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; };
-    const n = ctr(N), w = ctr(W);
-    const T = (x, y, s) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
-    const m = k * 1.9, gap = logo * 0.12, wN = n.w * m, wW = w.w * m, span = wN + gap + wW;
-    const nLogo = T(cx - n.x, cy - off - n.y, k), wLogo = T(cx - w.x, cy + off - w.y, k);
-    const nTog = T(cx - span / 2 + wN / 2 - n.x, cy - n.y, m), wTog = T(cx + span / 2 - wW / 2 - w.x, cy - w.y, m);
-
-    const box = logo * 2.9;
-    Object.assign(frame.style, { width: box + 'px', height: box + 'px', left: cx - box / 2 + 'px', top: cy - box / 2 + 'px' });
-    Object.assign(rule.style, { width: logo * 0.95 + 'px', left: cx - logo * 0.475 + 'px', top: cy + 'px' });
-
-    const TOTAL = 3120;
-    const keys = (lg, tg) => [
-      { transform: lg, opacity: 0, offset: 0, easing: E },
-      { transform: lg, opacity: 1, offset: 720 / TOTAL, easing: 'linear' },
-      { transform: lg, opacity: 1, offset: 1600 / TOTAL, easing: IO },
-      { transform: tg, opacity: 1, offset: 2400 / TOTAL, easing: IO },
-      { transform: 'none', opacity: 1, offset: 1 }
-    ];
-    A(N, keys(nLogo, nTog), { duration: TOTAL, easing: 'linear' });
-    A(W, keys(wLogo, wTog), { duration: TOTAL, easing: 'linear' });
+    /* N and W start as the logo, meet in the middle, then settle into the name (positions from layout()) */
+    const TOTAL = this.TOTAL;
+    this.aN = A(N, this.kN, { duration: TOTAL, easing: 'linear' });
+    this.aW = A(W, this.kW, { duration: TOTAL, easing: 'linear' });
 
     /* 1. logo fades in */
     A(frame, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 720 });
