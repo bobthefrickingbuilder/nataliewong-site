@@ -66,25 +66,25 @@
     </div>
   </section>
 
-  <section id="training" data-band="light" aria-labelledby="training-title" style="background:#F7F4EE;padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,160px)">
+  <section id="training" data-band="dark" aria-labelledby="training-title" style="background:#141115;color:#FFFFFF;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
       <div style="display:grid;gap:18px">
-        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Training</p>
-        <h2 id="training-title" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Where she has trained</h2>
+        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#D9C49C">Study and festivals</p>
+        <h2 id="training-title" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Her training</h2>
       </div>
-      <ol style="list-style:none;margin:0;padding:0;border-top:1px solid #8A8290">
+      <ol style="list-style:none;margin:0;padding:0;border-top:1px solid #6E6475">
         <sc-for list="{{ places }}" as="pl" hint-placeholder-count="4">
-          <li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #8A8290">
+          <li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #6E6475">
             <span style="font-family:var(--font-display);font-size:clamp(26px,2.4vw,32px);line-height:1.15">{{ pl.label }}</span>
-            <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C6D3F;text-align:right">{{ pl.kindLabel }}</span>
-            <span style="grid-column:1 / -1;font-size:16px;color:#5C5560">{{ pl.sub }}</span>
+            <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9C49C;text-align:right">{{ pl.kindLabel }}</span>
+            <span style="grid-column:1 / -1;font-size:16px;color:#A9A3B0">{{ pl.sub }}</span>
           </li>
         </sc-for>
       </ol>
     </div>
   </section>
 
-  <section id="repertoire" data-band="light" aria-labelledby="rep-title" style="background:#F7F4EE;padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,176px)">
+  <section id="repertoire" data-band="light" aria-labelledby="rep-title" style="background:#F7F4EE;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,6vw,96px);align-items:start">
       <div style="display:grid;gap:18px">
         <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Repertoire<span class="nw-tbc" style="color:#5C5560">Placeholder</span></p>
