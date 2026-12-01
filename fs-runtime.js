@@ -59,7 +59,7 @@
     document.head.appendChild(st);
     root.classList.add('fs-pre');
     const E = 'cubic-bezier(.22,.61,.36,1)';
-    const SKIP = '[data-fx^="049"],[data-fx^="001"],[data-fx^="143"],[data-fx^="900"],[data-fx^="127"],[data-fx^="130"],[role="dialog"],[aria-hidden="true"]';
+    const SKIP = '[data-fx^="049"],[data-fx^="001"],[data-fx^="143"],[data-fx^="900"],[data-fx^="127"],[data-fx^="130"],[role="dialog"],[aria-hidden="true"],.pg-rv';
     const BLOCK = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd,label,a,button,input,textarea,select,cite,time';
     const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const K = [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }];

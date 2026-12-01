@@ -332,39 +332,239 @@ window.FS_DATA = {
     ]
   },
   photos: {
-    _help: "Files live in photos/web/. w/h are pixel sizes (to confirm), focal is the object-position for crops. cat: performances, portraits or backstage. credit is the photographer.",
+    _help: "Files live in photos/web/. items are in the order shown on the Photos page. w/h are pixel sizes, focal is the object-position for crops. cat: performances, portraits or backstage. caption shows in the viewer. credit is the photographer (shown when filled in).",
     hero: { file: "agassiz-festival-profile.jpg", w: 1600, h: 1404, focal: "50% 35%", alt: "Natalie Wong smiling, against a grey backdrop", credit: "" },
-    shoots: [
-      { id: "agassiz", title: "Festival profile", kind: "Portraits", where: "Agassiz festival", year: "" },
-      { id: "studio", title: "Studio portraits", kind: "Portraits", where: "Session to confirm", year: "" },
-      { id: "session", title: "Portrait session", kind: "Portraits", where: "Session to confirm", year: "" },
-      { id: "quartet", title: "Quartet concert", kind: "Performances", where: "Venue to confirm", year: "" },
-      { id: "concerts", title: "Concerts", kind: "Performances", where: "Venues to confirm", year: "" },
-      { id: "backstage", title: "Backstage", kind: "Backstage", where: "Friends and ensembles", year: "" }
-    ],
     items: [
-      { file: "IMG_7368.jpg", cat: "portraits", shoot: "studio", w: 1085, h: 1600, focal: "50% 30%", alt: "Studio portrait with cello", credit: "" },
-      { file: "IMG_7371.jpg", cat: "portraits", shoot: "studio", w: 1280, h: 1600, focal: "50% 30%", alt: "Studio portrait", credit: "" },
-      { file: "IMG_7374.jpg", cat: "portraits", shoot: "studio", w: 1200, h: 1600, focal: "50% 30%", alt: "Studio portrait", credit: "" },
-      { file: "150-587-0558_9fz7_198.jpg", cat: "portraits", shoot: "session", w: 1280, h: 1600, focal: "50% 30%", alt: "Portrait", credit: "" },
-      { file: "150-587-0558_6zf7_196.jpg", cat: "portraits", shoot: "session", w: 1280, h: 1600, focal: "50% 30%", alt: "Portrait", credit: "" },
-      { file: "IMG_1002.jpg", cat: "portraits", shoot: "session", w: 1067, h: 1600, focal: "50% 30%", alt: "Portrait", credit: "" },
-      { file: "IMG_4484.jpg", cat: "portraits", shoot: "quartet", w: 1188, h: 1600, focal: "50% 30%", alt: "Portrait", credit: "" },
-      { file: "IMG_4480.jpg", cat: "performances", shoot: "quartet", w: 1600, h: 1072, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_4489.jpg", cat: "performances", shoot: "quartet", w: 1600, h: 1069, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_4486.jpg", cat: "performances", shoot: "quartet", w: 1600, h: 1067, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_9127.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 905, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "743b707b183a07b90576d2087ca56cb0.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 1064, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_4497.jpg", cat: "performances", shoot: "quartet", w: 1600, h: 1199, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_6081.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 1066, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_0866.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 1067, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_2052.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 939, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_9576.jpg", cat: "performances", shoot: "concerts", w: 1600, h: 934, focal: "50% 40%", alt: "Natalie Wong performing", credit: "" },
-      { file: "IMG_4483.jpg", cat: "backstage", shoot: "backstage", w: 1175, h: 1600, focal: "50% 40%", alt: "Backstage with friends", caption: "Backstage, quartet concert", credit: "" },
-      { file: "IMG_4485.jpg", cat: "backstage", shoot: "backstage", w: 1198, h: 1600, focal: "50% 40%", alt: "Backstage with the ensemble", caption: "With the ensemble", credit: "" },
-      { file: "20251019_151853~2.jpg", cat: "backstage", shoot: "backstage", w: 1600, h: 1308, focal: "50% 40%", alt: "Backstage, October 2025", caption: "October 2025", credit: "" },
-      { file: "a576556b483846eb45b1dfa791fbfd11.jpg", cat: "backstage", shoot: "backstage", w: 1600, h: 1067, focal: "50% 40%", alt: "Backstage with friends", caption: "Caption to add", credit: "" },
-      { file: "IMG_2226.jpg", cat: "backstage", shoot: "backstage", w: 1440, h: 960, focal: "50% 40%", alt: "Backstage", caption: "Caption to add", credit: "" }
+      {
+        "file": "IMG_7368.jpg",
+        "cat": "portraits",
+        "caption": "Studio portrait",
+        "alt": "Natalie Wong seated with her cello, smiling, in a white studio",
+        "w": 1085,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_9127.jpg",
+        "cat": "performances",
+        "caption": "Recital with piano",
+        "alt": "Natalie Wong performing with a pianist on a concert stage",
+        "w": 1600,
+        "h": 905,
+        "focal": "50% 55%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4480.jpg",
+        "cat": "performances",
+        "caption": "With piano, Ottawa Chamberfest",
+        "alt": "Natalie Wong playing cello beside a pianist, a Chamberfest banner behind them",
+        "w": 1600,
+        "h": 1072,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_1002.jpg",
+        "cat": "portraits",
+        "caption": "Outdoor portrait",
+        "alt": "Natalie Wong outdoors in a gown, holding her cello",
+        "w": 1067,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4483.jpg",
+        "cat": "backstage",
+        "caption": "Before a quartet concert",
+        "alt": "Natalie Wong and three friends standing with their instrument cases",
+        "w": 1175,
+        "h": 1600,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_6081.jpg",
+        "cat": "performances",
+        "caption": "String quartet",
+        "alt": "String quartet performing in a glass-walled hall",
+        "w": 1600,
+        "h": 1066,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "150-587-0558_6zf7_196.jpg",
+        "cat": "portraits",
+        "caption": "Portrait in red qipao",
+        "alt": "Natalie Wong standing with her cello in a red qipao against a blue backdrop",
+        "w": 1280,
+        "h": 1600,
+        "focal": "50% 25%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4486.jpg",
+        "cat": "performances",
+        "caption": "Cello ensemble, outdoor stage",
+        "alt": "Natalie Wong playing in a cello ensemble on an outdoor stage",
+        "w": 1600,
+        "h": 1067,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4484.jpg",
+        "cat": "portraits",
+        "caption": "In rehearsal",
+        "alt": "Natalie Wong with her cello, seen between music stands",
+        "w": 1188,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_2052.jpg",
+        "cat": "performances",
+        "caption": "Quartet concert",
+        "alt": "Natalie Wong playing cello in a string quartet on a wood-panelled stage",
+        "w": 1600,
+        "h": 939,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4485.jpg",
+        "cat": "backstage",
+        "caption": "With the ensemble",
+        "alt": "Natalie Wong walking outside with her ensemble",
+        "w": 1198,
+        "h": 1600,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "743b707b183a07b90576d2087ca56cb0.jpg",
+        "cat": "performances",
+        "caption": "Under red stage lights",
+        "alt": "Natalie Wong playing cello with an ensemble under red stage lights",
+        "w": 1600,
+        "h": 1064,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_7371.jpg",
+        "cat": "portraits",
+        "caption": "Studio portrait",
+        "alt": "Natalie Wong holding her cello in a white studio",
+        "w": 1280,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4489.jpg",
+        "cat": "performances",
+        "caption": "Evening concert outdoors",
+        "alt": "Natalie Wong playing cello at an outdoor evening concert",
+        "w": 1600,
+        "h": 1069,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "20251019_151853~2.jpg",
+        "cat": "backstage",
+        "caption": "October 2025",
+        "alt": "Natalie Wong with fellow musicians after a concert, October 2025",
+        "w": 1600,
+        "h": 1308,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_9576.jpg",
+        "cat": "performances",
+        "caption": "Chamber music by string lights",
+        "alt": "Chamber ensemble performing beneath strings of lights",
+        "w": 1600,
+        "h": 934,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "150-587-0558_9fz7_198.jpg",
+        "cat": "portraits",
+        "caption": "Portrait in red qipao",
+        "alt": "Natalie Wong seated, playing her cello in a red qipao",
+        "w": 1280,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4497.jpg",
+        "cat": "performances",
+        "caption": "Chamber ensemble",
+        "alt": "Chamber ensemble performing on a wood-panelled concert stage",
+        "w": 1600,
+        "h": 1199,
+        "focal": "50% 60%",
+        "credit": ""
+      },
+      {
+        "file": "a576556b483846eb45b1dfa791fbfd11.jpg",
+        "cat": "backstage",
+        "caption": "In academic gowns",
+        "alt": "Natalie Wong and fellow musicians in academic gowns, carrying their instruments",
+        "w": 1600,
+        "h": 1067,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_0866.jpg",
+        "cat": "performances",
+        "caption": "Ensemble performance",
+        "alt": "Natalie Wong performing with an ensemble in front of Canadian flags",
+        "w": 1600,
+        "h": 1067,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_7374.jpg",
+        "cat": "portraits",
+        "caption": "Studio portrait",
+        "alt": "Natalie Wong smiling, holding her cello in a white studio",
+        "w": 1200,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_4481.jpg",
+        "cat": "performances",
+        "caption": "In the quartet",
+        "alt": "Natalie Wong playing cello between two violinists",
+        "w": 1600,
+        "h": 1079,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "IMG_2226.jpg",
+        "cat": "backstage",
+        "caption": "With fellow musicians",
+        "alt": "Natalie Wong with fellow musicians, several in traditional dress",
+        "w": 1440,
+        "h": 960,
+        "focal": "50% 40%",
+        "credit": ""
+      }
     ],
     press: [
       { file: "agassiz-festival-profile.jpg", title: "Festival profile", w: 1600, h: 1404, alt: "Natalie Wong smiling, grey backdrop", credit: "" },
