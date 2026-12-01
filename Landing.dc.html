@@ -37,6 +37,7 @@
   <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
     <div style="display:grid;justify-items:center;gap:clamp(14px,2.4vh,26px)">
       <h1 class="ln-name" aria-label="Natalie Wong"><span aria-hidden="true" style="white-space:nowrap"><span class="ln-l ln-N">N</span><span class="ln-l ln-r">a</span><span class="ln-l ln-r">t</span><span class="ln-l ln-r">a</span><span class="ln-l ln-r">l</span><span class="ln-l ln-r">i</span><span class="ln-l ln-r">e</span><span class="ln-sp"></span><em style="font-style:italic;color:#A33842"><span class="ln-l ln-W">W</span><span class="ln-l ln-r">o</span><span class="ln-l ln-r">n</span><span class="ln-l ln-r">g</span></em></span></h1>
+      <span class="ln-line" aria-hidden="true"></span>
       <a class="ln-enter" href="Prelude.dc.html"><span class="ln-enter-t">Enter</span><span class="ln-enter-a" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -78,7 +79,7 @@ class Component extends DCLogic {
     this.q('.ln-enter').addEventListener('click', e => { e.preventDefault(); this.leave(); });
 
     const N = this.q('.ln-N'), W = this.q('.ln-W'), rest = this.qa('.ln-r'), frame = this.q('.ln-frame'), rule = this.q('.ln-rule');
-    const corners = this.qa('.ln-c'), metas = this.qa('.ln-meta'), enter = this.q('.ln-enter');
+    const corners = this.qa('.ln-c'), metas = this.qa('.ln-meta'), line = this.q('.ln-line'), enter = this.q('.ln-enter');
     const E = 'cubic-bezier(.22,.61,.36,1)', IO = 'cubic-bezier(.65,0,.35,1)';
     const A = (el, k, o) => el.animate(k, { fill: 'both', easing: E, ...o });
     st.style.visibility = 'visible';
@@ -126,6 +127,7 @@ class Component extends DCLogic {
     /* 3–4. letters meet in the middle, then the name spells itself out */
     rest.forEach((el, i) => A(el, [{ opacity: 0, transform: 'translateY(.18em)' }, { opacity: 1, transform: 'none' }], { delay: 3040 + i * 48, duration: 448 }));
     /* 5. the rest of the page settles in */
+    A(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { delay: 3600, duration: 720, easing: IO });
     metas.forEach((el, i) => A(el, [{ opacity: 0 }, { opacity: 1 }], { delay: 3840 + i * 96, duration: 640 }));
     A(enter, [{ opacity: 0 }, { opacity: 1 }], { delay: 4000, duration: 640 });
     /* 6. after a short pause the page opens into Home */
