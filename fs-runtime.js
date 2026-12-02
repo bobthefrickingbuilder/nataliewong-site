@@ -375,7 +375,6 @@
     zip.file('Natalie-Wong-biography-short.txt', d.bio.short);
     zip.file('Natalie-Wong-biography-long.txt', d.bio.long.join('\n\n'));
     zip.file('Natalie-Wong-biographies.html', `<!doctype html><meta charset="utf-8"><title>Natalie Wong, cello</title><h1>Natalie Wong, cello</h1><h2>Short biography</h2><p>${d.bio.short}</p><h2>Long biography</h2>${d.bio.long.map(p => `<p>${p}</p>`).join('')}`);
-    zip.file('Natalie-Wong-repertoire.txt', d.repertoire.groups.map(g => g.group.toUpperCase() + '\n' + g.items.map(i => `${i.composer}, ${i.work}`).join('\n')).join('\n\n'));
     onP(0.14); const ph = d.photos.press, missing = [];
     for (let i = 0; i < ph.length; i++) { try { const r = await fetch(FS.photo(ph[i].file)); if (!r.ok) throw 0; zip.file('photos/' + ph[i].file, await r.blob()); } catch (e) { missing.push(ph[i].file); } onP(0.14 + (0.6 * (i + 1)) / ph.length); }
     zip.file('photos/CREDITS.txt', ph.map(p => `${p.file}: ${p.title}. Photo: ${p.credit || 'credit to add'}`).join('\n') + (missing.length ? '\n\nNot yet added:\n' + missing.join('\n') : ''));

@@ -420,51 +420,6 @@
       ]
     ]
   },
-  "repertoire": {
-    "_help": "Grouped list. Composer first in small caps, work in <cite>.",
-    "groups": [
-      {
-        "group": "Concertos",
-        "items": [
-          {
-            "composer": "Elgar",
-            "work": "Cello Concerto in E minor, Op. 85"
-          }
-        ],
-        "placeholder": true
-      },
-      {
-        "group": "Sonatas",
-        "items": [
-          {
-            "composer": "Composer",
-            "work": "To be added"
-          }
-        ],
-        "placeholder": true
-      },
-      {
-        "group": "Solo Bach",
-        "items": [
-          {
-            "composer": "Bach",
-            "work": "Suites for solo cello, to be listed"
-          }
-        ],
-        "placeholder": true
-      },
-      {
-        "group": "Chamber",
-        "items": [
-          {
-            "composer": "Composer",
-            "work": "To be added"
-          }
-        ],
-        "placeholder": true
-      }
-    ]
-  },
   "photos": {
     "_help": "Files live in photos/web/. items are in the order shown on the Photos page. w/h are pixel sizes, focal is the object-position for crops. cat: performances, portraits or backstage. caption shows in the viewer. credit is the photographer (shown when filled in).",
     "hero": {

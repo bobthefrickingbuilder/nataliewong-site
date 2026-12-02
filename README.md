@@ -8,7 +8,7 @@ Static site, no build step. Deploy on Vercel with the framework preset set to **
 `Chrome.dc.html` (header, menu, player) and `Footer.dc.html` are shared components pulled into every page. Pages are rendered in the browser by `support.js`, so they need to be served over http (for local preview run `python -m http.server 8766` here) rather than opened as files.
 
 ## Editing content
-Performances, repertoire, teachers, photos and bio text live in **`fs-data.js`** (`window.FS_DATA`). `data.json` is a reference copy and is not loaded by the pages.
+Performances, teachers, photos and bio text live in **`fs-data.js`** (`window.FS_DATA`). `data.json` is a reference copy and is not loaded by the pages.
 
 - **Add a performance:** add an entry to `performances` with a date, time, venue and an optional `photo` from `photos/web/`. Past dates move to "Earlier performances" on their own.
 - **Add a photo:** put a web-sized JPEG (about 1600px on the long side) in `photos/web/` and list it in `gallery`.

@@ -84,42 +84,12 @@
     </div>
   </section>
 
-  <section id="repertoire" data-band="light" aria-labelledby="rep-title" style="background:#F7F4EE;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
-    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,6vw,96px);align-items:start">
-      <div style="display:grid;gap:18px">
-        <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;display:flex;align-items:center">Repertoire<span class="nw-tbc" style="color:#5C5560">Placeholder</span></p>
-        <h2 id="rep-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Concertos, sonatas, Bach and chamber music</h2>
-      </div>
-      <div data-fx="239-smooth-accordion" style="border-top:1px solid #8A8290">
-        <sc-for list="{{ repGroups }}" as="g" hint-placeholder-count="4">
-          <div style="border-bottom:1px solid #8A8290">
-            <h3 style="margin:0;font-style:normal">
-              <button type="button" aria-expanded="{{ g.expanded }}" aria-controls="{{ g.id }}" onClick="{{ g.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px 0;border:0;background:none;color:#141115;cursor:pointer;text-align:left" style-hover="color:#141115">
-                <span style="font-family:var(--font-display);font-style:italic;font-size:clamp(26px,2.4vw,34px);line-height:1.15;text-decoration:underline 2px;text-decoration-color:{{ g.dcol }};text-underline-offset:{{ g.off }};transition:text-decoration-color .45s cubic-bezier(.22,.61,.36,1),text-underline-offset .45s cubic-bezier(.22,.61,.36,1)">{{ g.group }}</span>
-                <span style="display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F;font-family:var(--font-text)">{{ g.count }}<span class="{{ g.icon }}" aria-hidden="true" style="color:#141115"></span></span>
-              </button>
-            </h3>
-            <div id="{{ g.id }}" role="region" style="display:grid;grid-template-rows:{{ g.rows }};transition:grid-template-rows 320ms cubic-bezier(.22,.61,.36,1)">
-              <div style="overflow:hidden;min-height:0">
-                <ul style="list-style:none;padding:0 0 28px;display:grid;gap:12px">
-                  <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="1">
-                    <li style="display:grid;grid-template-columns:9px minmax(0,1fr);gap:14px;align-items:baseline;font-size:17px"><span class="nw-cone"></span><span><span style="font-variant:small-caps;letter-spacing:.05em;font-size:19px">{{ it.composer }}</span>, <cite>{{ it.work }}</cite></span></li>
-                  </sc-for>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="biographies" data-band="dark" aria-labelledby="bios-title" style="background:#141115;color:#FFFFFF;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
+  <section id="biographies" data-band="dark" aria-labelledby="bios-title" style="background:#141115;border-top:1px solid rgba(255,255,255,.14);color:#FFFFFF;padding:clamp(96px,12vw,176px) clamp(20px,5vw,72px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,6vw,96px);align-items:start">
       <div style="display:grid;gap:18px">
         <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82">For presenters</p>
         <h2 id="bios-title" data-fx="049-blur-in-words" style="font-size:clamp(38px,4.2vw,64px);line-height:1.04">Biographies</h2>
-        <p style="font-size:17px;color:#A9A3B0;max-width:40ch">Short and long versions, a repertoire list and high-resolution press photos.</p>
+        <p style="font-size:17px;color:#A9A3B0;max-width:40ch">Short and long versions and high-resolution press photos.</p>
         <div data-fx="090-download-button" style="display:grid;gap:10px;justify-items:start;padding-top:8px">
           <button type="button" onClick="{{ kit.run }}" aria-describedby="kit-status" style="position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:{{ kit.border }};border-radius:2px;background:{{ kit.bg }};color:{{ kit.color }};font:inherit;font-size:16px;font-weight:520;cursor:pointer">
             <span class="{{ kit.icon }}" aria-hidden="true"></span>
@@ -146,7 +116,7 @@ const PORTRAITS = [
 ];
 
 class Component extends DCLogic {
-  state = { ready: false, open: 0, kit: 'idle', pct: 0 };
+  state = { ready: false, kit: 'idle', pct: 0 };
   componentDidMount() { const go = () => (window.FS && window.FS_DATA ? this.setState({ ready: true }) : setTimeout(go, 25)); go(); }
   runKit = async () => {
     if (this.state.kit === 'loading') return;
@@ -157,7 +127,7 @@ class Component extends DCLogic {
   renderVals() {
     const D = window.FS_DATA, s = this.state;
     const portraits = PORTRAITS.map(p => ({ ...p, src: 'photos/web/' + encodeURIComponent(p.file) }));
-    if (!D) return { kit: {}, portraits, others: [], places: [], bioLong: [], repGroups: [] };
+    if (!D) return { kit: {}, portraits, others: [], places: [], bioLong: [] };
     const k = s.kit;
     const kit = {
       run: this.runKit, pct: Math.round(s.pct * 100) + '%',
@@ -165,14 +135,13 @@ class Component extends DCLogic {
       icon: k === 'loading' ? 'nw-icon nw-i-loader-circle' : k === 'done' ? 'nw-icon nw-i-check' : k === 'error' ? 'nw-icon nw-i-circle-alert' : 'nw-icon nw-i-download',
       bg: k === 'done' || k === 'error' ? 'transparent' : '#EC7A82', color: k === 'done' || k === 'error' ? '#FFFFFF' : '#141115',
       border: k === 'error' ? '2px dashed #EC7A82' : k === 'done' ? '1px solid #FFFFFF' : '1px solid #EC7A82',
-      status: k === 'loading' ? 'Building the zip: biographies, repertoire and press photos.' : k === 'done' ? 'Saved as Natalie-Wong-press-kit.zip.' : k === 'error' ? 'The download could not be built. Check your connection.' : 'Zip file: both biographies, repertoire list, press photos with credits.'
+      status: k === 'loading' ? 'Building the zip: biographies and press photos.' : k === 'done' ? 'Saved as Natalie-Wong-press-kit.zip.' : k === 'error' ? 'The download could not be built. Check your connection.' : 'Zip file: both biographies and press photos with credits.'
     };
     return {
       portraits,
       bioLong: D.bio.long, bioShort: D.bio.short,
       others: D.teachers.masterclasses,
       places: D.map.points.map(p => ({ ...p, kindLabel: KIND[p.kind] || '' })),
-      repGroups: D.repertoire.groups.map((g, i) => { const on = s.open === i; return { ...g, id: 'rep-' + i, expanded: on ? 'true' : 'false', deco: on ? 'underline 2px' : 'none', dcol: on ? '#8C6D3F' : 'rgba(140,109,63,0)', off: on ? '.15em' : '.35em', icon: on ? 'nw-icon nw-i-minus' : 'nw-icon nw-i-plus', rows: on ? '1fr' : '0fr', count: g.placeholder ? 'To add' : '', toggle: () => this.setState({ open: on ? -1 : i }) }; }),
       kit
     };
   }
