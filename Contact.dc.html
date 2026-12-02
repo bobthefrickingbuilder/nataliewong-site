@@ -45,7 +45,6 @@
 
       <form ref="{{ formRef }}" data-fx="088-input-focus-effects" onSubmit="{{ submit }}" novalidate="" aria-labelledby="form-title" style="position:relative;background:#EEE9E1;border-top:1px solid #8C6D3F;padding:clamp(24px,3vw,44px);display:grid;gap:26px">
         <h2 id="form-title" style="font-size:clamp(30px,2.8vw,40px);line-height:1.12">Send an enquiry</h2>
-        <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Segmented" label="Enquiry" options="{{ kinds }}" value="{{ kind }}" on-change="{{ setKind }}" hint-size="100%,88px"></x-import>
         <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-name" label="Name" required="{{ true }}" value="{{ f.name }}" on-change="{{ on.name }}" error="{{ err.name }}" hint-size="100%,64px"></x-import>
         <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.TextField" id="f-email" label="Email" type="email" required="{{ true }}" value="{{ f.email }}" on-change="{{ on.email }}" error="{{ err.email }}" hint-size="100%,64px"></x-import>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px">
@@ -69,9 +68,8 @@
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const KINDS = ['Concerts', 'Recitals', 'Chamber music', 'Weddings and events', 'Teaching'];
 class Component extends DCLogic {
-  state = { kind: 'Concerts', f: { name: '', email: '', date: '', place: '', msg: '' }, err: {}, status: 'idle', note: '', drawn: false };
+  state = { f: { name: '', email: '', date: '', place: '', msg: '' }, err: {}, status: 'idle', note: '', drawn: false };
   stageRef = React.createRef(); beamsRef = React.createRef(); formRef = React.createRef();
   componentDidMount() {
     const go = () => {
@@ -101,7 +99,7 @@ class Component extends DCLogic {
     try {
       if (/PLACEHOLDER/.test(ep)) { await new Promise(r => setTimeout(r, 1300)); this.setState({ status: 'success', note: 'The form address is still a placeholder, so nothing was sent.' }); }
       else {
-        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `Booking enquiry: ${this.state.kind}`, _template: 'table', enquiry: this.state.kind, name: f.name, email: f.email, date: f.date, place: f.place, message: f.msg }) });
+        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Booking enquiry', _template: 'table', name: f.name, email: f.email, date: f.date, place: f.place, message: f.msg }) });
         if (!r.ok) throw new Error(r.status);
         this.setState({ status: 'success', note: '' });
       }
@@ -115,7 +113,6 @@ class Component extends DCLogic {
     return {
       stageRef: this.stageRef, beamsRef: this.beamsRef, formRef: this.formRef,
       email, mailto: 'mailto:' + email,
-      kinds: KINDS, kind: s.kind, setKind: v => this.setState({ kind: v }),
       f: s.f, err: s.err, on, submit: this.submit,
       btn: st === 'loading' ? { label: 'Sending', icon: 'loader', state: 'loading' } : st === 'success' ? { label: 'Message sent', icon: 'check', state: 'success' } : st === 'error' ? { label: 'Try again', icon: 'alert', state: 'error' } : { label: 'Send message', icon: 'arrow-right', state: undefined },
       showErrIcon: st === 'error' || st === 'invalid', showOkIcon: st === 'success', checkOffset: s.drawn ? 0 : 1,
