@@ -301,3 +301,10 @@ textarea.nw-field__input{min-height:160px;resize:vertical}
 /* 404 */
 .nw-404{min-height:calc(100svh - var(--nav-height));display:grid;place-content:center;justify-items:start;gap:var(--space-5);padding:var(--space-9) var(--page-margin)}
 .nw-404 .nw-monogram{height:40px;color:var(--ornament)}
+
+/* Orb marker: replaces the triangle ("cone") everywhere it appears.
+   A small sphere in the marker's own colour, lit from the upper left, with a soft glow. */
+.nw-seg__btn::before{width:10px;height:10px;clip-path:none;border-radius:50%}
+.nw-seg__btn[aria-pressed="true"]::before{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 58%,var(--accent) 48%,color-mix(in srgb,var(--accent) 62%,#000) 100%);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent),0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)}
+.nw-cone{width:10px!important;height:10px!important;clip-path:none;border-radius:50%;rotate:0deg!important;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 58%,currentColor 48%,color-mix(in srgb,currentColor 62%,#000) 100%);box-shadow:0 0 8px color-mix(in srgb,currentColor 40%,transparent)}
+.nw-cone-list>li::before{width:8px;height:8px;clip-path:none;border-radius:50%;transform:translateY(-1px);background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 58%,var(--ornament) 48%,color-mix(in srgb,var(--ornament) 62%,#000) 100%)}
