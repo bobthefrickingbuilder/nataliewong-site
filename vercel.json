@@ -3,9 +3,12 @@
     { "source": "/", "destination": "/Landing.dc.html" },
     { "source": "/home", "destination": "/Prelude.dc.html" },
     { "source": "/biography", "destination": "/Biography.dc.html" },
-    { "source": "/concerts", "destination": "/Programme.dc.html" },
+    { "source": "/performances", "destination": "/Programme.dc.html" },
     { "source": "/photos", "destination": "/Photos.dc.html" },
     { "source": "/contact", "destination": "/Contact.dc.html" }
+  ],
+  "redirects": [
+    { "source": "/concerts", "destination": "/performances", "permanent": true }
   ],
   "headers": [
     {

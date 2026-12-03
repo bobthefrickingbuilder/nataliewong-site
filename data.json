@@ -41,7 +41,7 @@
         "note": "G",
         "pitch": "G2",
         "freq": 98,
-        "name": "Programme",
+        "name": "Performances",
         "href": "Programme.dc.html"
       },
       {
@@ -247,7 +247,7 @@
     ]
   },
   "engagements": {
-    "_help": "Selected freelance engagements from the CV (February 2025 onward), shown on the Concerts page. Dates not given.",
+    "_help": "Selected freelance engagements from the CV (February 2025 onward), shown on the Performances page. Dates not given.",
     "items": [
       {
         "title": "Celebration of Alexander Shelley and Christopher Deacon",

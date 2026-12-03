@@ -3,7 +3,7 @@
 Static site, no build step. Deploy on Vercel with the framework preset set to **Other** and no build command; the repo root is the site root.
 
 ## Pages
-`Landing.dc.html` landing (served at `/`, Enter goes to Home) · `Prelude.dc.html` home (`/home`) · `Biography.dc.html` (`/biography`) · `Programme.dc.html` concerts (`/concerts`) · `Photos.dc.html` (`/photos`) · `Contact.dc.html` (`/contact`) · `404.html` (a copy of `404.dc.html` with `<base href="/">`, so it works at any depth).
+`Landing.dc.html` landing (served at `/`, Enter goes to Home) · `Prelude.dc.html` home (`/home`) · `Biography.dc.html` (`/biography`) · `Programme.dc.html` performances (`/performances`; `/concerts` redirects there) · `Photos.dc.html` (`/photos`) · `Contact.dc.html` (`/contact`) · `404.html` (a copy of `404.dc.html` with `<base href="/">`, so it works at any depth).
 
 `Chrome.dc.html` (header, menu, player) and `Footer.dc.html` are shared components pulled into every page. Pages are rendered in the browser by `support.js`, so they need to be served over http (for local preview run `python -m http.server 8766` here) rather than opened as files.
 

@@ -18,7 +18,7 @@ window.FS_DATA = {
     _help: "The four open strings, lowest to highest. Each one is a page. Frequencies are the real open-string pitches.",
     items: [
       { note: "C", pitch: "C2", freq: 65.41, name: "Biography", href: "Biography.dc.html" },
-      { note: "G", pitch: "G2", freq: 98.0, name: "Programme", href: "Programme.dc.html" },
+      { note: "G", pitch: "G2", freq: 98.0, name: "Performances", href: "Programme.dc.html" },
       { note: "D", pitch: "D3", freq: 146.83, name: "Photos", href: "Photos.dc.html" },
       { note: "A", pitch: "A3", freq: 220.0, name: "Contact", href: "Contact.dc.html" }
     ],
@@ -149,7 +149,7 @@ window.FS_DATA = {
     ]
   },
   engagements: {
-    "_help": "Selected freelance engagements from the CV (February 2025 onward), shown on the Concerts page. Dates not given.",
+    "_help": "Selected freelance engagements from the CV (February 2025 onward), shown on the Performances page. Dates not given.",
     "items": [
       {
         "title": "Celebration of Alexander Shelley and Christopher Deacon",
