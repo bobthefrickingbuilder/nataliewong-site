@@ -15,8 +15,8 @@
       {
         "label": "Instagram",
         "icon": "instagram",
-        "url": "#",
-        "placeholder": true
+        "url": "https://www.instagram.com/natalie_c_wong/",
+        "placeholder": false
       },
       {
         "label": "YouTube",

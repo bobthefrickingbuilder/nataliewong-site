@@ -9,7 +9,7 @@ window.FS_DATA = {
     domain: "natalie-wong.example", domainPlaceholder: true,
     formEndpoint: "https://formsubmit.co/ajax/PLACEHOLDER",
     social: [
-      { label: "Instagram", icon: "instagram", url: "#", placeholder: true },
+      { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/natalie_c_wong/", placeholder: false },
       { label: "YouTube", icon: "youtube", url: "#", placeholder: true }
     ],
     showDraftMarkers: true
