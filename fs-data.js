@@ -174,17 +174,17 @@ window.FS_DATA = {
     ]
   },
   highlights: {
-    "_help": "Home timeline, most recent first (by latest year, then start year). Festivals stay last. place carries the years.",
+    "_help": "Home timeline, most recent first. uOttawa prizes lead (2026 first prize), then by latest year and start year. Festivals stay last. place carries the years.",
     "items": [
-      {
-        "place": "Ottawa Symphony Orchestra · 2025–2026",
-        "title": "Mentorship cellist",
-        "body": ""
-      },
       {
         "place": "University of Ottawa · 2024–2026",
         "title": "Concerto and chamber music prizes",
         "body": "Concerto Competition finalist in 2024 and prizewinner in 2025. First prize in the Chamber Music Competition in 2026."
+      },
+      {
+        "place": "Ottawa Symphony Orchestra · 2025–2026",
+        "title": "Mentorship cellist",
+        "body": ""
       },
       {
         "place": "Winspear Centre · 2023–2026",
