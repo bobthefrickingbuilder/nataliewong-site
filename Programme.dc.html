@@ -21,6 +21,7 @@
 <script src="fs-data.js"></script>
 <script src="fs-runtime.js"></script>
 <style>.nw-headpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,clamp(140px,15vw,220px));gap:clamp(10px,1.4vw,18px)}.nw-headpics>:first-child{grid-row:span 2}.nw-uprow{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) minmax(0,340px);gap:24px clamp(24px,4vw,56px);padding:40px 0;border-bottom:1px solid #6E6475;align-items:start}@media (max-width:900px){.nw-uprow{grid-template-columns:minmax(100px,140px) minmax(0,1fr)}.nw-uprow>figure{grid-column:1 / -1}}@view-transition{navigation:auto}body{background:#F7F4EE}</style>
+<style>.nw-hero{position:relative;overflow:hidden;background:#EEE9E1;min-height:clamp(440px,44vw,600px);display:grid;align-items:end}.nw-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:grayscale(.55) sepia(.3) contrast(.92) brightness(1.04)}.nw-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,244,238,.55) 0%,rgba(247,244,238,.72) 50%,rgba(247,244,238,.93) 100%),linear-gradient(90deg,rgba(247,244,238,.35),rgba(247,244,238,0) 60%)}.nw-hero>.nw-pagehead{position:relative;padding:clamp(24px,4vw,56px);border-bottom:0}</style>
 <style>.nw-pagehead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px clamp(32px,6vw,96px);align-items:end;padding-bottom:clamp(32px,4vw,48px);border-bottom:1px solid #8A8290}.nw-uprow{display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px clamp(24px,4vw,56px);padding:clamp(28px,3vw,40px) 0;border-bottom:1px solid #8A8290;align-items:start}@media (max-width:900px){.nw-pagehead{grid-template-columns:1fr}.nw-uprow{grid-template-columns:minmax(80px,110px) minmax(0,1fr)}.nw-uprow>:nth-child(n+3){grid-column:2}}@view-transition{navigation:auto}body{background:#F7F4EE}</style>
 </helmet>
 <dc-import name="Chrome" current="programme" hint-size="100%,0px"></dc-import>
@@ -28,16 +29,17 @@
 
   <section data-band="light" style="background:#F7F4EE;padding:calc(84px + clamp(48px,7vw,104px)) clamp(20px,5vw,72px) 0">
     <div style="max-width:1280px;margin:0 auto;display:grid;gap:clamp(40px,5vw,64px)">
-      <div class="nw-pagehead">
-        <h1 data-fx="049-blur-in-words" style="font-size:clamp(64px,10vw,152px);line-height:.9;letter-spacing:-.01em">Concerts</h1>
-        <div style="display:grid;gap:16px;padding-bottom:10px">
-          <p style="font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:#5C5560">Concertos, recitals and chamber music, as well as music for weddings and events.</p>
-          <a href="Contact.dc.html" style="justify-self:start;font-size:15px;color:#A33842;text-underline-offset:5px">Booking enquiries</a>
-        </div>
-      </div>
-      <figure data-fx="003-parallax-hero" data-parallax="0.03" style="margin:0;display:grid;gap:12px">
-        <div style="position:relative;aspect-ratio:21/9;background:#EEE9E1;overflow:hidden">
-          <img data-fx="131-ken-burns" data-kb-from="1.08" data-kb-to="1.12" src="photos/web/IMG_2052-wide.jpg" alt="Natalie Wong playing cello in a string quartet on a concert stage" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%">
+      <figure style="margin:0;display:grid;gap:12px">
+        <div class="nw-hero">
+          <img class="nw-hero-img" data-fx="131-ken-burns" data-kb-from="1.08" data-kb-to="1.12" src="photos/web/IMG_2052-wide.jpg" alt="Natalie Wong playing cello in a string quartet on a concert stage">
+          <div class="nw-hero-veil" aria-hidden="true"></div>
+          <div class="nw-pagehead">
+            <h1 data-fx="049-blur-in-words" style="font-size:clamp(64px,10vw,152px);line-height:.9;letter-spacing:-.01em">Concerts</h1>
+            <div style="display:grid;gap:16px;padding-bottom:10px">
+              <p style="font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:#3D3640">Concertos, recitals and chamber music, as well as music for weddings and events.</p>
+              <a href="Contact.dc.html" style="justify-self:start;font-size:15px;color:#A33842;text-underline-offset:5px">Booking enquiries</a>
+            </div>
+          </div>
         </div>
         <figcaption style="font-size:14px;color:#5C5560">String quartet</figcaption>
       </figure>
