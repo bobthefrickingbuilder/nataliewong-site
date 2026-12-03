@@ -174,17 +174,12 @@ window.FS_DATA = {
     ]
   },
   highlights: {
-    "_help": "Home timeline, in order. place carries the years.",
+    "_help": "Home timeline, most recent first (by latest year, then start year). Festivals stay last. place carries the years.",
     "items": [
       {
-        "place": "Edmonton · 2023",
-        "title": "First place overall, Edmonton Speech and Arts Festival",
-        "body": "Cello, 17 and under, with the Chateau Lacombe Hotel Scholarship. Second place overall at the Alberta Provincial Music Festival the same spring."
-      },
-      {
-        "place": "Winspear Centre · 2023–2026",
-        "title": "Winspear Scholarship for Advanced Classical Musicians",
-        "body": "Awarded four years running."
+        "place": "Ottawa Symphony Orchestra · 2025–2026",
+        "title": "Mentorship cellist",
+        "body": ""
       },
       {
         "place": "University of Ottawa · 2024–2026",
@@ -192,14 +187,19 @@ window.FS_DATA = {
         "body": "Concerto Competition finalist in 2024 and prizewinner in 2025. First prize in the Chamber Music Competition in 2026."
       },
       {
+        "place": "Winspear Centre · 2023–2026",
+        "title": "Winspear Scholarship for Advanced Classical Musicians",
+        "body": "Awarded four years running."
+      },
+      {
         "place": "Ottawa Pops Orchestra · 2024",
         "title": "Principal cellist",
         "body": ""
       },
       {
-        "place": "Ottawa Symphony Orchestra · 2025–2026",
-        "title": "Mentorship cellist",
-        "body": ""
+        "place": "Edmonton · 2023",
+        "title": "First place overall, Edmonton Speech and Arts Festival",
+        "body": "Cello, 17 and under, with the Chateau Lacombe Hotel Scholarship. Second place overall at the Alberta Provincial Music Festival the same spring."
       },
       {
         "place": "Festivals",
