@@ -113,7 +113,7 @@ body{background:#F7F4EE}
     </div>
     <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:52px">
       <button type="button" class="pg-lbtn" onClick="{{ lbPrev }}" style="justify-self:start"><span class="nw-icon nw-i-chevron-left" aria-hidden="true"></span>Previous</button>
-      <p style="font-size:15px;color:#5C5560;text-align:center">{{ lb.caption }}{{ lb.creditText }}</p>
+      <p style="font-size:15px;color:#5C5560;text-align:center">{{ lb.creditText }}</p>
       <button type="button" class="pg-lbtn" onClick="{{ lbNext }}" style="justify-self:end">Next<span class="nw-icon nw-i-chevron-right" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -250,7 +250,7 @@ class Component extends DCLogic {
       lbOpen: !!lbItem,
       lb: lbItem ? {
         src: FS.photo(lbItem.file), alt: lbItem.alt, caption: lbItem.caption || lbItem.alt,
-        creditText: lbItem.credit ? ' · Photo: ' + lbItem.credit : '',
+        creditText: lbItem.credit ? 'Photo: ' + lbItem.credit : '',
         ratio: `${lbItem.w}/${lbItem.h}`, pos: `${s.lb + 1} / ${this.list.length}`
       } : {},
       lbClose: () => this.close(),
