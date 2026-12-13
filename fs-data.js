@@ -324,16 +324,16 @@ window.FS_DATA = {
   },
   photos: {
     _help: "Files live in photos/web/. items are in the order shown on the Photos page. w/h are pixel sizes, focal is the object-position for crops. cat: performances, portraits or backstage. caption shows in the viewer. credit is the photographer (shown when filled in).",
-    hero: { file: "agassiz-festival-profile.jpg", w: 1600, h: 1404, focal: "50% 35%", alt: "Natalie Wong smiling, against a grey backdrop", credit: "" },
+    hero: { file: "osw-sofa-smile-wide.jpg", w: 1600, h: 1067, focal: "50% 35%", alt: "Natalie Wong smiling on a white sofa with her cello", credit: "" },
     items: [
       {
-        "file": "IMG_7368.jpg",
+        "file": "osw-sofa-smile-tall.jpg",
         "cat": "portraits",
-        "caption": "Studio portrait",
-        "alt": "Natalie Wong seated with her cello, smiling, in a white studio",
-        "w": 1085,
+        "caption": "Portrait",
+        "alt": "Natalie Wong smiling on a white sofa, leaning on her cello",
+        "w": 1116,
         "h": 1600,
-        "focal": "50% 30%",
+        "focal": "50% 40%",
         "credit": ""
       },
       {
@@ -347,6 +347,16 @@ window.FS_DATA = {
         "credit": ""
       },
       {
+        "file": "osw-flowers-laughing.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong laughing, resting her head on her cello's scroll among flowers",
+        "w": 1600,
+        "h": 1067,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
         "file": "IMG_4480.jpg",
         "cat": "performances",
         "caption": "With piano, Ottawa Chamberfest",
@@ -357,10 +367,30 @@ window.FS_DATA = {
         "credit": ""
       },
       {
+        "file": "osw-arches-wide.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong seated with her cello in a white room with tall arches",
+        "w": 1600,
+        "h": 988,
+        "focal": "50% 55%",
+        "credit": ""
+      },
+      {
         "file": "IMG_1002.jpg",
         "cat": "portraits",
         "caption": "Outdoor portrait",
         "alt": "Natalie Wong outdoors in a gown, holding her cello",
+        "w": 1067,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
+        "file": "osw-standing.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong standing beside her cello in a white studio",
         "w": 1067,
         "h": 1600,
         "focal": "50% 30%",
@@ -377,6 +407,16 @@ window.FS_DATA = {
         "credit": ""
       },
       {
+        "file": "osw-flowers-playing.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong playing cello between columns of pink and peach flowers",
+        "w": 1067,
+        "h": 1600,
+        "focal": "50% 30%",
+        "credit": ""
+      },
+      {
         "file": "IMG_6081.jpg",
         "cat": "performances",
         "caption": "String quartet",
@@ -387,13 +427,13 @@ window.FS_DATA = {
         "credit": ""
       },
       {
-        "file": "150-587-0558_6zf7_196.jpg",
+        "file": "osw-sofa-playing.jpg",
         "cat": "portraits",
-        "caption": "Portrait in red qipao",
-        "alt": "Natalie Wong standing with her cello in a red qipao against a blue backdrop",
-        "w": 1280,
-        "h": 1600,
-        "focal": "50% 25%",
+        "caption": "Portrait",
+        "alt": "Natalie Wong playing cello on a white sofa",
+        "w": 1600,
+        "h": 1062,
+        "focal": "50% 40%",
         "credit": ""
       },
       {
@@ -407,13 +447,13 @@ window.FS_DATA = {
         "credit": ""
       },
       {
-        "file": "IMG_4484.jpg",
+        "file": "osw-arch-seated.jpg",
         "cat": "portraits",
-        "caption": "In rehearsal",
-        "alt": "Natalie Wong with her cello, seen between music stands",
-        "w": 1188,
+        "caption": "Portrait",
+        "alt": "Natalie Wong seated in a white arch, leaning on her cello",
+        "w": 1027,
         "h": 1600,
-        "focal": "50% 30%",
+        "focal": "50% 70%",
         "credit": ""
       },
       {
@@ -423,6 +463,16 @@ window.FS_DATA = {
         "alt": "Natalie Wong playing cello in a string quartet on a wood-panelled stage",
         "w": 1600,
         "h": 939,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "osw-sofa-laughing.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong laughing on a white sofa with her cello",
+        "w": 1600,
+        "h": 1068,
         "focal": "50% 40%",
         "credit": ""
       },
@@ -437,6 +487,16 @@ window.FS_DATA = {
         "credit": ""
       },
       {
+        "file": "osw-playing-closeup.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Close-up of Natalie Wong playing cello, eyes closed",
+        "w": 1067,
+        "h": 1600,
+        "focal": "50% 25%",
+        "credit": ""
+      },
+      {
         "file": "743b707b183a07b90576d2087ca56cb0.jpg",
         "cat": "performances",
         "caption": "Under red stage lights",
@@ -447,13 +507,13 @@ window.FS_DATA = {
         "credit": ""
       },
       {
-        "file": "IMG_7371.jpg",
+        "file": "osw-flowers-standing.jpg",
         "cat": "portraits",
-        "caption": "Studio portrait",
-        "alt": "Natalie Wong holding her cello in a white studio",
-        "w": 1280,
-        "h": 1600,
-        "focal": "50% 30%",
+        "caption": "Portrait",
+        "alt": "Natalie Wong standing with her cello in front of flower columns",
+        "w": 1600,
+        "h": 1088,
+        "focal": "50% 40%",
         "credit": ""
       },
       {
@@ -467,12 +527,32 @@ window.FS_DATA = {
         "credit": ""
       },
       {
+        "file": "osw-sofa-smile-wide.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong smiling on a white sofa with her cello",
+        "w": 1600,
+        "h": 1067,
+        "focal": "50% 35%",
+        "credit": ""
+      },
+      {
         "file": "20251019_151853~2.jpg",
         "cat": "backstage",
         "caption": "October 2025",
         "alt": "Natalie Wong with fellow musicians after a concert, October 2025",
         "w": 1600,
         "h": 1308,
+        "focal": "50% 40%",
+        "credit": ""
+      },
+      {
+        "file": "osw-sofa-smile.jpg",
+        "cat": "portraits",
+        "caption": "Portrait",
+        "alt": "Natalie Wong smiling on a white sofa, her cello across her lap",
+        "w": 1600,
+        "h": 1062,
         "focal": "50% 40%",
         "credit": ""
       },
@@ -558,12 +638,13 @@ window.FS_DATA = {
       }
     ],
     press: [
-      { file: "agassiz-festival-profile.jpg", title: "Festival profile", w: 1600, h: 1404, alt: "Natalie Wong smiling, grey backdrop", credit: "" },
-      { file: "IMG_7368.jpg", title: "Studio portrait with cello", w: 1085, h: 1600, alt: "Studio portrait with cello", credit: "" },
-      { file: "IMG_7371.jpg", title: "Studio portrait", w: 1280, h: 1600, alt: "Studio portrait", credit: "" },
-      { file: "150-587-0558_9fz7_198.jpg", title: "Portrait, standing", w: 1280, h: 1600, alt: "Portrait", credit: "" },
-      { file: "IMG_1002.jpg", title: "Portrait", w: 1067, h: 1600, alt: "Portrait", credit: "" },
-      { file: "IMG_4484.jpg", title: "Portrait, quartet concert", w: 1188, h: 1600, alt: "Portrait", credit: "" }
+      { file: "osw-standing.jpg", title: "Standing with cello", w: 1067, h: 1600, alt: "Natalie Wong standing beside her cello in a white studio", credit: "" },
+      { file: "osw-sofa-smile-tall.jpg", title: "Seated with cello", w: 1116, h: 1600, alt: "Natalie Wong smiling on a white sofa, leaning on her cello", credit: "" },
+      { file: "osw-sofa-smile-wide.jpg", title: "Seated with cello, landscape", w: 1600, h: 1067, alt: "Natalie Wong smiling on a white sofa with her cello", credit: "" },
+      { file: "osw-flowers-standing.jpg", title: "With flowers, landscape", w: 1600, h: 1088, alt: "Natalie Wong standing with her cello in front of flower columns", credit: "" },
+      { file: "osw-flowers-playing.jpg", title: "Playing, with flowers", w: 1067, h: 1600, alt: "Natalie Wong playing cello between columns of pink and peach flowers", credit: "" },
+      { file: "osw-playing-closeup.jpg", title: "Playing, close-up", w: 1067, h: 1600, alt: "Close-up of Natalie Wong playing cello, eyes closed", credit: "" },
+      { file: "IMG_1002.jpg", title: "Outdoor portrait", w: 1067, h: 1600, alt: "Natalie Wong outdoors in a gown, holding her cello", credit: "" }
     ]
   }
 };
