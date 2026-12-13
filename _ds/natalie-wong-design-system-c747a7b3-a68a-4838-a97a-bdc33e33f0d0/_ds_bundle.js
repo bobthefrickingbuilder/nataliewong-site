@@ -150,7 +150,34 @@ function BioBlock({
   copiedState
 }) {
   const [mode, setMode] = React.useState(initial);
+  const [want, setWant] = React.useState(initial);
   const [state, setState] = React.useState(copiedState);
+  // Smooth Short/Long switch: fade the old text out, swap, then glide the height and fade the new paragraphs in.
+  const textRef = React.useRef(null);
+  const fromH = React.useRef(null);
+  const fadeOut = React.useRef(null);
+  const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const choose = m => {
+    if (m === want) return;
+    setWant(m);
+    const el = textRef.current;
+    if (!el || !el.animate || calm()) { setMode(m); return; }
+    if (fadeOut.current) fadeOut.current.cancel();
+    const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    fadeOut.current = a;
+    a.onfinish = () => { fromH.current = el.offsetHeight; setMode(m); };
+  };
+  React.useLayoutEffect(() => {
+    const el = textRef.current, from = fromH.current;
+    fromH.current = null;
+    if (!el || from == null) return;
+    const to = el.offsetHeight;
+    el.style.overflow = 'hidden';
+    const h = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 520, easing: 'cubic-bezier(.22,.7,.2,1)' });
+    h.onfinish = h.oncancel = () => { el.style.overflow = ''; };
+    Array.from(el.children).forEach((p, i) => p.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 60 + Math.min(i, 6) * 70, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' }));
+    if (fadeOut.current) { fadeOut.current.cancel(); fadeOut.current = null; }
+  }, [mode]);
   const paras = mode === 'short' ? [short] : long;
   const words = paras.join(' ').split(/\s+/).length;
   const copy = async () => {
@@ -185,11 +212,12 @@ function BioBlock({
     key: m,
     type: "button",
     className: "nw-seg__btn",
-    "aria-pressed": mode === m,
-    onClick: () => setMode(m)
+    "aria-pressed": want === m,
+    onClick: () => choose(m)
   }, /*#__PURE__*/React.createElement("span", null, m === 'short' ? 'Short' : 'Long'))))), /*#__PURE__*/React.createElement("div", {
     className: "nw-bio__text nw-body",
-    "aria-live": "polite"
+    "aria-live": "polite",
+    ref: textRef
   }, paras.map((p, i) => /*#__PURE__*/React.createElement("p", {
     key: i
   }, p))), /*#__PURE__*/React.createElement("div", {
