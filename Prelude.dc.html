@@ -25,7 +25,8 @@
 <dc-import name="Chrome" current="home" hint-size="100%,0px"></dc-import>
 <main id="main" data-screen-label="Home" style="color:#141115">
 
-  <section data-band="light" style="position:relative;background:#F7F4EE;min-height:calc(100svh - 0px);padding:calc(84px + clamp(40px,8vh,96px)) clamp(20px,5vw,72px) 72px;display:flex;flex-direction:column;justify-content:center">
+  <style>@media(min-width:701px){.nw-home-hero{padding-top:calc(84px + clamp(0px,1vh,12px))!important}.nw-home-photo{translate:0 -40px}}</style>
+  <section class="nw-home-hero" data-band="light" style="position:relative;background:#F7F4EE;min-height:calc(100svh - 0px);padding:calc(84px + clamp(40px,8vh,96px)) clamp(20px,5vw,72px) 72px;display:flex;flex-direction:column;justify-content:center">
     <div style="max-width:1280px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
     <div style="display:grid;gap:clamp(24px,4vh,40px)">
       <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Cellist · Ottawa</p>
@@ -37,7 +38,7 @@
         <x-import component-from-global-scope="NatalieWongDesignSystem_c747a7.Button" variant="outline" href="Programme.dc.html" hint-size="200px,48px">Performances</x-import>
       </div>
     </div>
-    <figure data-fx="131-ken-burns" data-kb-to="1.06" style="margin:0;position:relative;aspect-ratio:4/5;max-height:78svh;justify-self:center;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 9%,#000 25%,#000 78%,transparent 91%),linear-gradient(180deg,transparent,#000 6%,#000 76%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 9%,#000 25%,#000 78%,transparent 91%),linear-gradient(180deg,transparent,#000 6%,#000 76%,transparent);mask-composite:intersect"><img src="photos/web/osw-standing.jpg" alt="Natalie Wong standing beside her cello in a white studio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform-origin:50% 30%;filter:brightness(1.07) saturate(.96)"><span aria-hidden="true" style="position:absolute;inset:0;background:#F7F4EE;mix-blend-mode:multiply;pointer-events:none"></span></figure>
+    <figure class="nw-home-photo" data-fx="131-ken-burns" data-kb-to="1.06" style="margin:0;position:relative;aspect-ratio:4/5;max-height:78svh;justify-self:center;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 9%,#000 25%,#000 78%,transparent 91%),linear-gradient(180deg,transparent,#000 6%,#000 76%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 9%,#000 25%,#000 78%,transparent 91%),linear-gradient(180deg,transparent,#000 6%,#000 76%,transparent);mask-composite:intersect"><img src="photos/web/osw-standing.jpg" alt="Natalie Wong standing beside her cello in a white studio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform-origin:50% 30%;filter:brightness(1.07) saturate(.96)"><span aria-hidden="true" style="position:absolute;inset:0;background:#F7F4EE;mix-blend-mode:multiply;pointer-events:none"></span></figure>
     </div>
     <button type="button" class="fs-cue" data-fx="900-scroll-cue" data-delay="3000" aria-label="Scroll to the next section">Scroll<span class="fs-cue__line" aria-hidden="true"></span></button>
   </section>
