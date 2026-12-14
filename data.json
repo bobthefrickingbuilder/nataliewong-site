@@ -78,7 +78,8 @@
   "media": {
     "_help": "Featured video uses youtube-nocookie. Audio excerpts: add an mp3/ogg path in src. With no src, a soft synthesised placeholder plays so the player and reactive strings can be tested.",
     "featured": {
-      "youtubeId": "",
+      "youtubeId": "CnnYjo1q96w",
+      "start": 68,
       "work": "Cello Concerto in E minor, Op. 85",
       "composer": "Elgar",
       "venue": "Venue",

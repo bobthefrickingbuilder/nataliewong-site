@@ -37,7 +37,7 @@ window.FS_DATA = {
   },
   media: {
     _help: "Featured video uses youtube-nocookie. Audio excerpts: add an mp3/ogg path in src. With no src, a soft synthesised placeholder plays so the player and reactive strings can be tested.",
-    featured: { youtubeId: "", work: "Cello Concerto in E minor, Op. 85", composer: "Elgar", venue: "Venue", year: "Year", placeholder: true },
+    featured: { youtubeId: "CnnYjo1q96w", start: 68, work: "Cello Concerto in E minor, Op. 85", composer: "Elgar", venue: "Venue", year: "Year", placeholder: true },
     audio: [
       { id: "a1", src: "", work: "Work title", movement: "Movement", composer: "Composer", venue: "Venue", year: "Year", placeholder: true, synth: [65.41, 98, 146.83, 130.81, 146.83, 98] },
       { id: "a2", src: "", work: "Work title", movement: "Movement", composer: "Composer", venue: "Venue", year: "Year", placeholder: true, synth: [146.83, 220, 196, 174.61, 164.81, 146.83] },

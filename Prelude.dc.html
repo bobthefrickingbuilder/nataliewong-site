@@ -179,7 +179,7 @@ class Component extends DCLogic {
     return {
       intro: D.intro.text, cueOpacity: s.cue ? 1 : 0,
       hasVideo: !!f.youtubeId, noVideo: !f.youtubeId,
-      videoSrc: f.youtubeId ? `https://www.youtube-nocookie.com/embed/${f.youtubeId}?rel=0` : '', videoTitle: `${f.work}, ${f.composer}`,
+      videoSrc: f.youtubeId ? `https://www.youtube-nocookie.com/embed/${f.youtubeId}?rel=0${f.start ? '&start=' + f.start : ''}` : '', videoTitle: f.placeholder ? 'Natalie Wong in performance' : `${f.work}, ${f.composer}`,
       featured: f, statementWords: D.statement.text.split(' '),
       tracks, hasNext: !!n, next: next || { p: { programme: [] }, f: {} }, flipGroups,
       highlights: D.highlights.items
