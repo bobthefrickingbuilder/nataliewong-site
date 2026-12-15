@@ -10,7 +10,7 @@ window.FS_DATA = {
     formEndpoint: "https://formsubmit.co/ajax/PLACEHOLDER",
     social: [
       { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/natalie_c_wong/", placeholder: false },
-      { label: "YouTube", icon: "youtube", url: "#", placeholder: true }
+      { label: "YouTube", icon: "youtube", url: "https://www.youtube.com/@nataliewong3330" }
     ],
     showDraftMarkers: true
   },
