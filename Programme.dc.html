@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -122,7 +123,7 @@
 
   <section aria-labelledby="book-title" data-band="light" style="background:#F7F4EE;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px) clamp(96px,12vw,160px)">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));background:#EEE9E1">
-      <figure data-fx="003-parallax-hero" data-parallax="0.04" style="margin:0;position:relative;min-height:clamp(280px,32vw,440px);overflow:hidden"><img data-fx="131-ken-burns" data-kb-from="1.09" data-kb-to="1.14" src="photos/web/IMG_4497.jpg" alt="Quartet performing on a wood-panelled concert stage" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%"></figure>
+      <figure data-fx="003-parallax-hero" data-parallax="0.04" style="margin:0;position:relative;min-height:clamp(280px,32vw,440px);overflow:hidden"><img data-fx="131-ken-burns" data-kb-from="1.09" data-kb-to="1.14" src="photos/web/IMG_4497-stage.jpg" alt="Quartet performing on a wood-panelled concert stage" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%"></figure>
       <div style="display:grid;gap:18px;align-content:center;padding:clamp(32px,5vw,72px)">
         <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">Bookings</p>
         <h2 id="book-title" style="font-size:clamp(34px,3.6vw,52px);line-height:1.06">Concerts, recitals, chamber music and events</h2>
@@ -135,7 +136,7 @@
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const FALLBACK = ['IMG_9576.jpg', 'IMG_4497.jpg', 'IMG_9127.jpg', 'IMG_4489.jpg', '743b707b183a07b90576d2087ca56cb0.jpg'];
+const FALLBACK = ['IMG_9576.jpg', 'IMG_4497-stage.jpg', 'IMG_9127.jpg', 'IMG_4489.jpg', '743b707b183a07b90576d2087ca56cb0.jpg'];
 class Component extends DCLogic {
   state = { ready: false };
   componentDidMount() { const go = () => (window.FS && window.FS_DATA ? this.setState({ ready: true }) : setTimeout(go, 25)); go(); }

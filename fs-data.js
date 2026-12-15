@@ -577,12 +577,12 @@ window.FS_DATA = {
         "credit": ""
       },
       {
-        "file": "IMG_4497.jpg",
+        "file": "IMG_4497-stage.jpg",
         "cat": "performances",
         "caption": "Chamber ensemble",
         "alt": "Chamber ensemble performing on a wood-panelled concert stage",
         "w": 1600,
-        "h": 1199,
+        "h": 893,
         "focal": "50% 60%",
         "credit": ""
       },

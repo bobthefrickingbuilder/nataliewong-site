@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -80,7 +81,7 @@ body{background:#F7F4EE}
   </section>
 
   <section id="press" data-band="dark" aria-labelledby="press-title" style="background:#141115;color:#FFFFFF;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px)">
-    <div style="max-width:1280px;margin:0 auto;display:grid;gap:clamp(32px,4vw,48px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,48px)">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px">
         <div style="display:grid;gap:18px">
           <p style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC7A82">High resolution</p>
@@ -101,14 +102,14 @@ body{background:#F7F4EE}
 </main>
 
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
-  <div role="dialog" aria-modal="true" aria-label="{{ lb.caption }}" data-fx="130-view-transition-lightbox" onClick="{{ lbBackdrop }}" style="position:fixed;inset:0;z-index:90;background:rgba(247,244,238,.97);color:#141115;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px clamp(16px,3vw,40px)">
+  <div role="dialog" aria-modal="true" aria-label="{{ lb.caption }}" data-fx="130-view-transition-lightbox" onClick="{{ lbBackdrop }}" style="position:fixed;inset:0;z-index:90;background:rgba(247,244,238,.97);color:#141115;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:16px clamp(16px,3vw,40px)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px">
       <span style="font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8C6D3F">{{ lb.pos }}</span>
       <button type="button" class="pg-lbtn" ref="{{ closeRef }}" onClick="{{ lbClose }}" style="font-size:14px;letter-spacing:.08em;text-transform:uppercase"><span class="nw-icon nw-i-x" aria-hidden="true"></span><span>Close</span></button>
     </div>
-    <div style="display:grid;place-items:center;min-height:0;padding:12px 0">
-      <figure style="position:relative;margin:0;height:100%;max-height:80vh;max-width:100%;aspect-ratio:{{ lb.ratio }};background:#EEE9E1;view-transition-name:fs-photo">
-        <img src="{{ lb.src }}" alt="{{ lb.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+    <div style="display:grid;place-items:center;min-height:0;min-width:0;padding:12px 0;container-type:size">
+      <figure style="position:relative;margin:0;width:min(100cqw, calc(min(100cqh, 80vh) * {{ lb.ratio }}));aspect-ratio:{{ lb.ratio }};background:#EEE9E1;view-transition-name:fs-photo">
+        <img src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
       </figure>
     </div>
     <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:52px">
