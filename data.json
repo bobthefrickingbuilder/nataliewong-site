@@ -84,7 +84,7 @@
       "composer": "Elgar",
       "venue": "Venue",
       "year": "Year",
-      "placeholder": true
+      "placeholder": false
     },
     "audio": [
       {
